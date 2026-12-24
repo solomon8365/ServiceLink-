@@ -79,7 +79,7 @@ public class ProviderBookingAdapter extends RecyclerView.Adapter<ProviderBooking
         String customerName = booking.getCustomerName().isEmpty() ? "-" : booking.getCustomerName();
         holder.tvCustomer.setText(context.getString(R.string.customer_contact_note, customerName));
         holder.tvDateTime.setText(booking.getBookingDate() + " • " + booking.getPreferredTime());
-        holder.tvPrice.setText(String.format(Locale.US, "$%.2f", booking.getPrice()));
+        holder.tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(booking.getPrice(), booking.getCurrency()));
         holder.tvLocation.setText(booking.getLocation().isEmpty() ? "-" : booking.getLocation());
 
         if (booking.getNotes().isEmpty()) {

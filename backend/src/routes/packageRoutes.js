@@ -53,10 +53,31 @@ async function ensureProviderVerifiedForPackages(userId) {
 async function validateAndComputePackage(client, providerId, body) {
   const title = String(body?.title || '').trim();
   const description = String(body?.description || '').trim();
+  const rawItems = Array.isArray(body?.items) ? body.items : null;
   const rawServiceIds = Array.isArray(body?.service_ids) ? body.service_ids : [];
-  const serviceIds = Array.from(
-    new Set(rawServiceIds.map((id) => String(id || '').trim()).filter(Boolean))
-  );
+  const itemQuantityMap = new Map();
+  let serviceIds;
+  if (rawItems && rawItems.length > 0) {
+    for (const entry of rawItems) {
+      const sid = String(entry?.service_id || '').trim();
+      if (!sid) continue;
+      const qty = entry?.quantity !== undefined ? Number(entry.quantity) : 1;
+      if (!Number.isInteger(qty) || qty < 1 || qty > 20) {
+        const err = new Error('Each included service quantity must be an integer between 1 and 20.');
+        err.statusCode = 400;
+        throw err;
+      }
+      itemQuantityMap.set(sid, qty);
+    }
+    serviceIds = Array.from(itemQuantityMap.keys());
+  } else {
+    serviceIds = Array.from(
+      new Set(rawServiceIds.map((id) => String(id || '').trim()).filter(Boolean))
+    );
+    for (const sid of serviceIds) {
+      itemQuantityMap.set(sid, 1);
+    }
+  }
   const durationMinutes =
     body?.duration_minutes !== undefined ? Number(body.duration_minutes) : 120;
   const imageUrl = body?.image_url ? String(body.image_url).trim() : null;
@@ -79,7 +100,7 @@ async function validateAndComputePackage(client, providerId, body) {
   }
 
   const svcRes = await client.query(
-    `SELECT id, title, price, is_active
+    `SELECT id, title, price, COALESCE(currency, 'ETB') AS currency, is_active
      FROM services
      WHERE provider_id = $1 AND id = ANY($2::uuid[])`,
     [providerId, serviceIds]
@@ -95,7 +116,13 @@ async function validateAndComputePackage(client, providerId, body) {
     throw err;
   }
 
-  const originalPrice = round2(svcRes.rows.reduce((sum, s) => sum + Number(s.price || 0), 0));
+  const originalPrice = round2(
+    svcRes.rows.reduce((sum, s) => {
+      const qty = itemQuantityMap.get(String(s.id)) || 1;
+      return sum + Number(s.price || 0) * qty;
+    }, 0)
+  );
+  const currency = svcRes.rows.every((s) => s.currency === 'USD') ? 'USD' : 'ETB';
   let discountPercent =
     body?.discount_percent !== undefined ? Number(body.discount_percent) : 0;
   let packagePrice;
@@ -118,10 +145,17 @@ async function validateAndComputePackage(client, providerId, body) {
     packagePrice = round2(originalPrice * (1 - discountPercent / 100));
   }
 
+  const items = serviceIds.map((id) => ({
+    service_id: id,
+    quantity: itemQuantityMap.get(id) || 1,
+  }));
+
   return {
     title,
     description,
     serviceIds,
+    items,
+    currency,
     durationMinutes: Math.round(durationMinutes),
     originalPrice,
     discountPercent,
@@ -135,7 +169,8 @@ async function attachPackageItems(packages) {
   if (!packages || packages.length === 0) return [];
   const ids = packages.map((p) => p.id);
   const { rows } = await db.query(
-    `SELECT spi.package_id, spi.sort_order, s.id, s.title, s.price, s.price_unit, c.name AS category_name
+    `SELECT spi.package_id, spi.sort_order, COALESCE(spi.quantity, 1) AS quantity,
+            s.id, s.title, s.price, COALESCE(s.currency, 'ETB') AS currency, s.price_unit, c.name AS category_name
      FROM service_package_items spi
      JOIN services s ON s.id = spi.service_id
      JOIN categories c ON c.id = s.category_id
@@ -150,6 +185,8 @@ async function attachPackageItems(packages) {
       id: row.id,
       title: row.title,
       price: Number(row.price || 0),
+      currency: row.currency || 'ETB',
+      quantity: Number(row.quantity || 1),
       price_unit: row.price_unit || '/ visit',
       category_name: row.category_name || '',
     });
@@ -159,6 +196,7 @@ async function attachPackageItems(packages) {
     original_price: Number(p.original_price || 0),
     discount_percent: Number(p.discount_percent || 0),
     package_price: Number(p.package_price || 0),
+    currency: p.currency || 'ETB',
     savings_amount: round2(Number(p.original_price || 0) - Number(p.package_price || 0)),
     provider_verified: Boolean(p.provider_verified),
     is_active: Boolean(p.is_active),
@@ -202,9 +240,9 @@ router.post('/provider/packages', authenticateJWT, requireRole('provider'), asyn
       const { rows } = await client.query(
         `INSERT INTO service_packages (
            provider_id, title, description, original_price, discount_percent, package_price,
-           duration_minutes, image_url, image_public_id, is_active
+           currency, duration_minutes, image_url, image_public_id, is_active
          )
-         VALUES ($1, $2, $3, $4, $5, $6, $7, NULLIF($8, ''), NULLIF($9, ''), $10)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($9, ''), NULLIF($10, ''), $11)
          RETURNING *`,
         [
           req.user.id,
@@ -213,6 +251,7 @@ router.post('/provider/packages', authenticateJWT, requireRole('provider'), asyn
           data.originalPrice,
           data.discountPercent,
           data.packagePrice,
+          data.currency || 'ETB',
           data.durationMinutes,
           data.imageUrl || '',
           data.imagePublicId || '',
@@ -220,11 +259,11 @@ router.post('/provider/packages', authenticateJWT, requireRole('provider'), asyn
         ]
       );
       const pkg = rows[0];
-      for (let i = 0; i < data.serviceIds.length; i++) {
+      for (let i = 0; i < data.items.length; i++) {
         await client.query(
-          `INSERT INTO service_package_items (package_id, service_id, sort_order)
-           VALUES ($1, $2, $3)`,
-          [pkg.id, data.serviceIds[i], i]
+          `INSERT INTO service_package_items (package_id, service_id, sort_order, quantity)
+           VALUES ($1, $2, $3, $4)`,
+          [pkg.id, data.items[i].service_id, i, data.items[i].quantity]
         );
       }
       return pkg;
@@ -279,11 +318,11 @@ router.put('/provider/packages/:id', authenticateJWT, requireRole('provider'), a
       const { rows } = await client.query(
         `UPDATE service_packages
          SET title = $1, description = $2, original_price = $3, discount_percent = $4,
-             package_price = $5, duration_minutes = $6,
-             image_url = COALESCE(NULLIF($7, ''), image_url),
-             image_public_id = COALESCE(NULLIF($8, ''), image_public_id),
-             is_active = $9, updated_at = NOW()
-         WHERE id = $10
+             package_price = $5, currency = $6, duration_minutes = $7,
+             image_url = COALESCE(NULLIF($8, ''), image_url),
+             image_public_id = COALESCE(NULLIF($9, ''), image_public_id),
+             is_active = $10, updated_at = NOW()
+         WHERE id = $11
          RETURNING *`,
         [
           data.title,
@@ -291,6 +330,7 @@ router.put('/provider/packages/:id', authenticateJWT, requireRole('provider'), a
           data.originalPrice,
           data.discountPercent,
           data.packagePrice,
+          data.currency || 'ETB',
           data.durationMinutes,
           data.imageUrl || '',
           data.imagePublicId || '',
@@ -300,11 +340,11 @@ router.put('/provider/packages/:id', authenticateJWT, requireRole('provider'), a
       );
 
       await client.query('DELETE FROM service_package_items WHERE package_id = $1', [existing.id]);
-      for (let i = 0; i < data.serviceIds.length; i++) {
+      for (let i = 0; i < data.items.length; i++) {
         await client.query(
-          `INSERT INTO service_package_items (package_id, service_id, sort_order)
-           VALUES ($1, $2, $3)`,
-          [existing.id, data.serviceIds[i], i]
+          `INSERT INTO service_package_items (package_id, service_id, sort_order, quantity)
+           VALUES ($1, $2, $3, $4)`,
+          [existing.id, data.items[i].service_id, i, data.items[i].quantity]
         );
       }
       return rows[0];
@@ -414,6 +454,12 @@ router.get('/packages', async (req, res) => {
       "sp.moderation_status <> 'removed'",
       'u.is_active = TRUE',
       verifiedSql,
+      `NOT EXISTS (
+         SELECT 1 FROM service_package_items spi
+         JOIN services s ON s.id = spi.service_id
+         WHERE spi.package_id = sp.id
+           AND (s.is_active = FALSE OR COALESCE(s.moderation_status, 'approved') = 'removed')
+       )`,
     ];
     const params = [];
 
@@ -668,9 +714,9 @@ router.post('/packages/:id/book', authenticateJWT, requireRole('customer'), asyn
       const { rows } = await client.query(
         `INSERT INTO bookings (
            booking_code, customer_id, provider_id, service_id, package_id,
-           booking_date, preferred_time, location, notes, price, status
+           booking_date, preferred_time, location, notes, price, currency, status
          )
-         VALUES ($1, $2, $3, NULL, $4, $5, $6, $7, $8, $9, 'Pending')
+         VALUES ($1, $2, $3, NULL, $4, $5, $6, $7, $8, $9, $10, 'Pending')
          RETURNING *`,
         [
           bookingCode,
@@ -682,6 +728,7 @@ router.post('/packages/:id/book', authenticateJWT, requireRole('customer'), asyn
           location,
           notes,
           pkg.package_price,
+          pkg.currency || 'ETB',
         ]
       );
       const booking = rows[0];

@@ -212,7 +212,7 @@ public class ProviderVerificationStatusActivity extends AppCompatActivity {
 
                 if (!isVerified && !doc.getId().isEmpty()) {
                     MaterialButton btnRemove = new MaterialButton(this, null, android.R.attr.borderlessButtonStyle);
-                    btnRemove.setText("Remove");
+                    btnRemove.setText(R.string.action_remove);
                     btnRemove.setTextColor(ContextCompat.getColor(this, R.color.status_rejected_text));
                     btnRemove.setTextSize(12f);
                     btnRemove.setOnClickListener(v -> deleteDocument(doc.getId()));

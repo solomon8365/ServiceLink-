@@ -32,6 +32,9 @@ public class Service implements Serializable {
     @SerializedName("price")
     private final double price;
 
+    @SerializedName("currency")
+    private final String currency;
+
     @SerializedName("price_unit")
     private final String priceUnit;
 
@@ -103,6 +106,7 @@ public class Service implements Serializable {
         this.categoryName = categoryName;
         this.description = description;
         this.price = price;
+        this.currency = "ETB";
         this.priceUnit = priceUnit;
         this.rating = rating;
         this.reviewCount = reviewCount;
@@ -143,6 +147,10 @@ public class Service implements Serializable {
 
     public double getPrice() {
         return price;
+    }
+
+    public String getCurrency() {
+        return currency != null && !currency.trim().isEmpty() ? currency : "ETB";
     }
 
     public String getPriceUnit() {

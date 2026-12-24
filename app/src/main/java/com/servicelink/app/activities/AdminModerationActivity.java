@@ -86,11 +86,11 @@ public class AdminModerationActivity extends AppCompatActivity {
 
     private void confirmDecision(ModerationApiDtos.ModeratedServiceItem item, String action) {
         EditText input = new EditText(this);
-        input.setHint("Reason (required for deactivation)");
+        input.setHint(R.string.moderation_reason_deactivate_hint);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(action.toUpperCase(Locale.US) + ": " + item.getTitle())
                 .setView(input)
-                .setPositiveButton("Confirm", (d, w) -> {
+                .setPositiveButton(R.string.action_confirm, (d, w) -> {
                     String reason = input.getText().toString().trim();
                     progressBar.setVisibility(View.VISIBLE);
                     moderationRepository.decideAdminServiceModeration(item.getId(), action, reason, new ModerationRepository.BasicCallback() {

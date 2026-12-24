@@ -214,7 +214,14 @@ public class RegisterActivity extends AppCompatActivity {
                         setLoading(false);
                         if (sessionManager.isLoggedIn() && user != null) {
                             Toast.makeText(RegisterActivity.this, message, Toast.LENGTH_SHORT).show();
-                            NavigationHelper.openDashboardForRole(RegisterActivity.this, user.getRole(), true);
+                            if (Constants.ROLE_PROVIDER.equals(Constants.normalizeRole(user.getRole()))) {
+                                Intent onboarding = new Intent(RegisterActivity.this, ProviderOnboardingActivity.class);
+                                onboarding.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                startActivity(onboarding);
+                                finish();
+                            } else {
+                                NavigationHelper.openDashboardForRole(RegisterActivity.this, user.getRole(), true);
+                            }
                         } else {
                             Toast.makeText(RegisterActivity.this, R.string.register_success_login_prompt, Toast.LENGTH_LONG).show();
                             Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);

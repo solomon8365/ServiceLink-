@@ -76,14 +76,14 @@ public class AdminComplaintAdapter extends RecyclerView.Adapter<AdminComplaintAd
 
         String customer = complaint.getCustomerName().isEmpty() ? "-" : complaint.getCustomerName();
         String provider = complaint.getProviderName().isEmpty() ? "-" : complaint.getProviderName();
-        holder.tvParties.setText("Customer: " + customer + " • Provider: " + provider);
+        holder.tvParties.setText(context.getString(R.string.admin_complaint_parties_format, customer, provider));
 
         String date = complaint.getCreatedAt();
         if (date.length() >= 10) {
             date = date.substring(0, 10);
         }
         String booking = complaint.getBookingId().isEmpty() ? "-" : complaint.getBookingId();
-        holder.tvDate.setText("Booking: " + booking + (date.isEmpty() ? "" : (" • " + date)));
+        holder.tvDate.setText(context.getString(R.string.admin_complaint_booking_format, booking) + (date.isEmpty() ? "" : (" • " + date)));
 
         String status = complaint.getStatus();
         holder.tvStatus.setText(status);

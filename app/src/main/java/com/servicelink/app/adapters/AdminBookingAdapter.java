@@ -74,9 +74,9 @@ public class AdminBookingAdapter extends RecyclerView.Adapter<AdminBookingAdapte
 
         String customer = booking.getCustomerName().isEmpty() ? "-" : booking.getCustomerName();
         String provider = booking.getProviderName().isEmpty() ? "-" : booking.getProviderName();
-        holder.tvParties.setText("Customer: " + customer + " → Provider: " + provider);
+        holder.tvParties.setText(context.getString(R.string.admin_booking_parties_format, customer, provider));
         holder.tvDate.setText(booking.getBookingDate() + " • " + booking.getPreferredTime());
-        holder.tvPrice.setText(String.format(Locale.US, "$%.2f", booking.getPrice()));
+        holder.tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(booking.getPrice(), booking.getCurrency()));
 
         holder.tvStatus.setText(booking.getStatus());
         applyStatusStyle(context, holder.tvStatus, booking.getStatus());

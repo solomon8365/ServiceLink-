@@ -355,9 +355,9 @@ public class BookingDetailsActivity extends AppCompatActivity {
         }
         tvCategory.setText(booking.getCategoryName().toUpperCase(Locale.ROOT));
         tvService.setText(booking.getServiceTitle());
-        tvPrice.setText(String.format(Locale.US, "$%.2f", booking.getPrice()));
+        tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(booking.getPrice(), booking.getCurrency()));
         if (adminRole) {
-            tvParty.setText("ID: " + booking.getDisplayBookingId()
+            tvParty.setText(getString(R.string.label_booking_id_value, booking.getDisplayBookingId())
                     + "\nCustomer: " + (booking.getCustomerName().isEmpty() ? "-" : booking.getCustomerName())
                     + "\nProvider: " + (booking.getProviderName().isEmpty() ? "-" : booking.getProviderName()));
         } else {
@@ -374,7 +374,7 @@ public class BookingDetailsActivity extends AppCompatActivity {
             );
         }
         tvDateTime.setText(dateTimeText);
-        tvLocation.setText("Location: " + booking.getLocation());
+        tvLocation.setText(getString(R.string.label_location_value, booking.getLocation()));
 
         StringBuilder notesBuilder = new StringBuilder("Notes: ");
         notesBuilder.append(booking.getNotes().isEmpty() ? "-" : booking.getNotes());

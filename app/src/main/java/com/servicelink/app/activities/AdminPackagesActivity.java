@@ -78,17 +78,17 @@ public class AdminPackagesActivity extends AppCompatActivity {
         EditText input = new EditText(this);
         input.setHint(R.string.packages_moderation_reason_hint);
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Moderate: " + pkg.getTitle())
-                .setMessage("Set status to " + targetStatus)
+                .setTitle(getString(R.string.package_moderate_title, pkg.getTitle()))
+                .setMessage(getString(R.string.package_moderate_message, targetStatus))
                 .setView(input)
-                .setPositiveButton("Confirm", (d, w) -> {
+                .setPositiveButton(R.string.action_confirm, (d, w) -> {
                     String reason = input.getText().toString().trim();
                     progressBar.setVisibility(View.VISIBLE);
                     packageRepository.moderateAdminPackage(pkg.getId(), targetStatus, reason, new PackageRepository.PackageDetailCallback() {
                         @Override
                         public void onSuccess(ServicePackage servicePackage, String message) {
                             progressBar.setVisibility(View.GONE);
-                            Toast.makeText(AdminPackagesActivity.this, "Updated", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(AdminPackagesActivity.this, R.string.status_updated, Toast.LENGTH_SHORT).show();
                             loadPackages();
                         }
 

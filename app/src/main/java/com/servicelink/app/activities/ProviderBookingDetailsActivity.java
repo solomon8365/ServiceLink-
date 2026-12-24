@@ -59,7 +59,7 @@ public class ProviderBookingDetailsActivity extends AppCompatActivity {
                         public void onSuccess(DisputeApiDtos.EvidencePayload payload) {
                             setActionLoading(false);
                             pendingCompletionEvidence.add(payload);
-                            Toast.makeText(ProviderBookingDetailsActivity.this, "Photo evidence attached", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProviderBookingDetailsActivity.this, R.string.provider_photo_evidence_attached, Toast.LENGTH_SHORT).show();
                         }
 
                         @Override
@@ -367,7 +367,7 @@ public class ProviderBookingDetailsActivity extends AppCompatActivity {
         }
         tvCategory.setText(booking.getCategoryName().toUpperCase(Locale.ROOT));
         tvService.setText(booking.getServiceTitle());
-        tvPrice.setText(String.format(Locale.US, "$%.2f", booking.getPrice()));
+        tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(booking.getPrice(), booking.getCurrency()));
         String customerName = booking.getCustomerName().isEmpty() ? "-" : booking.getCustomerName();
         tvCustomer.setText(getString(R.string.customer_contact_note, customerName));
         String dateTimeText = booking.getBookingDate() + " • " + booking.getPreferredTime();
@@ -379,8 +379,8 @@ public class ProviderBookingDetailsActivity extends AppCompatActivity {
             );
         }
         tvDateTime.setText(dateTimeText);
-        tvLocation.setText("Location: " + (booking.getLocation().isEmpty() ? "-" : booking.getLocation()));
-        tvNotes.setText("Notes: " + (booking.getNotes().isEmpty() ? "-" : booking.getNotes()));
+        tvLocation.setText(getString(R.string.label_location_value, booking.getLocation().isEmpty() ? "-" : booking.getLocation()));
+        tvNotes.setText(getString(R.string.label_notes_value, booking.getNotes().isEmpty() ? "-" : booking.getNotes()));
 
         if (booking.getRejectionReason().isEmpty()) {
             tvRejectionReason.setVisibility(View.GONE);

@@ -89,8 +89,7 @@ public class ProviderServiceAdapter extends RecyclerView.Adapter<ProviderService
 
         holder.tvCategory.setText(service.getCategoryName().toUpperCase(Locale.ROOT));
         holder.tvTitle.setText(service.getTitle());
-        String unit = service.getPriceUnit().isEmpty() ? "" : " " + service.getPriceUnit();
-        holder.tvPrice.setText(String.format(Locale.US, "$%.2f%s", service.getPrice(), unit));
+        holder.tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(service.getPrice(), service.getCurrency(), service.getPriceUnit()));
 
         if (service.isActive()) {
             holder.tvStatus.setText(R.string.status_active);

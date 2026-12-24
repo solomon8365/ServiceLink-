@@ -126,8 +126,26 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:checked="true"
-                android:text="Active"
+                android:text="@string/status_active"
                 android:textColor="@color/text_primary" />
+
+            <ImageView
+                android:id="@+id/ivPackageImagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@color/forest_soft_mint"
+                android:contentDescription="@string/cd_service_image"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadPackageImage"
+                style="@style/Widget.ServiceLink.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="@string/upload_service_image" />
 
             <TextView
                 android:layout_width="match_parent"

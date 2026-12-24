@@ -243,7 +243,7 @@
     <string name="sort_price_low">Price: Low to High</string>
     <string name="sort_price_high">Price: High to Low</string>
     <string name="sort_rating">Highest Rated</string>
-    <string name="filter_max_price_hint">Max Price ($)</string>
+    <string name="filter_max_price_hint">Max Price (ETB)</string>
     <string name="apply_filters">Apply</string>
     <string name="load_more">Load More</string>
     <string name="view_provider_profile">View Provider Profile</string>
@@ -332,7 +332,7 @@
     <string name="service_name_label">Service Name</string>
     <string name="service_category_label">Service Category</string>
     <string name="service_description_label">Service Description</string>
-    <string name="service_price_label">Price ($)</string>
+    <string name="service_price_label">Price (ETB)</string>
     <string name="service_price_unit_label">Pricing Unit (e.g. / visit, / hour)</string>
     <string name="service_availability_label">Availability Summary</string>
     <string name="service_availability_hint">e.g. Monâ€“Sat â€¢ 08:00 AM â€“ 06:00 PM</string>
@@ -779,5 +779,98 @@
     <string name="map_view_map">Map</string>
     <string name="map_public_area_note">Shown publicly as your service area. Not live GPS tracking.</string>
     <string name="map_no_directions_app">No maps app available to open directions.</string>
+
+    <!-- Localization Extraction Additions -->
+    <string name="action_save">Save</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_remove">Remove</string>
+    <string name="status_saved">Saved</string>
+    <string name="status_updated">Updated</string>
+
+    <string name="settings_faqs_body">1. How do I book a service?\nSelect a verified provider, pick an available date and slot, and confirm.\n\n2. How do providers get verified?\nProviders upload ID/license documents in Verification for admin review.</string>
+    <string name="settings_contact_support_body">Email: support@servicelink.local\nHours: Mon–Sat, 08:30 AM – 05:30 PM\n\nYou can also report booking issues directly from your booking details.</string>
+    <string name="settings_terms_body">ServiceLink connects customers with verified local service providers. Bookings and cancellations follow provider availability and platform policies.</string>
+    <string name="settings_privacy_policy_body">We store only required account, booking, and preference data. Authentication tokens are encrypted locally and documents are access-controlled.</string>
+    <string name="settings_email_hint">Email Address</string>
+
+    <string name="profile_header_upper">PROFILE</string>
+    <string name="profile_action_settings_upper">SETTINGS</string>
+    <string name="profile_action_notifications_upper">NOTIFICATIONS</string>
+    <string name="profile_action_account_upper">ACCOUNT</string>
+    <string name="profile_action_support_upper">SUPPORT</string>
+    <string name="profile_action_logout_upper">LOG OUT</string>
+    <string name="profile_phone_prefix">Phone: %s</string>
+    <string name="provider_self_details_format">Full Name: %1$s\nEmail: %2$s\nPhone: %3$s</string>
+
+    <string name="issue_reason_poor_quality">Poor Quality</string>
+    <string name="issue_reason_incomplete">Incomplete</string>
+    <string name="issue_reason_no_show">No Show</string>
+    <string name="issue_reason_overcharge">Overcharge</string>
+    <string name="issue_reason_damage">Damage</string>
+    <string name="issue_reason_other">Other</string>
+
+    <string name="analytics_total_bookings">Total Bookings</string>
+    <string name="analytics_completion_rate">Completion Rate</string>
+    <string name="analytics_acceptance_rate">Acceptance Rate</string>
+    <string name="analytics_avg_response">Avg Response</string>
+    <string name="analytics_no_response_data">No response data</string>
+
+    <string name="radius_1_km">1 km</string>
+    <string name="radius_5_km">5 km</string>
+    <string name="radius_10_km">10 km</string>
+    <string name="radius_20_km">20 km</string>
+    <string name="radius_25_km">25 km</string>
+    <string name="radius_50_km">50 km</string>
+
+    <string name="duration_30_min">30 min</string>
+    <string name="duration_60_min">60 min</string>
+    <string name="duration_90_min">90 min</string>
+    <string name="duration_120_min">120 min</string>
+
+    <string name="service_per_visit_default">/ visit</string>
+    <string name="map_marker_search_center">Your Search Center</string>
+    <string name="map_marker_public_area">Public Service Area</string>
+
+    <string name="weekday_short_mon">M</string>
+    <string name="weekday_short_tue">T</string>
+    <string name="weekday_short_wed">W</string>
+    <string name="weekday_short_thu">T</string>
+    <string name="weekday_short_fri">F</string>
+    <string name="weekday_short_sat">S</string>
+    <string name="weekday_short_sun">S</string>
+
+    <string name="moderation_reason_deactivate_hint">Reason (required for deactivation)</string>
+    <string name="package_moderate_title">Moderate: %s</string>
+    <string name="package_moderate_message">Set status to %s</string>
+    <string name="package_delete_title">Delete Package</string>
+    <string name="package_delete_message">Delete \"%s\"?</string>
+    <string name="admin_user_reason_hint">Reason / audit note (optional)</string>
+    <string name="label_email_value">Email: %s</string>
+    <string name="label_phone_value">Phone: %s</string>
+    <string name="label_registered_value">Registered: %s</string>
+    <string name="label_total_bookings_value">Total Bookings: %d</string>
+    <string name="label_location_value">Location: %s</string>
+    <string name="label_notes_value">Notes: %s</string>
+    <string name="label_customer_value">Customer: %s</string>
+    <string name="label_provider_value">Provider: %s</string>
+    <string name="label_related_booking_value">Related Booking: %s</string>
+    <string name="label_categories_value">Categories: %s</string>
+    <string name="label_booking_id_value">ID: %s</string>
+    <string name="admin_booking_parties_format">Customer: %1$s → Provider: %2$s</string>
+    <string name="admin_complaint_parties_format">Customer: %1$s • Provider: %2$s</string>
+    <string name="admin_complaint_booking_format">Booking: %s</string>
+    <string name="provider_photo_evidence_attached">Photo evidence attached</string>
+    <string name="verification_approval_note_hint">Approval note (optional)</string>
+
+    <!-- Provider Guided Onboarding -->
+    <string name="onboarding_title">Setup Your Services</string>
+    <string name="onboarding_subtitle">Add the services you offer. They will go live once an administrator verifies your account.</string>
+    <string name="onboarding_add_to_list">Add Service</string>
+    <string name="onboarding_added_header">Submitted Services (%1$d)</string>
+    <string name="onboarding_continue_dashboard">Continue to Dashboard</string>
+    <string name="onboarding_skip_for_now">Skip for Now</string>
+    <string name="onboarding_service_area_hint">Service Area (e.g. Debre Berhan)</string>
 </resources>
 

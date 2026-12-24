@@ -128,14 +128,14 @@
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="1 km" />
+                    android:text="@string/radius_1_km" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRadius5"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5 km" />
+                    android:text="@string/radius_5_km" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRadius10"
@@ -143,28 +143,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="10 km" />
+                    android:text="@string/radius_10_km" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRadius20"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="20 km" />
+                    android:text="@string/radius_20_km" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRadius25"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="25 km" />
+                    android:text="@string/radius_25_km" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRadius50"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="50 km" />
+                    android:text="@string/radius_50_km" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
     </LinearLayout>
@@ -210,8 +210,9 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <org.osmdroid.views.MapView
-            android:id="@+id/osmMapView"
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/googleMapFragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 

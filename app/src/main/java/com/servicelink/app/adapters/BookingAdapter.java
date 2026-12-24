@@ -82,7 +82,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
                         : "Provider: " + booking.getProviderName()
         );
         holder.tvDate.setText(booking.getBookingDate() + " • " + booking.getPreferredTime());
-        holder.tvPrice.setText(String.format(Locale.US, "$%.2f", booking.getPrice()));
+        holder.tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(booking.getPrice(), booking.getCurrency()));
         holder.tvStatus.setText(booking.getStatus());
 
         applyStatusStyle(context, holder.tvStatus, booking.getStatus());

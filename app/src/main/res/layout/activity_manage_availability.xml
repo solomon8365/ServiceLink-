@@ -156,21 +156,21 @@
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="30 min" />
+                        android:text="@string/duration_30_min" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipDuration60"
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="60 min" />
+                        android:text="@string/duration_60_min" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipDuration90"
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="90 min" />
+                        android:text="@string/duration_90_min" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipDuration120"
@@ -178,7 +178,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="120 min" />
+                        android:text="@string/duration_120_min" />
                 </com.google.android.material.chip.ChipGroup>
 
                 <TextView

@@ -161,25 +161,34 @@ public class SettingsActivity extends AppCompatActivity {
                 preferencesManager.setThemeMode(chosen);
             }
         });
+        chipGroupLanguage.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds == null || checkedIds.isEmpty()) {
+                return;
+            }
+            String chosen = getSelectedLanguage();
+            if (!chosen.equals(preferencesManager.getLanguage())) {
+                preferencesManager.setLanguage(chosen);
+            }
+        });
         btnSaveSettings.setOnClickListener(v -> savePreferences());
         findViewById(R.id.btnSettingsLogoutAll).setOnClickListener(v -> confirmLogoutAll());
         btnDeleteAccount.setOnClickListener(v -> showDeletionRequestDialog());
 
         findViewById(R.id.btnSettingsFaqs).setOnClickListener(v -> showInfoDialog(
                 getString(R.string.settings_faqs),
-                "1. How do I book a service?\nSelect a verified provider, pick an available date and slot, and confirm.\n\n2. How do providers get verified?\nProviders upload ID/license documents in Verification for admin review."
+                getString(R.string.settings_faqs_body)
         ));
         findViewById(R.id.btnSettingsContactSupport).setOnClickListener(v -> showInfoDialog(
                 getString(R.string.settings_contact_support),
-                "Email: support@servicelink.local\nHours: Mon–Sat, 08:30 AM – 05:30 PM\n\nYou can also report booking issues directly from your booking details."
+                getString(R.string.settings_contact_support_body)
         ));
         findViewById(R.id.btnSettingsTerms).setOnClickListener(v -> showInfoDialog(
                 getString(R.string.settings_terms),
-                "ServiceLink connects customers with verified local service providers. Bookings and cancellations follow provider availability and platform policies."
+                getString(R.string.settings_terms_body)
         ));
         findViewById(R.id.btnSettingsPrivacyPolicy).setOnClickListener(v -> showInfoDialog(
                 getString(R.string.settings_privacy_policy),
-                "We store only required account, booking, and preference data. Authentication tokens are encrypted locally and documents are access-controlled."
+                getString(R.string.settings_privacy_policy_body)
         ));
     }
 
@@ -202,7 +211,7 @@ public class SettingsActivity extends AppCompatActivity {
                 switchPromotions.setChecked(np.isPromotions());
 
                 checkThemeChip(settings.getThemeMode());
-                checkLanguageChip(settings.getLanguage());
+                checkLanguageChip(preferencesManager.getLanguage());
                 checkCurrencyChip(settings.getCurrencyDisplay());
                 checkDateFormatChip(settings.getDateFormat());
 
@@ -299,7 +308,7 @@ public class SettingsActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_change_password)
                 .setView(layout)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.action_save, (d, w) -> {
                     String cur = textOf(etCur);
                     String nw = textOf(etNew);
                     String cf = textOf(etConf);
@@ -330,7 +339,7 @@ public class SettingsActivity extends AppCompatActivity {
         layout.setPadding(pad, pad / 2, pad, 0);
 
         EditText etEmail = new EditText(this);
-        etEmail.setHint("Email Address");
+        etEmail.setHint(R.string.settings_email_hint);
         etEmail.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         EditText etCur = createPasswordInput(getString(R.string.current_password_label));
         layout.addView(etEmail);
@@ -339,7 +348,7 @@ public class SettingsActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_change_email)
                 .setView(layout)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(R.string.action_save, (d, w) -> {
                     progressBar.setVisibility(View.VISIBLE);
                     settingsRepository.changeEmail(textOf(etCur), textOf(etEmail), new SettingsRepository.UserUpdateCallback() {
                         @Override

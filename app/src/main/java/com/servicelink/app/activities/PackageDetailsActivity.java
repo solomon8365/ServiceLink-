@@ -101,9 +101,14 @@ public class PackageDetailsActivity extends AppCompatActivity {
         if (!pkg.getProviderLocation().isEmpty()) providerLine += " • " + pkg.getProviderLocation();
         tvProvider.setText(providerLine);
 
-        String priceLine = String.format(Locale.US, "%.2f", pkg.getPackagePrice());
+        String priceLine = com.servicelink.app.utils.CurrencyFormatter.format(pkg.getPackagePrice(), pkg.getCurrency());
         if (pkg.getDiscountPercent() > 0) {
-            priceLine += String.format(Locale.US, " (Save %.2f / %.0f%% off)", pkg.getSavingsAmount(), pkg.getDiscountPercent());
+            priceLine += String.format(
+                    Locale.US,
+                    " (Save %s / %.0f%% off)",
+                    com.servicelink.app.utils.CurrencyFormatter.format(pkg.getSavingsAmount(), pkg.getCurrency()),
+                    pkg.getDiscountPercent()
+            );
         }
         tvPrice.setText(priceLine);
         tvDuration.setText(String.format(Locale.US, "Estimated Duration: %d min", pkg.getDurationMinutes()));
@@ -112,7 +117,15 @@ public class PackageDetailsActivity extends AppCompatActivity {
         containerItems.removeAllViews();
         for (ServicePackage.PackageItem item : pkg.getServices()) {
             TextView tv = new TextView(this);
-            tv.setText(String.format(Locale.US, "• %s (%s) — %.2f", item.getTitle(), item.getCategoryName(), item.getPrice()));
+            String qtyPrefix = item.getQuantity() > 1 ? item.getQuantity() + "× " : "";
+            tv.setText(String.format(
+                    Locale.US,
+                    "• %s%s (%s) — %s",
+                    qtyPrefix,
+                    item.getTitle(),
+                    item.getCategoryName(),
+                    com.servicelink.app.utils.CurrencyFormatter.format(item.getPrice(), item.getCurrency())
+            ));
             tv.setTextColor(getColor(R.color.text_primary));
             tv.setTextSize(14f);
             tv.setPadding(0, 6, 0, 6);

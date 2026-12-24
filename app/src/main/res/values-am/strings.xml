@@ -1,11 +1,663 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ServiceLink</string>
+    <string name="tagline">አገልግሎቶችን ያግኙ። በእምነት ይዘዙ።</string>
+    <string name="welcome_title">ወደ ServiceLink እንኳን በደህና መጡ</string>
+    <string name="welcome_description">ታማኝ የአካባቢ ባለሙያዎች፣ ግልጽ ዋጋ እና ቀጥታ የቦታ ማስያዝ።</string>
+    <string name="get_started">ይጀምሩ</string>
+    <string name="create_account">መለያ ይፍጠሩ</string>
+    <string name="footer">ደንበኞችን እና አገልግሎት አቅራቢዎችን ያገናኛል</string>
+
+    <!-- Splash -->
+    <string name="splash_subtitle">ታማኝ የአካባቢ አገልግሎት መድረክ</string>
+
+    <!-- Auth: Login -->
+    <string name="login_title">እንኳን በደህና ተመለሱ</string>
+    <string name="login_subtitle">አገልግሎቶችዎ በቀላሉ።</string>
+    <string name="email_label">ኢሜይል አድራሻ</string>
+    <string name="password_label">የይለፍ ቃል</string>
+    <string name="remember_me">አስታውሰኝ</string>
+    <string name="forgot_password">የይለፍ ቃል ረሱ?</string>
+    <string name="login_button">ግባ</string>
+    <string name="no_account_prompt">ለServiceLink አዲስ ነዎት?</string>
+    <string name="register_link">መለያ ይፍጠሩ</string>
+    <string name="forgot_password_title">የይለፍ ቃል ዳግም ማስጀመር</string>
+    <string name="forgot_password_message">እባክዎ የServiceLink አስተዳዳሪዎን ያነጋግሩ ወይም በExpress API ላይ ሲነቃ የይለፍ ቃል መልሶ ማግኛ አገልግሎቱን ይጠቀሙ።</string>
+    <string name="auth_server_info">የተገናኘ API፦ %1$s</string>
+    <string name="signing_in_progress">በመግባት ላይ…</string>
+    <string name="creating_account_progress">መለያ በመፍጠር ላይ…</string>
+    <string name="verifying_session_progress">ክፍለ-ጊዜን በማረጋገጥ ላይ…</string>
+    <string name="auth_error_title">የማረጋገጫ ስህተት</string>
+    <string name="action_retry">እንደገና ሞክር</string>
+    <string name="action_sign_in_again">ግባ</string>
+    <string name="offline_session_warning">ክፍለ-ጊዜዎን ለማረጋገጥ ከServiceLink አገልጋይ ጋር መገናኘት አልተቻለም። አውታረ መረብዎን ወይም የአገልጋይ አድራሻውን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+
+    <!-- Auth: Register -->
+    <string name="register_title">መለያ ይፍጠሩ</string>
+    <string name="register_subtitle">በሰከንዶች ውስጥ ServiceLinkን ይቀላቀሉ።</string>
+    <string name="full_name_label">ሙሉ ስም</string>
+    <string name="phone_label">ስልክ ቁጥር</string>
+    <string name="confirm_password_label">የይለፍ ቃል ያረጋግጡ</string>
+    <string name="account_type_label">የመለያ አይነት</string>
+    <string name="role_customer">ደንበኛ</string>
+    <string name="role_customer_desc">ታማኝ ባለሙያዎችን ይዘዙ</string>
+    <string name="role_provider">አቅራቢ</string>
+    <string name="role_provider_desc">አገልግሎቶችዎን ያቅርቡ</string>
+    <string name="role_admin">አስተዳዳሪ</string>
+    <string name="accept_terms">በውሎች እና በግላዊነት ፖሊሲ እስማማለሁ</string>
+    <string name="terms_title">ውሎች እና ሁኔታዎች</string>
+    <string name="terms_summary">ServiceLink ደንበኞችን ከገለልተኛ አገልግሎት አቅራቢዎች ጋር ያገናኛል። ክፍያዎች እና ቦታ ማስያዣዎች የመድረኩን መመሪያዎች ይከተላሉ።</string>
+    <string name="register_button">መለያ ይፍጠሩ</string>
+    <string name="have_account_prompt">ቀድሞውኑ መለያ አለዎት?</string>
+    <string name="login_link">ግባ</string>
+    <string name="register_success_login_prompt">መለያ ተፈጥሯል። እባክዎ ይግቡ።</string>
+
+    <!-- Auth & Network Messages -->
+    <string name="login_success_default">በተሳካ ሁኔታ ገብተዋል።</string>
+    <string name="register_success_default">መለያ በተሳካ ሁኔታ ተፈጥሯል።</string>
+    <string name="logout_success">በተሳካ ሁኔታ ወጥተዋል።</string>
+    <string name="error_invalid_server_response">ከአገልጋዩ ልክ ያልሆነ ምላሽ ተገኝቷል።</string>
+    <string name="error_unsupported_role">ይህ የመለያ ሚና ለዚህ እርምጃ ፈቃድ የለውም።</string>
+    <string name="error_session_expired">ክፍለ-ጊዜዎ አልቋል። እባክዎ እንደገና ይግቡ።</string>
+    <string name="error_session_storage">ክፍለ-ጊዜዎን በዚህ መሳሪያ ላይ በደህንነት ማስቀመጥ አልተቻለም።</string>
+    <string name="error_login_failed">መግባት አልተሳካም። እባክዎ መረጃዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="error_register_failed">ምዝገባ አልተሳካም። እባክዎ ዝርዝሮችዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="error_server_unavailable">የServiceLink አገልጋይ በአሁኑ ጊዜ አይገኝም። እባክዎ ቆይተው ይሞክሩ።</string>
+    <string name="error_invalid_credentials">ልክ ያልሆነ ኢሜይል ወይም የይለፍ ቃል።</string>
+    <string name="error_access_denied">መዳረሻ ተከልክሏል። ይህን ክፍል ለመክፈት ፈቃድ የለዎትም።</string>
+    <string name="error_email_exists">በዚህ ኢሜይል አድራሻ የተመዘገበ መለያ አለ።</string>
+    <string name="error_server_error">የአገልጋይ ስህተት ተከስቷል። እባክዎ በቅርቡ እንደገና ይሞክሩ።</string>
+    <string name="error_network_timeout">ግንኙነቱ ጊዜው አልፏል። አገልጋዩ መስራቱን እና መገኘቱን ያረጋግጡ።</string>
+    <string name="error_connection_refused">የServiceLink አገልጋይ ግንኙነቱን ውድቅ አድርጓል።</string>
+    <string name="error_unknown_host">የአገልጋዩን አድራሻ ማግኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡ።</string>
+    <string name="error_bad_request">ልክ ያልሆነ ጥያቄ (HTTP 400)። እባክዎ መረጃዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="error_server_unreachable">ከServiceLink አገልጋይ ጋር መገናኘት አልተቻለም። የአገልጋዩን ሁኔታ ያረጋግጡ።</string>
+    <string name="error_no_internet">ከአገልጋዩ ጋር መገናኘት አልተቻለም። እባክዎ የኢንተርኔት ወይም የWi-Fi ግንኙነትዎን ያረጋግጡ።</string>
+    <string name="error_unexpected_network">ያልተጠበቀ የአውታረ መረብ ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">ሙሉ ስም ያስገቡ (ቢያንስ 2 ፊደላት)።</string>
+    <string name="error_email_invalid">ትክክለኛ የኢሜይል አድራሻ ያስገቡ።</string>
+    <string name="error_phone_invalid">ትክክለኛ ስልክ ቁጥር ያስገቡ።</string>
+    <string name="error_password_short">የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት።</string>
+    <string name="error_password_mismatch">የይለፍ ቃሎቹ አይዛመዱም።</string>
+    <string name="error_terms_required">ለመቀጠል ውሎች እና ሁኔታዎችን ይቀበሉ።</string>
+    <string name="error_date_required">የቦታ ማስያዣ ቀን ይምረጡ።</string>
+    <string name="error_time_required">የጊዜ ክፍተት ይምረጡ።</string>
+    <string name="error_location_required">የአገልግሎት አካባቢ ያስገቡ።</string>
+    <string name="error_description_required">አጭር መግለጫ ያስገቡ።</string>
+
+    <!-- Customer Dashboard & Explore -->
+    <string name="customer_welcome">ሰላም፣ %1$s</string>
+    <string name="customer_subtitle">ታማኝ የአካባቢ ባለሙያዎችን ያግኙ</string>
+    <string name="sample_data_badge">የቅድመ-እይታ ውሂብ</string>
+    <string name="search_services_hint">አገልግሎቶችን ይፈልጉ</string>
+    <string name="section_categories">ምድቦች</string>
+    <string name="section_popular_services">ታዋቂ</string>
+    <string name="section_recommended_providers">በአቅራቢያ</string>
+    <string name="section_recent_bookings">የቅርብ ጊዜ እንቅስቃሴ</string>
+    <string name="view_all">ሁሉንም ይመልከቱ</string>
+    <string name="all_categories">ሁሉም</string>
+    <string name="explore_title">አገልግሎቶችን ያስሱ</string>
+    <string name="empty_services_title">እዚህ ምንም የለም</string>
+    <string name="empty_services_message">ሌላ ምድብ ይሞክሩ ወይም ፍለጋዎን ያጽዱ።</string>
+    <string name="clear_filters">ዳግም አስጀምር</string>
+
+    <!-- Categories -->
+    <string name="cat_plumbing">የቧንቧ ስራ</string>
+    <string name="cat_electrical">የኤሌክትሪክ ስራ</string>
+    <string name="cat_cleaning">ጽዳት</string>
+    <string name="cat_painting">ቀለም ቅብ</string>
+    <string name="cat_carpentry">የእንጨት ስራ</string>
+    <string name="cat_transportation">ትራንስፖርት</string>
+    <string name="cat_beauty">ውበት እና እንክብካቤ</string>
+    <string name="cat_computer_repair">የኮምፒውተር ጥገና</string>
+
+    <!-- Service Details -->
+    <string name="service_details_title">የአገልግሎት ዝርዝሮች</string>
+    <string name="about_service">ስለዚህ አገልግሎት</string>
+    <string name="service_provider_label">አገልግሎት አቅራቢ</string>
+    <string name="availability_label">የተለመደ ተገኝነት</string>
+    <string name="verified_provider">የተረጋገጠ</string>
+    <string name="book_now">አሁን ይዘዙ</string>
+    <string name="rating_format">%.1f (%d ግምገማዎች)</string>
+    <string name="price_format">%.2f %s</string>
+
+    <!-- Booking Screen -->
+    <string name="booking_title">አገልግሎት ይዘዙ</string>
+    <string name="booking_service_summary">የተመረጠ አገልግሎት</string>
+    <string name="booking_date_label">ቀን</string>
+    <string name="booking_time_label">ሰዓት</string>
+    <string name="booking_location_label">አካባቢ</string>
+    <string name="booking_notes_label">ማስታወሻዎች (አማራጭ)</string>
+    <string name="submit_booking">አሁን ይዘዙ</string>
+    <string name="booking_confirm_title">ቦታ ማስያዝ ያረጋግጡ?</string>
+    <string name="booking_confirm_message">%1$s ከ%2$s ጋር በ%3$s በ%4$s ይጠይቁ?</string>
+    <string name="booking_preview_success">ቦታ ማስያዝ ተረጋግጧል።</string>
+    <string name="booking_select_date">ቀን ይምረጡ</string>
+    <string name="booking_select_time">ሰዓት ይምረጡ</string>
+    <string name="booking_location_hint">አካባቢ ያስገቡ</string>
+    <string name="booking_notes_hint">አማራጭ ማስታወሻዎች</string>
+    <string name="booking_summary_title">ማጠቃለያ</string>
+    <string name="booking_total_label">ጠቅላላ</string>
+    <string name="booking_price_unavailable">ዋጋ በዝርዝሩ ላይ</string>
+    <string name="booking_no_slots">ለዚህ ቀን ክፍት ሰዓቶች የሉም።</string>
+    <string name="booking_select_slot_hint">የጊዜ ክፍተት ይምረጡ።</string>
+    <string name="booking_time_dialog_title">ሰዓት ይምረጡ</string>
+    <string name="booking_service_label">አገልግሎት</string>
+    <string name="booking_provider_label">አቅራቢ</string>
+    <string name="booking_submit_in_progress">በማስያዝ ላይ…</string>
+    <string name="error_booking_notes_too_long">ማስታወሻዎች 2000 ፊደላት ወይም ከዚያ በታች መሆን አለባቸው።</string>
+    <string name="error_booking_location_length">አካባቢ ከ3 እስከ 255 ፊደላት መሆን አለበት።</string>
+
+    <!-- Booking History -->
+    <string name="booking_history_title">ቦታ ማስያዣዎች</string>
+    <string name="provider_requests_title">ጥያቄዎች</string>
+    <string name="view_details">ዝርዝር ይመልከቱ</string>
+    <string name="cancel_booking">ሰርዝ</string>
+    <string name="accept_booking">ተቀበል</string>
+    <string name="reject_booking">ውድቅ አድርግ</string>
+    <string name="empty_bookings_title">እዚህ ምንም የለም</string>
+    <string name="empty_bookings_message">ከዚህ ማጣሪያ ጋር የሚዛመድ ቦታ ማስያዝ የለም።</string>
+    <string name="status_all">ሁሉም</string>
+    <string name="status_pending">በመጠባበቅ ላይ</string>
+    <string name="status_accepted">ተቀባይነት አግኝቷል</string>
+    <string name="status_rejected">ውድቅ ተደርጓል</string>
+    <string name="status_in_progress">በሂደት ላይ</string>
+    <string name="status_completed">ተጠናቋል</string>
+    <string name="status_cancelled">ተሰርዟል</string>
+    <string name="confirm_cancel_title">ቦታ ማስያዝ ይሰረዝ?</string>
+    <string name="confirm_cancel_message">ለ%1$s ያደረጉትን ቦታ ማስያዝ መሰረዝ ይፈልጋሉ?</string>
+    <string name="confirm_action_yes">አረጋግጥ</string>
+    <string name="action_dismiss">ዝጋ</string>
+
+    <!-- Provider Dashboard -->
+    <string name="provider_welcome">የአቅራቢ ማዕከል</string>
+    <string name="provider_summary_subtitle">አገልግሎቶችን፣ መርሃ ግብርን እና ጥያቄዎችን ያስተዳድሩ።</string>
+    <string name="kpi_total_services">ጠቅላላ አገልግሎቶች</string>
+    <string name="kpi_pending_bookings">በመጠባበቅ ላይ</string>
+    <string name="kpi_completed_bookings">ተጠናቋል</string>
+    <string name="manage_services">አገልግሎቶቼ</string>
+    <string name="manage_availability">ተገኝነትን ያስተዳድሩ</string>
+    <string name="recent_booking_requests">የቅርብ ጊዜ የቦታ ማስያዝ ጥያቄዎች</string>
+    <string name="provider_services_title">አገልግሎቶቼ</string>
+    <string name="add_service">አገልግሎት ያክሉ</string>
+    <string name="availability_dialog_title">የስራ ተገኝነት (ናሙና)</string>
+    <string name="availability_dialog_message">ሰኞ–አርብ: 08:00 AM – 06:00 PM\nቅዳሜ: 09:00 AM – 02:00 PM\nእሁድ: ዝግ</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_welcome">የአስተዳዳሪ መቆጣጠሪያ ማዕከል</string>
+    <string name="admin_role_guard_note">በሚና የተጠበቀ ክፍል፦ የJWT እና የአስተዳዳሪ ሚና ማረጋገጫ ተግባራዊ ሆኗል።</string>
+    <string name="kpi_total_users">ጠቅላላ ተጠቃሚዎች</string>
+    <string name="kpi_total_providers">አቅራቢዎች</string>
+    <string name="kpi_total_bookings">ጠቅላላ ቦታ ማስያዣዎች</string>
+    <string name="kpi_pending_verifications">በመጠባበቅ ላይ ያሉ ማረጋገጫዎች</string>
+    <string name="admin_management_section">የመድረክ አስተዳደር</string>
+    <string name="admin_users_title">የተጠቃሚዎች አስተዳደር</string>
+    <string name="admin_users_desc">መለያዎችን፣ ሚናዎችን እና የእገዳ ሁኔታን ይመልከቱ።</string>
+    <string name="admin_categories_title">የምድቦች አስተዳደር</string>
+    <string name="admin_categories_desc">የአገልግሎት ምድቦችን ያክሉ፣ ያደራጁ እና ያዋቅሩ።</string>
+    <string name="admin_complaints_title">የቅሬታዎች አስተዳደር</string>
+    <string name="admin_complaints_desc">የደንበኛ እና አቅራቢ ክርክሮችን ይገምግሙ።</string>
+    <string name="admin_providers_title">የአቅራቢ ማረጋገጫ ወረፋ</string>
+    <string name="admin_providers_desc">በመጠባበቅ ላይ ያሉ የአቅራቢ ማመልከቻዎችን ያጽድቁ ወይም ውድቅ ያድርጉ።</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">ማሳወቂያዎች</string>
+    <string name="mark_all_read">ሁሉንም እንደተነበበ ምልክት አድርግ</string>
+    <string name="empty_notifications_title">ሁሉም ተነበዋል</string>
+    <string name="empty_notifications_message">አዲስ ማሳወቂያዎች የሉም።</string>
+
+    <!-- Profile -->
+    <string name="profile_title">መገለጫዬ</string>
+    <string name="account_details">የመለያ ዝርዝሮች</string>
+    <string name="account_security_note">በJWT ክፍለ-ጊዜ የተረጋገጠ</string>
+    <string name="logout_button">ውጣ</string>
+    <string name="logout_confirm_title">ይውጡ?</string>
+    <string name="logout_confirm_message">ከመለያዎ ወጥተው በዚህ መሳሪያ ላይ ያለውን ክፍለ-ጊዜ ያጽዱ?</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">መነሻ</string>
+    <string name="nav_explore">ያስሱ</string>
+    <string name="nav_bookings">ቦታ ማስያዣዎች</string>
+    <string name="nav_notifications">ማንቂያዎች</string>
+    <string name="nav_profile">መገለጫ</string>
+    <string name="nav_dashboard">ዳሽቦርድ</string>
+    <string name="nav_services">አገልግሎቶች</string>
+    <string name="nav_users">ተጠቃሚዎች</string>
+    <string name="nav_providers">አቅራቢዎች</string>
+    <string name="nav_complaints">ቅሬታዎች</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">ወደ ኋላ ተመለስ</string>
+    <string name="cd_notifications">ማሳወቂያዎችን ክፈት</string>
+    <string name="cd_profile">መገለጫ ክፈት</string>
+    <string name="cd_service_image">የአገልግሎት ምስል</string>
+    <string name="cd_category_icon">የምድብ አዶ</string>
+    <string name="cd_verified">የተረጋገጠ አቅራቢ</string>
+
+    <!-- Stage 4 Customer Discovery, Provider Profile, Booking Details & Reviews -->
+    <string name="section_upcoming_booking">የሚመጣ ቦታ ማስያዝ</string>
+    <string name="sort_label">ደርድር</string>
+    <string name="sort_popular">ታዋቂ</string>
+    <string name="sort_price_low">ዋጋ፦ ከዝቅተኛ ወደ ከፍተኛ</string>
+    <string name="sort_price_high">ዋጋ፦ ከከፍተኛ ወደ ዝቅተኛ</string>
+    <string name="sort_rating">ከፍተኛ ደረጃ</string>
+    <string name="filter_max_price_hint">ከፍተኛ ዋጋ (ETB)</string>
+    <string name="apply_filters">ተግብር</string>
+    <string name="load_more">ተጨማሪ ጫን</string>
+    <string name="view_provider_profile">የአቅራቢ መገለጫ ይመልከቱ</string>
+    <string name="provider_profile_title">የአቅራቢ መገለጫ</string>
+    <string name="provider_services_section">የሚሰጡ አገልግሎቶች</string>
+    <string name="provider_reviews_section">ግምገማዎች</string>
+    <string name="service_reviews_section">የደንበኛ ግምገማዎች</string>
+    <string name="no_reviews_yet">እስካሁን የደንበኛ ግምገማዎች የሉም።</string>
+    <string name="public_contact_label">የህዝብ መገኛ</string>
+    <string name="contact_hidden_notice">የመገኛ ዝርዝሮች ቦታ ማስያዙ ከተረጋገጠ በኋላ ይጋራሉ።</string>
+
+    <!-- Booking Creation & Details -->
+    <string name="availability_loading">የአቅራቢ ተገኝነትን በማረጋገጥ ላይ…</string>
+    <string name="availability_unavailable">አቅራቢው በተመረጠው ቀን አይገኝም። እባክዎ ሌላ ቀን ይምረጡ።</string>
+    <string name="availability_slots_label">ክፍት የጊዜ ክፍተቶች</string>
+    <string name="error_past_booking_date">የቦታ ማስያዣ ቀን ያለፈ ቀን መሆን አይችልም።</string>
+    <string name="booking_created_success">የቦታ ማስያዝ ጥያቄ በተሳካ ሁኔታ ቀርቧል።</string>
+    <string name="booking_cancelled_success">ቦታ ማስያዝ በተሳካ ሁኔታ ተሰርዟል።</string>
+    <string name="booking_details_title">የቦታ ማስያዝ ዝርዝሮች</string>
+    <string name="booking_status_history">የሁኔታ ታሪክ</string>
+    <string name="booking_cancel_reason_hint">የመሰረዝ ምክንያት (አማራጭ)</string>
+    <string name="booking_non_cancellable">ይህ ቦታ ማስያዝ ከዚህ በኋላ መሰረዝ አይቻልም።</string>
+    <string name="write_review">ግምገማ ይጻፉ</string>
+    <string name="review_already_submitted">ግምገማ ቀርቧል</string>
+
+    <!-- Review Submission -->
+    <string name="review_title">አገልግሎቱን ይገምግሙ</string>
+    <string name="review_rating_label">ደረጃዎ (ከ1 እስከ 5 ኮከቦች)</string>
+    <string name="review_comment_label">ልምድዎን ያጋሩ</string>
+    <string name="review_comment_hint">ሰዓት አክባሪነትን፣ የስራ ጥራትን እና ሙያዊ ብቃትን ይግለጹ…</string>
+    <string name="submit_review">ግምገማ ያስገቡ</string>
+    <string name="error_rating_required">እባክዎ ከ1 እስከ 5 የኮከብ ደረጃ ይምረጡ።</string>
+    <string name="error_review_comment_required">እባክዎ አጭር የግምገማ አስተያየት ይጻፉ።</string>
+    <string name="review_submitted_success">አመሰግናለሁ! ግምገማዎ ታትሟል።</string>
+
+    <!-- Stage 4 API & Network Errors -->
+    <string name="error_not_found">የተጠየቀው መረጃ አልተገኘም።</string>
+    <string name="error_conflict_action">ይህ እርምጃ ከአሁኑ ሁኔታ ጋር ስለሚጋጭ ሊጠናቀቅ አልቻለም።</string>
+    <string name="error_load_categories">የአገልግሎት ምድቦችን መጫን አልተቻለም።</string>
+    <string name="error_load_services">አገልግሎቶችን ከአገልጋዩ መጫን አልተቻለም።</string>
+    <string name="error_load_service_details">የአገልግሎት ዝርዝሮችን መጫን አልተቻለም።</string>
+    <string name="error_load_availability">የአቅራቢ ተገኝነትን ማረጋገጥ አልተቻለም።</string>
+    <string name="error_load_providers">የተመከሩ አቅራቢዎችን መጫን አልተቻለም።</string>
+    <string name="error_load_provider_profile">የአቅራቢ መገለጫን መጫን አልተቻለም።</string>
+    <string name="error_create_booking">የቦታ ማስያዝ ጥያቄ ማቅረብ አልተቻለም።</string>
+    <string name="error_load_bookings">ቦታ ማስያዣዎችን መጫን አልተቻለም።</string>
+    <string name="error_load_booking_details">የቦታ ማስያዝ ዝርዝሮችን መጫን አልተቻለም።</string>
+    <string name="error_cancel_booking">ይህን ቦታ ማስያዝ መሰረዝ አልተቻለም።</string>
+    <string name="error_load_reviews">ግምገማዎችን መጫን አልተቻለም።</string>
+    <string name="error_submit_review">ግምገማ ማስገባት አልተቻለም።</string>
+    <string name="error_load_notifications">ማሳወቂያዎችን መጫን አልተቻለም።</string>
+    <string name="error_mark_notification_read">የማሳወቂያ ሁኔታን ማዘመን አልተቻለም።</string>
+    <string name="notifications_marked_read">ሁሉም ማሳወቂያዎች እንደተነበቡ ምልክት ተደርጓል።</string>
+    <string name="no_upcoming_booking">እስካሁን የሚመጡ ቦታ ማስያዣዎች የሉም። አገልግሎቶችን ያስሱ።</string>
+
+    <!-- Stage 5 Service Provider Dashboard & Profile -->
+    <string name="provider_dashboard_greeting">እንኳን በደህና ተመለሱ፣ %1$s</string>
+    <string name="kpi_accepted_bookings">ተቀባይነት ያገኙ</string>
+    <string name="kpi_total_reviews">ግምገማዎች</string>
+    <string name="kpi_average_rating">አማካይ ደረጃ</string>
+    <string name="view_bookings">ቦታ ማስያዣዎችን ይመልከቱ</string>
+    <string name="view_profile">መገለጫ ይመልከቱ</string>
+    <string name="view_reviews">የደንበኛ ግምገማዎች</string>
+    <string name="edit_profile">መገለጫ አርትዕ</string>
+    <string name="edit_provider_profile_title">የአቅራቢ መገለጫ አርትዕ</string>
+    <string name="business_name_label">የንግድ / አቅራቢ ስም</string>
+    <string name="provider_specialty_label">ዋና ልዩ ሙያ</string>
+    <string name="provider_location_label">የአገልግሎት አድራሻ / አካባቢ</string>
+    <string name="provider_bio_label">የአገልግሎት መግለጫ / ታሪክ</string>
+    <string name="provider_experience_label">የልምድ ዓመታት</string>
+    <string name="change_photo">ፎቶ አርትዕ</string>
+    <string name="save_changes">ለውጦችን አስቀምጥ</string>
+    <string name="verification_status_verified">የተረጋገጠ አቅራቢ</string>
+    <string name="verification_status_pending">ማረጋገጫ በመጠባበቅ ላይ</string>
+    <string name="verification_status_rejected">ማረጋገጫ ውድቅ ተደርጓል</string>
+    <string name="profile_updated_success">የአቅራቢ መገለጫ በተሳካ ሁኔታ ተዘምኗል።</string>
+    <string name="error_business_name_required">እባክዎ የንግድ ወይም የአቅራቢ ስምዎን ያስገቡ።</string>
+    <string name="error_location_area_required">እባክዎ የአገልግሎት አካባቢዎን ያስገቡ።</string>
+    <string name="error_experience_invalid">እባክዎ ትክክለኛ የዓመታት ቁጥር (0–80) ያስገቡ።</string>
+    <string name="error_load_provider_dashboard">የአቅራቢ ዳሽቦርድን መጫን አልተቻለም።</string>
+    <string name="error_update_provider_profile">የአቅራቢ መገለጫን ማዘመን አልተቻለም።</string>
+
+    <!-- Stage 5 Service CRUD & Image Upload -->
+    <string name="add_service_title">አዲስ አገልግሎት ያክሉ</string>
+    <string name="edit_service_title">አገልግሎት አርትዕ</string>
+    <string name="service_name_label">የአገልግሎት ስም</string>
+    <string name="service_category_label">የአገልግሎት ምድብ</string>
+    <string name="service_description_label">የአገልግሎት መግለጫ</string>
+    <string name="service_price_label">ዋጋ (ETB)</string>
+    <string name="service_price_unit_label">የዋጋ መለኪያ (ለምሳሌ / ጉብኝት፣ / ሰዓት)</string>
+    <string name="service_availability_label">የተገኝነት ማጠቃለያ</string>
+    <string name="service_availability_hint">ለምሳሌ ሰኞ–ቅዳሜ • 08:00 AM – 06:00 PM</string>
+    <string name="service_active_switch">አገልግሎቱ ንቁ እና ለደንበኞች የሚታይ ነው</string>
+    <string name="service_image_label">የአገልግሎት ምስል</string>
+    <string name="upload_service_image">ምስል ይምረጡ እና ይስቀሉ</string>
+    <string name="uploading_image">ምስል በመስቀል ላይ…</string>
+    <string name="image_uploaded_success">ምስል በተሳካ ሁኔታ ተሰቅሏል።</string>
+    <string name="error_image_invalid_type">የማይደገፍ የፋይል አይነት። እባክዎ JPEG፣ PNG ወይም WEBP ምስል ይምረጡ።</string>
+    <string name="error_image_too_large">ምስሉ ከ5 MB ገደብ በላይ ነው። እባክዎ ትንሽ ምስል ይምረጡ።</string>
+    <string name="error_image_read">የተመረጠውን የምስል ፋይል ማንበብ አልተቻለም።</string>
+    <string name="error_upload_image">ምስል መስቀል አልተሳካም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="error_service_title_required">እባክዎ የአገልግሎት ስም ያስገቡ (ቢያንስ 3 ፊደላት)።</string>
+    <string name="error_category_required">እባክዎ የአገልግሎት ምድብ ይምረጡ።</string>
+    <string name="error_price_invalid">እባክዎ ከ0 በላይ የሆነ ትክክለኛ ዋጋ ያስገቡ።</string>
+    <string name="error_price_unit_required">እባክዎ የዋጋ መለኪያ ይግለጹ (ለምሳሌ / ሰዓት)።</string>
+    <string name="create_service_button">አገልግሎት አትም</string>
+    <string name="update_service_button">የአገልግሎት ለውጦችን አስቀምጥ</string>
+    <string name="service_created_success">አገልግሎት በተሳካ ሁኔታ ታትሟል።</string>
+    <string name="service_updated_success">አገልግሎት በተሳካ ሁኔታ ተዘምኗል።</string>
+    <string name="service_deleted_success">አገልግሎት በተሳካ ሁኔታ ተሰርዟል።</string>
+    <string name="error_create_service">አገልግሎት መፍጠር አልተቻለም።</string>
+    <string name="error_update_service">አገልግሎት ማዘመን አልተቻለም።</string>
+    <string name="error_delete_service">አገልግሎት መሰረዝ አልተቻለም።</string>
+    <string name="delete_service_title">አገልግሎት ይሰረዝ?</string>
+    <string name="delete_service_message">\"%1$s\" ይሰረዝ? ይህ እርምጃ ሊመለስ አይችልም።</string>
+    <string name="edit_action">አርትዕ</string>
+    <string name="delete_action">ሰርዝ</string>
+    <string name="status_active">ንቁ</string>
+    <string name="status_inactive">ንቁ ያልሆነ</string>
+    <string name="empty_provider_services_title">እስካሁን የታተሙ አገልግሎቶች የሉም</string>
+    <string name="empty_provider_services_message">የመጀመሪያ አገልግሎትዎን ለማተም አገልግሎት ያክሉን ይንኩ።</string>
+
+    <!-- Stage 5 Availability Management -->
+    <string name="availability_title">ተገኝነት</string>
+    <string name="availability_accepting_switch">አዲስ የቦታ ማስያዝ ጥያቄዎችን በመቀበል ላይ</string>
+    <string name="availability_weekly_header">ሳምንታዊ የስራ መርሃ ግብር</string>
+    <string name="availability_unconfigured_banner">እስካሁን የተቀመጠ የተገኝነት መርሃ ግብር የለም። ደንበኞች እንዲያስይዙዎት የስራ ቀናትን ያንቁ እና ያስቀምጡ።</string>
+    <string name="availability_unavailable_dates_header">ዝግ / የተከለከሉ ቀናት</string>
+    <string name="add_unavailable_date">ዝግ ቀን ያክሉ</string>
+    <string name="no_unavailable_dates">ምንም የተከለከሉ ቀናት አልተዋቀሩም።</string>
+    <string name="save_availability">ተገኝነትን አስቀምጥ</string>
+    <string name="availability_saved_success">የተገኝነት መርሃ ግብር በተሳካ ሁኔታ ተቀምጧል።</string>
+    <string name="error_save_availability">የተገኝነት መርሃ ግብርን ማስቀመጥ አልተቻለም።</string>
+    <string name="error_invalid_time_range">ለ%1$s የመጀመሪያ ሰዓት ከመጨረሻ ሰዓት በፊት መሆን አለበት።</string>
+    <string name="start_time_label">መጀመሪያ፦ %1$s</string>
+    <string name="end_time_label">መጨረሻ፦ %1$s</string>
+    <string name="day_unavailable">ዝግ</string>
+
+    <!-- Stage 5 Provider Bookings & Lifecycle -->
+    <string name="provider_booking_details_title">የቦታ ማስያዝ ጥያቄ ዝርዝሮች</string>
+    <string name="confirm_accept_title">የቦታ ማስያዝ ጥያቄ ይቀበሉ?</string>
+    <string name="confirm_accept_message">በ%2$s የተጠየቀውን \"%1$s\" መቀበል ይፈልጋሉ?</string>
+    <string name="confirm_reject_title">የቦታ ማስያዝ ጥያቄ ውድቅ ይደረግ?</string>
+    <string name="confirm_reject_message">የ%1$sን \"%2$s\" ጥያቄ ውድቅ ለማድረግ ምክንያት ያስገቡ፦</string>
+    <string name="reject_reason_hint">ውድቅ የተደረገበት ምክንያት (ያስፈልጋል)</string>
+    <string name="error_reject_reason_required">እባክዎ ይህን ቦታ ማስያዝ ውድቅ ለማድረግ ምክንያት ያቅርቡ።</string>
+    <string name="booking_accepted_success">የቦታ ማስያዝ ጥያቄ ተቀባይነት አግኝቷል።</string>
+    <string name="booking_rejected_success">የቦታ ማስያዝ ጥያቄ ውድቅ ተደርጓል።</string>
+    <string name="booking_status_updated_success">የቦታ ማስያዝ ሁኔታ ወደ %1$s ተዘምኗል።</string>
+    <string name="error_accept_booking">ቦታ ማስያዙን መቀበል አልተቻለም።</string>
+    <string name="error_reject_booking">ቦታ ማስያዙን ውድቅ ማድረግ አልተቻለም።</string>
+    <string name="error_update_booking_status">የቦታ ማስያዝ ሁኔታን ማዘመን አልተቻለም።</string>
+    <string name="action_start_service">አገልግሎቱን ጀምር (በሂደት ላይ)</string>
+    <string name="action_mark_completed">እንደተጠናቀቀ ምልክት አድርግ</string>
+    <string name="confirm_status_title">የቦታ ማስያዝ ሁኔታ ይዘመን?</string>
+    <string name="confirm_status_message">የ\"%1$s\" ቦታ ማስያዝ ሁኔታን ወደ %2$s ይቀይሩ?</string>
+    <string name="customer_contact_note">ደንበኛ፦ %1$s</string>
+    <string name="rejection_reason_display">ውድቅ የተደረገበት ምክንያት፦ %1$s</string>
+
+    <!-- Stage 5 Provider Reviews -->
+    <string name="provider_reviews_title">ግምገማዎች</string>
+    <string name="provider_reviews_readonly_note">የደንበኛ ደረጃዎች እና አስተያየቶች ከተጠናቀቁ ቦታ ማስያዣዎች የተረጋገጡ እና የማይቀየሩ ናቸው።</string>
+    <string name="average_rating_summary">%.1f ★ አማካይ በ%d ግምገማዎች</string>
+    <string name="related_service_format">አገልግሎት፦ %1$s</string>
+
+    <!-- Stage 6 Administrator Dashboard & Navigation -->
+    <string name="admin_dashboard_subtitle">የመድረክ ስራዎች እና የደህንነት አጠቃላይ እይታ</string>
+    <string name="kpi_total_customers">ደንበኞች</string>
+    <string name="kpi_verified_providers">የተረጋገጡ አቅራቢዎች</string>
+    <string name="kpi_admin_pending_bookings">በመጠባበቅ ላይ ያሉ ቦታ ማስያዣዎች</string>
+    <string name="kpi_total_complaints">ቅሬታዎች</string>
+    <string name="admin_recent_users">የቅርብ ጊዜ ምዝገባዎች</string>
+    <string name="admin_recent_bookings">የቅርብ ጊዜ የቦታ ማስያዝ እንቅስቃሴ</string>
+    <string name="admin_recent_complaints">የቅርብ ጊዜ ቅሬታዎች</string>
+    <string name="admin_bookings_title">የቦታ ማስያዝ ክትትል</string>
+    <string name="admin_bookings_desc">በስርዓቱ ውስጥ ያሉ ቦታ ማስያዣዎችን፣ ስረዛዎችን እና የሁኔታ ታሪክን ይከታተሉ።</string>
+    <string name="admin_reports_title">የስርዓት ሪፖርቶች</string>
+    <string name="admin_reports_desc">የምዝገባ፣ የቦታ ማስያዝ እና የምድብ ተወዳጅነት መለኪያዎችን ይመልከቱ።</string>
+    <string name="admin_categories_manage_desc">የአገልግሎት ምድቦችን ያክሉ፣ ያርትዑ፣ ያንቁ ወይም በደህንነት ያስወግዱ።</string>
+    <string name="error_load_admin_dashboard">የአስተዳዳሪ ዳሽቦርድን መጫን አልተቻለም።</string>
+
+    <!-- Stage 6 User Management -->
+    <string name="search_users_hint">ተጠቃሚዎችን በስም ወይም በኢሜይል ይፈልጉ…</string>
+    <string name="admin_user_details_title">የተጠቃሚ ዝርዝሮች</string>
+    <string name="user_status_active">ንቁ</string>
+    <string name="user_status_inactive">የተቦዘነ</string>
+    <string name="activate_account">መለያ አንቃ</string>
+    <string name="deactivate_account">መለያ አቦዝን</string>
+    <string name="confirm_deactivate_user_title">የተጠቃሚ መለያ ይቦዘን?</string>
+    <string name="confirm_deactivate_user_message">%1$s (%2$s) ይቦዘን? እንደገና እስኪነቃ ድረስ የመድረክ መዳረሻ ያጣሉ።</string>
+    <string name="confirm_activate_user_title">የተጠቃሚ መለያ ይንቃ?</string>
+    <string name="confirm_activate_user_message">ለ%1$s (%2$s) ንቁ መዳረሻ ይመለስ?</string>
+    <string name="error_self_deactivate_forbidden">የራስዎን ንቁ የአስተዳዳሪ መለያ ማቦዘን አይችሉም።</string>
+    <string name="error_load_users">ተጠቃሚዎችን መጫን አልተቻለም።</string>
+    <string name="error_load_user_details">የተጠቃሚ ዝርዝሮችን መጫን አልተቻለም።</string>
+    <string name="error_update_user_status">የተጠቃሚ መለያ ሁኔታን ማዘመን አልተቻለም።</string>
+    <string name="user_status_updated_success">የተጠቃሚ መለያ ሁኔታ ተዘምኗል።</string>
+    <string name="empty_users_title">ተዛማጅ ተጠቃሚዎች የሉም</string>
+    <string name="empty_users_message">የፍለጋ ቃልዎን ወይም የሚና ማጣሪያውን ለመቀየር ይሞክሩ።</string>
+
+    <!-- Stage 6 Provider Management & Verification -->
+    <string name="search_providers_hint">አቅራቢዎችን በስም፣ በንግድ ወይም በሙያ ይፈልጉ…</string>
+    <string name="filter_unverified">ያልተረጋገጠ</string>
+    <string name="provider_verification_title">የአቅራቢ ማረጋገጫ ግምገማ</string>
+    <string name="verification_documents_header">የቀረቡ የማረጋገጫ ሰነዶች</string>
+    <string name="no_verification_documents">እስካሁን ምንም የማረጋገጫ ሰነዶች አልተሰቀሉም።</string>
+    <string name="verification_history_header">ቀደም ሲል የተሰጡ የማረጋገጫ ውሳኔዎች</string>
+    <string name="approve_provider">አቅራቢን አጽድቅ</string>
+    <string name="reject_provider">አቅራቢን ውድቅ አድርግ</string>
+    <string name="confirm_approve_provider_title">የአቅራቢ ማረጋገጫ ይጽደቅ?</string>
+    <string name="confirm_approve_provider_message">\"%1$s\" እንደተረጋገጠ ምልክት ይደረግበት? ይህ እርምጃ በአገልጋዩ ላይ ይመዘገባል።</string>
+    <string name="confirm_reject_provider_title">የአቅራቢ ማረጋገጫ ውድቅ ይደረግ?</string>
+    <string name="confirm_reject_provider_message">ለ\"%1$s\" ውድቅ የተደረገበትን ምክንያት ያስገቡ፦</string>
+    <string name="provider_verified_success">የአቅራቢ ማረጋገጫ ተዘምኗል።</string>
+    <string name="error_load_admin_providers">አገልግሎት አቅራቢዎችን መጫን አልተቻለም።</string>
+    <string name="error_verify_provider">የአቅራቢ ማረጋገጫ ውሳኔን መመዝገብ አልተቻለም።</string>
+    <string name="empty_providers_title">ተዛማጅ አቅራቢዎች የሉም</string>
+    <string name="empty_providers_message">ፍለጋዎን ወይም የማረጋገጫ ሁኔታ ማጣሪያውን ለመቀየር ይሞክሩ።</string>
+    <string name="open_document">ሰነድ ይመልከቱ</string>
+    <string name="provider_services_offered">የአቅራቢ አገልግሎቶች</string>
+
+    <!-- Stage 6 Category Management -->
+    <string name="add_category_title">ምድብ ያክሉ</string>
+    <string name="edit_category_title">ምድብ አርትዕ</string>
+    <string name="category_name_label">የምድብ ስም</string>
+    <string name="category_description_label">መግለጫ</string>
+    <string name="category_icon_key_label">የአዶ ምርጫ</string>
+    <string name="category_active_switch">ምድቡ ንቁ እና ለተጠቃሚዎች የሚታይ ነው</string>
+    <string name="category_image_label">የምድብ ምስል (አማራጭ)</string>
+    <string name="upload_category_image">ምስል ይምረጡ እና ይስቀሉ</string>
+    <string name="save_category">ምድብ አስቀምጥ</string>
+    <string name="category_created_success">ምድብ በተሳካ ሁኔታ ተፈጥሯል።</string>
+    <string name="category_updated_success">ምድብ በተሳካ ሁኔታ ተዘምኗል።</string>
+    <string name="category_deleted_success">ምድብ በተሳካ ሁኔታ ተሰርዟል።</string>
+    <string name="error_category_name_required">እባክዎ የምድብ ስም ያስገቡ (ቢያንስ 2 ፊደላት)።</string>
+    <string name="error_category_duplicate">በዚህ ስም የተመዘገበ ምድብ አለ።</string>
+    <string name="error_create_category">ምድብ መፍጠር አልተቻለም።</string>
+    <string name="error_update_category">ምድብ ማዘመን አልተቻለም።</string>
+    <string name="error_delete_category">ምድብ መሰረዝ አልተቻለም።</string>
+    <string name="delete_category_title">ምድብ ይሰረዝ?</string>
+    <string name="delete_category_message">ምድብ \"%1$s\" ይሰረዝ? ይህ እርምጃ ሊመለስ አይችልም።</string>
+    <string name="delete_category_blocked_message">\"%1$s\" በአሁኑ ጊዜ %2$d አገልግሎቶች ስላሉት መሰረዝ አይችልም። በምትኩ ማቦዘን ይችላሉ።</string>
+    <string name="empty_categories_title">ምንም ምድቦች አልተገኙም</string>
+    <string name="empty_categories_message">የመጀመሪያውን የአገልግሎት ምድብ ለመፍጠር ምድብ ያክሉን ይንኩ።</string>
+
+    <!-- Stage 6 Complaint Management -->
+    <string name="search_complaints_hint">ቅሬታዎችን በኮድ፣ በደንበኛ ወይም በርዕስ ይፈልጉ…</string>
+    <string name="complaint_details_title">የቅሬታ ዝርዝሮች</string>
+    <string name="complaint_status_open">ክፍት</string>
+    <string name="complaint_status_under_review">በግምገማ ላይ</string>
+    <string name="complaint_status_resolved">ተፈቷል</string>
+    <string name="complaint_status_rejected">ውድቅ ተደርጓል</string>
+    <string name="complaint_admin_notes_label">የአስተዳደር ማስታወሻዎች</string>
+    <string name="complaint_resolution_label">የመፍትሄ መረጃ</string>
+    <string name="update_complaint_button">የቅሬታ ውሳኔ አስቀምጥ</string>
+    <string name="confirm_update_complaint_title">የቅሬታ ሁኔታ ይዘመን?</string>
+    <string name="confirm_update_complaint_message">ቅሬታ %1$s ወደ \"%2$s\" ሁኔታ ይዘመን?</string>
+    <string name="complaint_updated_success">ቅሬታ በተሳካ ሁኔታ ተዘምኗል።</string>
+    <string name="error_load_complaints">ቅሬታዎችን መጫን አልተቻለም።</string>
+    <string name="error_load_complaint_details">የቅሬታ ዝርዝሮችን መጫን አልተቻለም።</string>
+    <string name="error_update_complaint">ቅሬታን ማዘመን አልተቻለም።</string>
+    <string name="error_complaint_resolution_required">ቅሬታን ሲፈቱ ወይም ውድቅ ሲያደርጉ የመፍትሄ መረጃ ያስገቡ።</string>
+    <string name="empty_complaints_title">ምንም ቅሬታዎች አልተገኙም</string>
+    <string name="empty_complaints_message">ከአሁኑ ሁኔታ ወይም የፍለጋ ማጣሪያ ጋር የሚዛመዱ ቅሬታዎች የሉም።</string>
+
+    <!-- Stage 6 Booking Monitoring & Reports -->
+    <string name="search_bookings_hint">በቦታ ማስያዝ መለያ፣ ደንበኛ፣ አቅራቢ ወይም አገልግሎት ይፈልጉ…</string>
+    <string name="admin_bookings_readonly_note">ለንባብ ብቻ የስርዓት ክትትል እይታ። የሁኔታ ለውጦች በደንበኞች እና በአቅራቢዎች ይቆጣጠራሉ።</string>
+    <string name="empty_admin_bookings_title">ተዛማጅ ቦታ ማስያዣዎች የሉም</string>
+    <string name="empty_admin_bookings_message">ከፍለጋዎ ወይም ከሁኔታ ማጣሪያዎ ጋር የሚዛመዱ ቦታ ማስያዣዎች የሉም።</string>
+    <string name="reports_date_range_label">የቀን ክልል ማጣሪያ (አማራጭ)</string>
+    <string name="reports_start_date_hint">የመጀመሪያ ቀን</string>
+    <string name="reports_end_date_hint">የመጨረሻ ቀን</string>
+    <string name="reports_apply_range">ክልል ተግብር</string>
+    <string name="reports_clear_range">ሁሉም ጊዜ</string>
+    <string name="reports_new_registrations">አዲስ ምዝገባዎች</string>
+    <string name="reports_cancelled_bookings">የተሰረዙ ቦታ ማስያዣዎች</string>
+    <string name="reports_rejected_bookings">ውድቅ የተደረጉ ቦታ ማስያዣዎች</string>
+    <string name="reports_category_popularity">የአገልግሎት ምድብ ተወዳጅነት</string>
+    <string name="reports_no_category_data">ለዚህ ጊዜ የምድብ ተወዳጅነት መረጃ የለም።</string>
+    <string name="error_load_reports">የስርዓት ሪፖርቶችን መጫን አልተቻለም።</string>
+    <string name="error_invalid_date_range">የመጀመሪያ ቀን ከመጨረሻ ቀን በፊት ወይም እኩል መሆን አለበት።</string>
+
+    <!-- Stage 6 Admin Profile -->
+    <string name="admin_profile_title">የአስተዳዳሪ መገለጫ</string>
+    <string name="admin_edit_profile_section">የመገለጫ ዝርዝሮች</string>
+    <string name="admin_change_password_section">የይለፍ ቃል ቀይር</string>
+    <string name="current_password_label">የአሁኑ የይለፍ ቃል</string>
+    <string name="new_password_label">አዲስ የይለፍ ቃል</string>
+    <string name="confirm_new_password_label">አዲስ የይለፍ ቃል ያረጋግጡ</string>
+    <string name="save_admin_profile">የመገለጫ ለውጦችን አስቀምጥ</string>
+    <string name="change_password_button">የይለፍ ቃል አዘምን</string>
+    <string name="admin_profile_updated_success">የአስተዳዳሪ መገለጫ ተዘምኗል።</string>
+    <string name="password_changed_success">የይለፍ ቃል በተሳካ ሁኔታ ተቀይሯል።</string>
+    <string name="error_update_admin_profile">የአስተዳዳሪ መገለጫን ማዘመን አልተቻለም።</string>
+    <string name="error_change_password">የይለፍ ቃል መቀየር አልተቻለም።</string>
+    <string name="error_current_password_required">እባክዎ የአሁኑን የይለፍ ቃልዎን ያስገቡ።</string>
+
+    <!-- Stage 7 FCM Notifications & Cloudinary Media Integration -->
+    <string name="notification_channel_bookings">የቦታ ማስያዝ ዝማኔዎች</string>
+    <string name="notification_channel_bookings_desc">ቀጥታ የቦታ ማስያዝ ጥያቄዎች፣ የሁኔታ ለውጦች እና የግምገማ ማንቂያዎች።</string>
+    <string name="notification_channel_account">መለያ እና ማረጋገጫ</string>
+    <string name="notification_channel_account_desc">የአቅራቢ ማረጋገጫ ውሳኔዎች፣ ቅሬታዎች እና የመለያ ሁኔታ ዝማኔዎች።</string>
+    <string name="notification_channel_general">አጠቃላይ ዝማኔዎች</string>
+    <string name="notification_channel_general_desc">የመድረክ ማስታወቂያዎች እና አጠቃላይ የServiceLink ማንቂያዎች።</string>
+    <string name="cd_delete_notification">ማሳወቂያ ሰርዝ</string>
+    <string name="notification_deleted_success">ማሳወቂያ ተሰርዟል።</string>
+    <string name="error_delete_notification">ማሳወቂያን መሰረዝ አልተቻለም።</string>
+    <string name="change_profile_photo">ፎቶ አርትዕ</string>
+    <string name="edit_profile_details">አስቀምጥ</string>
+    <string name="customer_profile_updated_success">ተዘምኗል</string>
+    <string name="error_update_customer_profile">መገለጫን ማዘመን አልተቻለም።</string>
+
+    <!-- Stage 1 Explainable Service Recommendations -->
+    <string name="section_recommended_for_you">ለእርስዎ</string>
+    <string name="section_recommended_services">ለእርስዎ</string>
+    <string name="recommendations_explainable_hint">የተረጋገጡ ምርጫዎች</string>
+    <string name="empty_recommendations_message">ለእነዚህ ማጣሪያዎች እስካሁን ምንም የለም።</string>
+    <string name="error_load_recommendations">ምክሮችን መጫን አልተቻለም።</string>
+    <string name="action_view_details_book">ያስሱ</string>
+
+    <!-- Stage 2 Conversational Service Assistant -->
+    <string name="assistant_title">ረዳት</string>
+    <string name="assistant_subtitle">የሚፈልጉትን አገልግሎት ይግለጹ</string>
+    <string name="assistant_welcome_message">ሰላም። የሚፈልጉትን ይግለጹ፤ ለምሳሌ በደብረ ብርሃን የቧንቧ ሰራተኛ ወይም ከ1500 በታች ጽዳት።</string>
+    <string name="assistant_input_hint">የሚፈልጉትን ይግለጹ</string>
+    <string name="assistant_send">ላክ</string>
+    <string name="assistant_new_chat">አዲስ</string>
+    <string name="assistant_error_generic">ግንኙነት አይገኝም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="assistant_error_empty_message">የአገልግሎት ጥያቄ ያስገቡ።</string>
+    <string name="assistant_open_cta">የአገልግሎት ረዳት</string>
+    <string name="assistant_open_subtitle">የተረጋገጡ ባለሙያዎችን በቀላሉ ይጠይቁ</string>
+    <string name="assistant_no_results">እዚህ ምንም የለም</string>
+
+    <!-- Stage 3 Real-Time Messaging -->
+    <string name="messaging_title">መልዕክቶች</string>
+    <string name="messaging_empty">እስካሁን ምንም ውይይቶች የሉም። ደንበኛዎን ወይም አቅራቢዎን ለማነጋገር ቦታ ማስያዝ ይክፈቱ።</string>
+    <string name="messaging_error_load">መልዕክቶችን መጫን አልተቻለም።</string>
+    <string name="messaging_error_send">መልዕክት መላክ አልተቻለም።</string>
+    <string name="messaging_input_hint">መልዕክት ይጻፉ…</string>
+    <string name="messaging_send">ላክ</string>
+    <string name="messaging_connecting">በመገናኘት ላይ…</string>
+    <string name="messaging_reconnecting">ከቀጥታ ውይይት ጋር እንደገና በመገናኘት ላይ…</string>
+    <string name="messaging_connected">ቀጥታ</string>
+    <string name="messaging_empty_chat">እስካሁን መልዕክቶች የሉም። ውይይቱን ለመጀመር ሰላምታ ይላኩ።</string>
+    <string name="messaging_booking_ref">ቦታ ማስያዝ %1$s</string>
+    <string name="messaging_open_chat">መልዕክት</string>
+    <string name="messaging_empty_message_error">እባክዎ መልዕክት ያስገቡ።</string>
+
+    <!-- Stage 4 GPS Location & Google Maps -->
+    <string name="map_nearby_title">በአቅራቢያ</string>
+    <string name="map_picker_title">የአገልግሎት አካባቢ</string>
+    <string name="map_open_nearby">በአቅራቢያ</string>
+    <string name="map_set_service_location">የአገልግሎት አካባቢ ይምረጡ</string>
+    <string name="map_use_my_location">የእኔ አካባቢ</string>
+    <string name="map_save_location">አካባቢ አስቀምጥ</string>
+    <string name="map_directions">አቅጣጫዎች</string>
+    <string name="map_view_details">ያስሱ</string>
+    <string name="map_search_hint">በአቅራቢያ ይፈልጉ</string>
+    <string name="map_empty_nearby">እዚህ ምንም የለም</string>
+    <string name="map_permission_rationale">ServiceLink በአቅራቢያዎ ያሉ የተረጋገጡ አቅራቢዎችን ለማግኘት ካርታውን ሲከፍቱ ብቻ አካባቢዎን ይጠቀማል።</string>
+    <string name="map_permission_denied">የአካባቢ ፈቃድ ተከልክሏል። አሁንም አቅራቢዎችን በእጅ መፈለግ ወይም በቅንብሮች ውስጥ ፈቃድ መስጠት ይችላሉ።</string>
+    <string name="map_gps_disabled">GPS ጠፍቷል። የአካባቢ አገልግሎቶችን ያብሩ ወይም በእጅ ይፈልጉ።</string>
+    <string name="map_open_settings">ቅንብሮችን ክፈት</string>
+    <string name="map_distance_km">%.1f ኪ.ሜ ርቀት</string>
+    <string name="map_coords_preview">የተመረጠ፦ %1$.5f፣ %2$.5f</string>
+    <string name="map_tap_to_select">የህዝብ አገልግሎት አካባቢዎን ለመምረጥ በካርታው ላይ ይንኩ ወይም GPS ይጠቀሙ።</string>
+    <string name="map_location_saved">የአገልግሎት አካባቢ ተቀምጧል።</string>
+    <string name="map_error_load">በአቅራቢያ ያሉ አቅራቢዎችን መጫን አልተቻለም።</string>
+    <string name="map_error_save">የአገልግሎት አካባቢን ማስቀመጥ አልተቻለም።</string>
+
+    <!-- Advanced Booking & Availability -->
+    <string name="booking_calendar_title">ቀን ይምረጡ</string>
+    <string name="booking_legend_available">ክፍት</string>
+    <string name="booking_legend_booked">ተይዟል</string>
+    <string name="booking_legend_off">ዝግ</string>
+    <string name="booking_cancellation_policy_note">ከመጀመሩ 2 ሰዓት በፊት ነጻ ስረዛ።</string>
+    <string name="action_reschedule">ቀን ቀይር</string>
+    <string name="reschedule_title">የቦታ ማስያዝ ቀን ቀይር</string>
+    <string name="reschedule_reason_hint">ምክንያት (አማራጭ)</string>
+    <string name="booking_rescheduled_success">የቦታ ማስያዝ ቀን ተቀይሯል</string>
+    <string name="error_reschedule_booking">የቦታ ማስያዝ ቀን መቀየር አልተቻለም።</string>
+    <string name="rescheduled_from_display">ከ%1$s • %2$s የተቀየረ</string>
+    <string name="availability_slot_duration_label">የጊዜ ክፍተት ርዝመት</string>
+    <string name="availability_active_bookings_note">ንቁ ቦታ ማስያዣዎች ያሉባቸው ቀናት፦ %1$s</string>
+    <string name="provider_cancel_booking">ቦታ ማስያዝ ሰርዝ</string>
+    <string name="provider_cancel_title">ተቀባይነት ያገኘ ቦታ ማስያዝ ሰርዝ</string>
+    <string name="provider_cancel_reason_hint">የመሰረዝ ምክንያት (ያስፈልጋል)</string>
+
+    <!-- Provider Verification & Trust -->
+    <string name="verification_center_title">ማረጋገጫ</string>
+    <string name="verification_add_document">ሰነድ ያክሉ</string>
+    <string name="verification_submit_action">ለግምገማ አስገባ</string>
+    <string name="verification_resubmit_action">እንደገና አስገባ</string>
+    <string name="verification_note_hint">ለገምጋሚው ማስታወሻ (አማራጭ)</string>
+    <string name="verification_no_docs_provider">መለያዎን ለማረጋገጥ መታወቂያ ወይም ፈቃድ ይስቀሉ።</string>
+    <string name="verification_doc_title_hint">የሰነድ ርዕስ (ለምሳሌ ብሔራዊ መታወቂያ)</string>
+    <string name="error_load_verification">የማረጋገጫ ሁኔታን መጫን አልተቻለም።</string>
+    <string name="error_select_document">እባክዎ የሰነድ ፋይል ይምረጡ።</string>
+    <string name="error_invalid_document_type">JPEG፣ PNG፣ WEBP ወይም PDF ፋይሎች ብቻ ይደገፋሉ።</string>
+    <string name="error_document_too_large">ሰነዱ ከ5 MB የመስቀያ ገደብ በላይ ነው።</string>
+    <string name="error_read_document">የተመረጠውን ሰነድ ማንበብ አልተቻለም።</string>
+    <string name="error_upload_document">ሰነድ መስቀል አልተሳካም።</string>
+    <string name="error_delete_document">ሰነድ ማስወገድ አልተቻለም።</string>
+    <string name="error_submit_verification">ማረጋገጫ ማስገባት አልተቻለም።</string>
+    <string name="error_open_document">ሰነድ መክፈት አልተቻለም።</string>
+
+    <!-- Settings & Personalization -->
     <string name="settings_title">ቅንብሮች</string>
     <string name="settings_account">መለያ</string>
     <string name="settings_edit_profile">መገለጫ አርትዕ</string>
     <string name="settings_change_email">ኢሜይል ቀይር</string>
     <string name="settings_change_password">የይለፍ ቃል ቀይር</string>
+    <string name="settings_account_info">የመለያ መረጃ</string>
     <string name="settings_notifications">ማሳወቂያዎች</string>
     <string name="settings_notif_bookings">የቦታ ማስያዝ ዝማኔዎች</string>
     <string name="settings_notif_provider_responses">የአቅራቢ ምላሾች</string>
@@ -19,17 +671,205 @@
     <string name="settings_language_region">ቋንቋ እና ክልል</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_am">አማርኛ</string>
+    <string name="settings_date_format_label">የቀን ቅርጸት</string>
+    <string name="settings_currency_label">የማሳያ ምንዛሪ</string>
+    <string name="settings_currency_note">ትክክለኛ የቦታ ማስያዝ ዋጋዎች የአቅራቢውን ዝርዝር ምንዛሪ ይከተላሉ።</string>
     <string name="settings_privacy_security">ግላዊነት እና ደህንነት</string>
+    <string name="settings_active_devices">ንቁ መሳሪያዎች፦ %1$d</string>
     <string name="settings_sign_out_all">ከሁሉም መሳሪያዎች ውጣ</string>
     <string name="settings_delete_account">መለያ ስረዛ ጠይቅ</string>
+    <string name="settings_deletion_pending">የስረዛ ጥያቄ፦ ግምገማ በመጠባበቅ ላይ</string>
+    <string name="settings_privacy_info">የመለያ ውሂብዎ በተመሰጠሩ ቶከኖች እና በሚና የተገደበ መዳረሻ የተጠበቀ ነው።</string>
     <string name="settings_help_support">እገዛ እና ድጋፍ</string>
     <string name="settings_faqs">ተደጋጋሚ ጥያቄዎች</string>
     <string name="settings_contact_support">ድጋፍ ያግኙ</string>
     <string name="settings_terms">ውሎች እና ሁኔታዎች</string>
     <string name="settings_privacy_policy">የግላዊነት ፖሊሲ</string>
+    <string name="settings_app_version">ስሪት %1$s</string>
     <string name="settings_saved">ቅንብሮች ተቀምጠዋል</string>
-    <string name="nav_home">መነሻ</string>
-    <string name="nav_explore">ያስሱ</string>
-    <string name="nav_bookings">ቦታ ማስያዣዎች</string>
-    <string name="nav_profile">መገለጫ</string>
+    <string name="settings_save_action">ምርጫዎችን አስቀምጥ</string>
+    <string name="error_load_settings">ቅንብሮችን መጫን አልተቻለም።</string>
+    <string name="error_save_settings">ቅንብሮችን ማስቀመጥ አልተቻለም።</string>
+    <string name="error_change_email">ኢሜይልን ማዘመን አልተቻለም።</string>
+    <string name="error_logout_all">ከመሳሪያዎች መውጣት አልተቻለም።</string>
+    <string name="error_deletion_request">የስረዛ ጥያቄ ማቅረብ አልተቻለም።</string>
+
+    <!-- Service Quality & Dispute Resolution -->
+    <string name="quality_confirm_completion">መጠናቀቁን አረጋግጥ</string>
+    <string name="quality_confirmed_success">የአገልግሎት መጠናቀቅ ተረጋግጧል።</string>
+    <string name="error_confirm_completion">መጠናቀቁን ማረጋገጥ አልተቻለም።</string>
+    <string name="quality_report_issue">ችግር ሪፖርት አድርግ</string>
+    <string name="quality_view_dispute">ክርክር ይመልከቱ</string>
+    <string name="quality_awaiting_confirmation">ማረጋገጫ በመጠባበቅ ላይ</string>
+    <string name="quality_confirmed">ጥራት ተረጋግጧል</string>
+    <string name="quality_disputed">ክርክር ተከፍቷል</string>
+    <string name="dispute_report_title">ችግር ሪፖርት አድርግ</string>
+    <string name="dispute_category_label">የችግር ምድብ</string>
+    <string name="dispute_subject_hint">ርዕስ</string>
+    <string name="dispute_description_hint">ችግሩን ይግለጹ</string>
+    <string name="dispute_add_evidence">ፎቶ ያያይዙ</string>
+    <string name="dispute_submit_action">ክርክር አስገባ</string>
+    <string name="error_submit_dispute">ክርክር ማስገባት አልተቻለም።</string>
+    <string name="complete_service_title">አገልግሎቱን አጠናቅቅ</string>
+    <string name="complete_service_note_hint">የመጠናቀቂያ ማስታወሻዎች (አማራጭ)</string>
+    <string name="complete_service_attach_photo">የፎቶ ማስረጃ ያያይዙ</string>
+    <string name="complete_service_confirm">እንደተጠናቀቀ ምልክት አድርግ</string>
+    <string name="dispute_evidence_header">ማስረጃ</string>
+    <string name="dispute_history_header">የክርክር ሂደት</string>
+    <string name="dispute_closed_locked">ይህ ክርክር ተዘግቷል እና ሊቀየር አይችልም።</string>
+
+    <!-- Provider Analytics & Insights -->
+    <string name="analytics_title">ትንታኔዎች</string>
+    <string name="analytics_filter_week">ሳምንታዊ</string>
+    <string name="analytics_filter_month">ወርሃዊ</string>
+    <string name="analytics_filter_year">ዓመታዊ</string>
+    <string name="analytics_filter_custom">ብጁ</string>
+    <string name="analytics_trends_header">የቦታ ማስያዝ አዝማሚያዎች</string>
+    <string name="analytics_satisfaction_header">የደንበኛ እርካታ</string>
+    <string name="analytics_services_header">የአገልግሎት አፈጻጸም</string>
+    <string name="analytics_insights_header">የንግድ ግንዛቤዎች</string>
+    <string name="analytics_no_services">እስካሁን ምንም አገልግሎቶች አልተዋቀሩም።</string>
+    <string name="error_load_analytics">ትንታኔዎችን መጫን አልተቻለም።</string>
+
+    <!-- Smart Service Packages & Bundles -->
+    <string name="packages_title">ጥቅሎች</string>
+    <string name="packages_provider_title">ጥቅሎቼ</string>
+    <string name="packages_create_action">ጥቅል ፍጠር</string>
+    <string name="packages_edit_action">ጥቅል አርትዕ</string>
+    <string name="packages_save_action">ጥቅል አስቀምጥ</string>
+    <string name="packages_book_action">ጥቅል ይዘዙ</string>
+    <string name="packages_included_services">የተካተቱ አገልግሎቶች</string>
+    <string name="packages_select_services_hint">ቢያንስ 2 ንቁ አገልግሎቶችን ይምረጡ</string>
+    <string name="packages_title_hint">የጥቅል ርዕስ</string>
+    <string name="packages_description_hint">መግለጫ (አማራጭ)</string>
+    <string name="packages_discount_hint">ቅናሽ % (0–90)</string>
+    <string name="packages_duration_hint">ቆይታ (ደቂቃዎች)</string>
+    <string name="packages_empty">እዚህ ምንም የለም</string>
+    <string name="packages_admin_title">የጥቅል ማስተካከያ</string>
+    <string name="packages_moderate_approve">አጽድቅ</string>
+    <string name="packages_moderate_flag">ምልክት አድርግ</string>
+    <string name="packages_moderate_remove">አስወግድ</string>
+    <string name="packages_moderation_reason_hint">ምክንያት (ለምልክት/ማስወገድ ያስፈልጋል)</string>
+    <string name="error_load_packages">ጥቅሎችን መጫን አልተቻለም።</string>
+    <string name="error_package_min_services">ቢያንስ 2 አገልግሎቶችን ይምረጡ።</string>
+    <string name="error_package_discount_range">ቅናሽ ከ0% እስከ 90% መሆን አለበት።</string>
+    <string name="packages_back">ተመለስ</string>
+    <string name="packages_retry">እንደገና ሞክር</string>
+    <string name="packages_search">ጥቅሎችን ይፈልጉ</string>
+    <string name="packages_cancel">ሰርዝ</string>
+    <string name="packages_network_error">ግንኙነት አይገኝም</string>
+    <string name="packages_action_error">እርምጃውን ማጠናቀቅ አልተቻለም።</string>
+
+    <!-- Smart Service Moderation & Auto-Suspension -->
+    <string name="moderation_report_service">ዝርዝሩን ሪፖርት አድርግ</string>
+    <string name="moderation_report_title">አገልግሎት ሪፖርት አድርግ</string>
+    <string name="moderation_report_details_hint">ዝርዝሮች (አማራጭ)</string>
+    <string name="moderation_report_submit">ሪፖርት አስገባ</string>
+    <string name="moderation_provider_title">የአገልግሎት ማስተካከያ</string>
+    <string name="moderation_appeal_hint">ምን እንደተስተካከለ ወይም ለምን መመለስ እንዳለበት ያብራሩ</string>
+    <string name="moderation_appeal_submit">ይግባኝ አስገባ</string>
+    <string name="moderation_admin_title">የአገልግሎት ማስተካከያ</string>
+    <string name="moderation_admin_desc">ምልክት የተደረገባቸውን እና የታገዱ ዝርዝሮችን ይገምግሙ</string>
+    <string name="moderation_restore_action">መልስ</string>
+    <string name="moderation_deactivate_action">አቦዝን</string>
+    <string name="moderation_empty">እዚህ ምንም የለም</string>
+
+    <!-- Map Service Enhancements -->
+    <string name="map_view_list">ዝርዝር</string>
+    <string name="map_view_map">ካርታ</string>
+    <string name="map_public_area_note">እንደ አገልግሎት አካባቢዎ በይፋ ይታያል። ቀጥታ የGPS ክትትል አይደለም።</string>
+    <string name="map_no_directions_app">አቅጣጫዎችን ለመክፈት የካርታ መተግበሪያ አልተገኘም።</string>
+
+    <!-- Localization Extraction Additions -->
+    <string name="action_save">አስቀምጥ</string>
+    <string name="action_confirm">አረጋግጥ</string>
+    <string name="action_delete">ሰርዝ</string>
+    <string name="action_edit">አርትዕ</string>
+    <string name="action_remove">አስወግድ</string>
+    <string name="status_saved">ተቀምጧል</string>
+    <string name="status_updated">ተዘምኗል</string>
+
+    <string name="settings_faqs_body">1. አገልግሎት እንዴት እዘዛለሁ?\nየተረጋገጠ አቅራቢ ይምረጡ፣ ክፍት ቀን እና ሰዓት ይምረጡ እና ያረጋግጡ።\n\n2. አቅራቢዎች እንዴት ይረጋገጣሉ?\nአቅራቢዎች ለአስተዳዳሪ ግምገማ መታወቂያ/ፈቃድ ሰነዶችን ይሰቅላሉ።</string>
+    <string name="settings_contact_support_body">ኢሜይል፦ support@servicelink.local\nሰዓታት፦ ሰኞ–ቅዳሜ፣ 08:30 AM – 05:30 PM\n\nየቦታ ማስያዝ ችግሮችን ከቦታ ማስያዝ ዝርዝሮችዎ በቀጥታ ሪፖርት ማድረግ ይችላሉ።</string>
+    <string name="settings_terms_body">ServiceLink ደንበኞችን ከተረጋገጡ የአካባቢ አገልግሎት አቅራቢዎች ጋር ያገናኛል። ቦታ ማስያዣዎች እና ስረዛዎች የአቅራቢውን ተገኝነት እና የመድረኩን ፖሊሲዎች ይከተላሉ።</string>
+    <string name="settings_privacy_policy_body">አስፈላጊ የመለያ፣ የቦታ ማስያዝ እና የምርጫ ውሂቦችን ብቻ እናስቀምጣለን። የማረጋገጫ ቶከኖች በመሳሪያው ላይ ተመስጥረዋል እና ሰነዶች በመዳረሻ የተጠበቁ ናቸው።</string>
+    <string name="settings_email_hint">ኢሜይል አድራሻ</string>
+
+    <string name="profile_header_upper">መገለጫ</string>
+    <string name="profile_action_settings_upper">ቅንብሮች</string>
+    <string name="profile_action_notifications_upper">ማሳወቂያዎች</string>
+    <string name="profile_action_account_upper">መለያ</string>
+    <string name="profile_action_support_upper">ድጋፍ</string>
+    <string name="profile_action_logout_upper">ውጣ</string>
+    <string name="profile_phone_prefix">ስልክ፦ %s</string>
+    <string name="provider_self_details_format">ሙሉ ስም፦ %1$s\nኢሜይል፦ %2$s\nስልክ፦ %3$s</string>
+
+    <string name="issue_reason_poor_quality">ዝቅተኛ ጥራት</string>
+    <string name="issue_reason_incomplete">ያልተጠናቀቀ</string>
+    <string name="issue_reason_no_show">አልመጣም</string>
+    <string name="issue_reason_overcharge">ከመጠን በላይ ክፍያ</string>
+    <string name="issue_reason_damage">ጉዳት</string>
+    <string name="issue_reason_other">ሌላ</string>
+
+    <string name="analytics_total_bookings">ጠቅላላ ቦታ ማስያዣዎች</string>
+    <string name="analytics_completion_rate">የማጠናቀቂያ መጠን</string>
+    <string name="analytics_acceptance_rate">የመቀበያ መጠን</string>
+    <string name="analytics_avg_response">አማካይ ምላሽ</string>
+    <string name="analytics_no_response_data">የምላሽ ውሂብ የለም</string>
+
+    <string name="radius_1_km">1 ኪ.ሜ</string>
+    <string name="radius_5_km">5 ኪ.ሜ</string>
+    <string name="radius_10_km">10 ኪ.ሜ</string>
+    <string name="radius_20_km">20 ኪ.ሜ</string>
+    <string name="radius_25_km">25 ኪ.ሜ</string>
+    <string name="radius_50_km">50 ኪ.ሜ</string>
+
+    <string name="duration_30_min">30 ደቂቃ</string>
+    <string name="duration_60_min">60 ደቂቃ</string>
+    <string name="duration_90_min">90 ደቂቃ</string>
+    <string name="duration_120_min">120 ደቂቃ</string>
+
+    <string name="service_per_visit_default">/ ጉብኝት</string>
+    <string name="map_marker_search_center">የፍለጋ ማዕከልዎ</string>
+    <string name="map_marker_public_area">የህዝብ አገልግሎት አካባቢ</string>
+
+    <string name="weekday_short_mon">ሰ</string>
+    <string name="weekday_short_tue">ማ</string>
+    <string name="weekday_short_wed">ረ</string>
+    <string name="weekday_short_thu">ሐ</string>
+    <string name="weekday_short_fri">አ</string>
+    <string name="weekday_short_sat">ቅ</string>
+    <string name="weekday_short_sun">እ</string>
+
+    <string name="moderation_reason_deactivate_hint">ምክንያት (ለማቦዘን ያስፈልጋል)</string>
+    <string name="package_moderate_title">አስተካክል፦ %s</string>
+    <string name="package_moderate_message">ሁኔታን ወደ %s ቀይር</string>
+    <string name="package_delete_title">ጥቅል ሰርዝ</string>
+    <string name="package_delete_message">\"%s\" ይሰረዝ?</string>
+    <string name="admin_user_reason_hint">ምክንያት / የኦዲት ማስታወሻ (አማራጭ)</string>
+    <string name="label_email_value">ኢሜይል፦ %s</string>
+    <string name="label_phone_value">ስልክ፦ %s</string>
+    <string name="label_registered_value">ተመዝግቧል፦ %s</string>
+    <string name="label_total_bookings_value">ጠቅላላ ቦታ ማስያዣዎች፦ %d</string>
+    <string name="label_location_value">አካባቢ፦ %s</string>
+    <string name="label_notes_value">ማስታወሻዎች፦ %s</string>
+    <string name="label_customer_value">ደንበኛ፦ %s</string>
+    <string name="label_provider_value">አቅራቢ፦ %s</string>
+    <string name="label_related_booking_value">ተዛማጅ ቦታ ማስያዝ፦ %s</string>
+    <string name="label_categories_value">ምድቦች፦ %s</string>
+    <string name="label_booking_id_value">መለያ፦ %s</string>
+    <string name="admin_booking_parties_format">ደንበኛ፦ %1$s → አቅራቢ፦ %2$s</string>
+    <string name="admin_complaint_parties_format">ደንበኛ፦ %1$s • አቅራቢ፦ %2$s</string>
+    <string name="admin_complaint_booking_format">ቦታ ማስያዝ፦ %s</string>
+    <string name="provider_photo_evidence_attached">የፎቶ ማስረጃ ተያይዟል</string>
+    <string name="verification_approval_note_hint">የማጽደቂያ ማስታወሻ (አማራጭ)</string>
+
+    <!-- Provider Guided Onboarding -->
+    <string name="onboarding_title">አገልግሎቶችዎን ያዋቅሩ</string>
+    <string name="onboarding_subtitle">የሚሰጡትን አገልግሎቶች ያክሉ። አስተዳዳሪ መለያዎን ካረጋገጠ በኋላ ለህዝብ ይታያሉ።</string>
+    <string name="onboarding_add_to_list">አገልግሎት ያክሉ</string>
+    <string name="onboarding_added_header">የቀረቡ አገልግሎቶች (%1$d)</string>
+    <string name="onboarding_continue_dashboard">ወደ ዳሽቦርድ ቀጥል</string>
+    <string name="onboarding_skip_for_now">ለአሁን እለፍ</string>
+    <string name="onboarding_service_area_hint">የአገልግሎት አካባቢ (ለምሳሌ ደብረ ብርሃን)</string>
 </resources>

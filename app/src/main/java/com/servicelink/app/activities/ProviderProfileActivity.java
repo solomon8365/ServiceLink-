@@ -309,9 +309,11 @@ public class ProviderProfileActivity extends AppCompatActivity {
         tvName.setText(user.getFullName());
         ivVerified.setVisibility(user.isVerified() ? View.VISIBLE : View.GONE);
         applyVerificationBadge(user.isVerified() ? Constants.VERIFICATION_VERIFIED : Constants.VERIFICATION_PENDING);
-        tvSelfDetails.setText("Full Name: " + user.getFullName()
-                + "\nEmail: " + user.getEmail()
-                + "\nPhone: " + user.getPhone());
+        tvSelfDetails.setText(getString(
+                R.string.provider_self_details_format,
+                user.getFullName(),
+                user.getEmail(),
+                user.getPhone()));
     }
 
     private void bindProvider(Provider provider) {

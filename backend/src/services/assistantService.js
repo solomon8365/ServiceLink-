@@ -179,14 +179,11 @@ async function handleAssistantChat({ customerId, message, conversationId = 'defa
     };
   }
 
-  // Database does not store a currency column on services; do not pretend cross-currency price filtering is reliable
-  let currencyNote = null;
-  const applyStrictPriceFilter = !intent.currency;
-  if (intent.currency && (intent.minPrice !== null || intent.maxPrice !== null)) {
-    currencyNote =
-      `Note: Service prices in the database do not currently include a currency code, `
-      + `so I cannot reliably filter by ${intent.currency} amounts yet.`;
-  }
+  // Database stores currency on services (default ETB); filter strictly when currency is unspecified or matches
+  let currencyNote = intent.currency
+    ? `Filtered using ${intent.currency} currency pricing.`
+    : null;
+  const applyStrictPriceFilter = true;
 
   let historyRows = [];
   try {
@@ -232,6 +229,10 @@ async function handleAssistantChat({ customerId, message, conversationId = 'defa
   ];
   const params = [];
 
+  if (intent.currency) {
+    params.push(intent.currency);
+    conditions.push(`COALESCE(s.currency, 'ETB') = $${params.length}`);
+  }
   if (intent.categoryId) {
     params.push(intent.categoryId);
     conditions.push('s.category_id = $' + params.length);
@@ -254,7 +255,7 @@ async function handleAssistantChat({ customerId, message, conversationId = 'defa
 
   const whereClause = 'WHERE ' + conditions.join(' AND ');
   const { rows } = await db.query(
-    `SELECT s.id, s.title, s.description, s.price, s.price_unit, s.rating, s.review_count,
+    `SELECT s.id, s.title, s.description, s.price, COALESCE(s.currency, 'ETB') AS currency, s.price_unit, s.rating, s.review_count,
             s.image_url, s.image_public_id, s.gallery_urls, s.availability_summary, s.is_active,
             s.category_id, c.name AS category_name, c.is_active AS category_is_active,
             s.provider_id, u.is_active AS provider_is_active, u.is_verified AS provider_user_verified,

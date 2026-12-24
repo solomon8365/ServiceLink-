@@ -315,6 +315,7 @@ router.post('/services', async (req, res) => {
     const categoryId = String(req.body.category_id || '').trim();
     const description = String(req.body.description || '').trim();
     const price = Number(req.body.price);
+    const currency = String(req.body.currency || 'ETB').trim().toUpperCase();
     const priceUnit = String(req.body.price_unit || '/ visit').trim();
     const imageUrl = String(req.body.image_url || '').trim();
     const imagePublicId = String(req.body.image_public_id || '').trim();
@@ -327,9 +328,19 @@ router.post('/services', async (req, res) => {
         message: 'Valid title, category_id, and positive price are required.',
       });
     }
+    if (currency !== 'ETB' && currency !== 'USD') {
+      return res.status(400).json({
+        success: false,
+        message: 'Currency must be ETB or USD.',
+      });
+    }
 
-    if (isActive) {
-      await ensureProviderCanPublish(req.user.id);
+    const provState = await getProviderVerificationState(req.user.id);
+    if (!provState) {
+      return res.status(404).json({ success: false, message: 'Provider profile not found.' });
+    }
+    if (!provState.is_active) {
+      return res.status(403).json({ success: false, message: 'Your account is not active.' });
     }
 
     const catCheck = await db.query('SELECT id, name FROM categories WHERE id = $1', [categoryId]);
@@ -337,12 +348,24 @@ router.post('/services', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Selected category does not exist.' });
     }
 
+    const dupCheck = await db.query(
+      `SELECT id FROM services
+       WHERE provider_id = $1 AND category_id = $2 AND LOWER(TRIM(title)) = LOWER(TRIM($3))`,
+      [req.user.id, categoryId, title]
+    );
+    if (dupCheck.rows.length > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'You already added a service with this title in this category.',
+      });
+    }
+
     const { rows } = await db.query(
       `INSERT INTO services (
-         provider_id, category_id, title, description, price, price_unit,
+         provider_id, category_id, title, description, price, currency, price_unit,
          image_url, image_public_id, availability_summary, is_active
        )
-       VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''), NULLIF($8, ''), $9, $10)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, NULLIF($8, ''), NULLIF($9, ''), $10, $11)
        RETURNING *`,
       [
         req.user.id,
@@ -350,6 +373,7 @@ router.post('/services', async (req, res) => {
         title,
         description,
         price,
+        currency,
         priceUnit,
         imageUrl,
         imagePublicId,
@@ -393,6 +417,10 @@ router.put('/services/:id', async (req, res) => {
     const description =
       req.body.description !== undefined ? String(req.body.description).trim() : existing.description;
     const price = req.body.price !== undefined ? Number(req.body.price) : Number(existing.price);
+    const currency =
+      req.body.currency !== undefined
+        ? String(req.body.currency).trim().toUpperCase()
+        : existing.currency || 'ETB';
     const priceUnit = String(req.body.price_unit || existing.price_unit).trim();
     const imageUrl =
       req.body.image_url !== undefined ? String(req.body.image_url || '').trim() : existing.image_url;
@@ -413,6 +441,12 @@ router.put('/services/:id', async (req, res) => {
         message: 'Valid title and positive price are required.',
       });
     }
+    if (currency !== 'ETB' && currency !== 'USD') {
+      return res.status(400).json({
+        success: false,
+        message: 'Currency must be ETB or USD.',
+      });
+    }
 
     if (isActive) {
       try {
@@ -429,16 +463,17 @@ router.put('/services/:id', async (req, res) => {
 
     const { rows } = await db.query(
       `UPDATE services
-       SET title = $1, category_id = $2, description = $3, price = $4, price_unit = $5,
-           image_url = NULLIF($6, ''), image_public_id = NULLIF($7, ''),
-           availability_summary = $8, is_active = $9, updated_at = NOW()
-       WHERE id = $10
+       SET title = $1, category_id = $2, description = $3, price = $4, currency = $5, price_unit = $6,
+           image_url = NULLIF($7, ''), image_public_id = NULLIF($8, ''),
+           availability_summary = $9, is_active = $10, updated_at = NOW()
+       WHERE id = $11
        RETURNING *`,
       [
         title,
         categoryId,
         description,
         price,
+        currency,
         priceUnit,
         imageUrl || '',
         imagePublicId || '',

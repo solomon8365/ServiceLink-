@@ -90,8 +90,7 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.ServiceV
         holder.tvTitle.setText(service.getTitle());
         holder.tvProvider.setText(service.getProviderName());
         holder.tvRating.setText(String.format(Locale.US, "%.1f (%d)", service.getRating(), service.getReviewCount()));
-        String unit = service.getPriceUnit().isEmpty() ? "" : " " + service.getPriceUnit();
-        holder.tvPrice.setText(String.format(Locale.US, "$%.2f%s", service.getPrice(), unit));
+        holder.tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(service.getPrice(), service.getCurrency(), service.getPriceUnit()));
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

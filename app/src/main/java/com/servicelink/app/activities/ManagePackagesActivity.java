@@ -116,9 +116,9 @@ public class ManagePackagesActivity extends AppCompatActivity {
 
     private void confirmDelete(ServicePackage pkg) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Delete Package")
-                .setMessage("Delete \"" + pkg.getTitle() + "\"?")
-                .setPositiveButton("Delete", (d, w) -> {
+                .setTitle(R.string.package_delete_title)
+                .setMessage(getString(R.string.package_delete_message, pkg.getTitle()))
+                .setPositiveButton(R.string.action_delete, (d, w) -> {
                     progressBar.setVisibility(View.VISIBLE);
                     packageRepository.deleteProviderPackage(pkg.getId(), new PackageRepository.BasicCallback() {
                         @Override

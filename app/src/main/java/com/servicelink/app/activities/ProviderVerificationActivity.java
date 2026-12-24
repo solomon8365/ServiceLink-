@@ -194,7 +194,7 @@ public class ProviderVerificationActivity extends AppCompatActivity {
             return;
         }
         EditText noteInput = new EditText(this);
-        noteInput.setHint("Approval note (optional)");
+        noteInput.setHint(R.string.verification_approval_note_hint);
         int pad = getResources().getDimensionPixelSize(R.dimen.spacing_lg);
         noteInput.setPadding(pad, pad / 2, pad, pad / 2);
 
@@ -319,7 +319,7 @@ public class ProviderVerificationActivity extends AppCompatActivity {
         String cats = provider.getCategories().isEmpty()
                 ? "-"
                 : String.join(", ", provider.getCategories());
-        tvCategories.setText("Categories: " + cats);
+        tvCategories.setText(getString(R.string.label_categories_value, cats));
         tvBio.setText(provider.getDescription().isEmpty() ? "-" : provider.getDescription());
 
         String status = provider.getVerificationStatus();
@@ -426,11 +426,10 @@ public class ProviderVerificationActivity extends AppCompatActivity {
                 String unit = service.getPriceUnit().isEmpty() ? "" : " " + service.getPriceUnit();
                 line.setText(String.format(
                         Locale.US,
-                        "• %s (%s) — $%.2f%s [%s]",
+                        "• %s (%s) — %s [%s]",
                         service.getTitle(),
                         service.getCategoryName(),
-                        service.getPrice(),
-                        unit,
+                        com.servicelink.app.utils.CurrencyFormatter.format(service.getPrice(), service.getCurrency(), service.getPriceUnit()),
                         activeTag
                 ));
                 line.setTextColor(ContextCompat.getColor(this, R.color.text_secondary));

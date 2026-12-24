@@ -329,8 +329,7 @@ public class ServiceDetailsActivity extends AppCompatActivity {
         tvCategoryBadge.setText(service.getCategoryName());
         tvTitle.setText(service.getTitle());
         tvRating.setText(getString(R.string.rating_format, service.getRating(), service.getReviewCount()));
-        String unit = service.getPriceUnit().isEmpty() ? "" : " " + service.getPriceUnit();
-        tvPrice.setText(String.format(Locale.US, "$%.2f%s", service.getPrice(), unit));
+        tvPrice.setText(com.servicelink.app.utils.CurrencyFormatter.format(service.getPrice(), service.getCurrency(), service.getPriceUnit()));
         tvDescription.setText(service.getDescription());
         tvAvailability.setText(!service.getAvailabilitySummary().isEmpty()
                 ? service.getAvailabilitySummary()

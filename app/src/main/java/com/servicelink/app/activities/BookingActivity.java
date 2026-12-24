@@ -386,7 +386,7 @@ public class BookingActivity extends AppCompatActivity {
         int monthZero = displayedMonth.get(Calendar.MONTH);
         String monthKey = String.format(Locale.US, "%04d-%02d", year, monthZero + 1);
         if (tvCalMonthTitle != null) {
-            tvCalMonthTitle.setText(new SimpleDateFormat("MMMM yyyy", Locale.US).format(displayedMonth.getTime()));
+            tvCalMonthTitle.setText(new SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(displayedMonth.getTime()));
         }
         calendarAdapter.setMonthData(year, monthZero, null);
         if (calendarCall != null) {

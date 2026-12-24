@@ -66,6 +66,9 @@ public class Booking implements Serializable {
     @SerializedName("price")
     private final double price;
 
+    @SerializedName("currency")
+    private String currency;
+
     @SerializedName("status")
     private String status;
 
@@ -204,6 +207,10 @@ public class Booking implements Serializable {
 
     public double getPrice() {
         return price;
+    }
+
+    public String getCurrency() {
+        return currency != null && !currency.trim().isEmpty() ? currency : "ETB";
     }
 
     public String getStatus() {

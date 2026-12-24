@@ -168,7 +168,7 @@ public class AdminUserDetailsActivity extends AppCompatActivity {
 
         boolean nextActive = !currentlyActive;
         EditText reasonInput = new EditText(this);
-        reasonInput.setHint("Reason / audit note (optional)");
+        reasonInput.setHint(R.string.admin_user_reason_hint);
         int pad = getResources().getDimensionPixelSize(R.dimen.spacing_lg);
         reasonInput.setPadding(pad, pad / 2, pad, pad / 2);
 
@@ -235,15 +235,15 @@ public class AdminUserDetailsActivity extends AppCompatActivity {
         tvInitials.setText(user.getInitials());
         tvName.setText(user.getFullName());
         tvRole.setText(formatRole(user.getRole()));
-        tvEmail.setText("Email: " + (user.getEmail().isEmpty() ? "-" : user.getEmail()));
-        tvPhone.setText("Phone: " + (user.getPhone().isEmpty() ? "-" : user.getPhone()));
+        tvEmail.setText(getString(R.string.label_email_value, user.getEmail().isEmpty() ? "-" : user.getEmail()));
+        tvPhone.setText(getString(R.string.label_phone_value, user.getPhone().isEmpty() ? "-" : user.getPhone()));
 
         String joined = user.getCreatedAt();
         if (joined.length() >= 10) {
             joined = joined.substring(0, 10);
         }
-        tvJoined.setText("Registered: " + (joined.isEmpty() ? "-" : joined));
-        tvBookings.setText("Total Bookings: " + user.getTotalBookings());
+        tvJoined.setText(getString(R.string.label_registered_value, joined.isEmpty() ? "-" : joined));
+        tvBookings.setText(getString(R.string.label_total_bookings_value, user.getTotalBookings()));
 
         boolean active = user.isActive();
         tvStatus.setText(active ? R.string.user_status_active : R.string.user_status_inactive);

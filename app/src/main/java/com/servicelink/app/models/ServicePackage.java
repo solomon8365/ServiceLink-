@@ -32,6 +32,9 @@ public class ServicePackage implements Serializable {
     @SerializedName("package_price")
     private double packagePrice;
 
+    @SerializedName("currency")
+    private String currency;
+
     @SerializedName("savings_amount")
     private double savingsAmount;
 
@@ -78,6 +81,12 @@ public class ServicePackage implements Serializable {
         @SerializedName("price")
         private double price;
 
+        @SerializedName("currency")
+        private String currency;
+
+        @SerializedName("quantity")
+        private int quantity = 1;
+
         @SerializedName("category_name")
         private String categoryName;
 
@@ -94,6 +103,14 @@ public class ServicePackage implements Serializable {
 
         public double getPrice() {
             return price;
+        }
+
+        public String getCurrency() {
+            return currency != null && !currency.trim().isEmpty() ? currency : "ETB";
+        }
+
+        public int getQuantity() {
+            return quantity > 0 ? quantity : 1;
         }
 
         public String getCategoryName() {
@@ -133,6 +150,10 @@ public class ServicePackage implements Serializable {
         return packagePrice;
     }
 
+    public String getCurrency() {
+        return currency != null && !currency.trim().isEmpty() ? currency : "ETB";
+    }
+
     public double getSavingsAmount() {
         return savingsAmount;
     }
@@ -143,6 +164,10 @@ public class ServicePackage implements Serializable {
 
     public String getImageUrl() {
         return imageUrl == null ? "" : imageUrl;
+    }
+
+    public String getImagePublicId() {
+        return imagePublicId == null ? "" : imagePublicId;
     }
 
     public boolean isActive() {

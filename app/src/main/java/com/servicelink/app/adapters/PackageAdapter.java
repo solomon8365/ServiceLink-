@@ -97,7 +97,7 @@ public class PackageAdapter extends RecyclerView.Adapter<PackageAdapter.ViewHold
             holder.tvBadge.setText(pkg.isActive() ? "Active" : "Inactive");
             holder.layoutActions.setVisibility(View.VISIBLE);
             holder.btnSecondary.setText(pkg.isActive() ? "Pause" : "Activate");
-            holder.btnPrimary.setText("Edit");
+            holder.btnPrimary.setText(R.string.action_edit);
             holder.btnSecondary.setOnClickListener(v -> listener.onSecondaryAction(pkg));
             holder.btnPrimary.setOnClickListener(v -> listener.onPrimaryAction(pkg));
         } else {

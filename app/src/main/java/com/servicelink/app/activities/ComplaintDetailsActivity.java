@@ -306,8 +306,8 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
         if (!complaint.getCustomerEmail().isEmpty()) {
             cust = cust.isEmpty() ? complaint.getCustomerEmail() : (cust + " (" + complaint.getCustomerEmail() + ")");
         }
-        tvCustomer.setText("Customer: " + (cust.isEmpty() ? "-" : cust));
-        tvProvider.setText("Provider: " + (complaint.getProviderName().isEmpty() ? "-" : complaint.getProviderName()));
+        tvCustomer.setText(getString(R.string.label_customer_value, cust.isEmpty() ? "-" : cust));
+        tvProvider.setText(getString(R.string.label_provider_value, complaint.getProviderName().isEmpty() ? "-" : complaint.getProviderName()));
 
         String bookingLabel = complaint.getServiceTitle();
         if (!complaint.getBookingId().isEmpty()) {
@@ -315,7 +315,7 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
                     ? ("#" + complaint.getBookingId())
                     : (bookingLabel + " (#" + complaint.getBookingId() + ")");
         }
-        tvBooking.setText("Related Booking: " + (bookingLabel.isEmpty() ? "-" : bookingLabel));
+        tvBooking.setText(getString(R.string.label_related_booking_value, bookingLabel.isEmpty() ? "-" : bookingLabel));
         btnViewBooking.setVisibility(complaint.getBookingId().isEmpty() ? View.GONE : View.VISIBLE);
 
         if (!complaint.getHandledByName().isEmpty() || !complaint.getResolvedAt().isEmpty()) {

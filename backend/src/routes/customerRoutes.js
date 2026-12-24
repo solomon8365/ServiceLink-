@@ -52,6 +52,7 @@ function formatServiceRow(row) {
     category_name: row.category_name || '',
     description: row.description || '',
     price: Number(row.price || 0),
+    currency: row.currency || 'ETB',
     price_unit: row.price_unit || '/ visit',
     rating: Number(row.rating || 0),
     review_count: Number(row.review_count || 0),
@@ -107,6 +108,7 @@ function formatBookingRow(row, statusHistory = undefined) {
     rejection_reason: row.rejection_reason || '',
     cancellation_reason: row.cancellation_reason || '',
     price: Number(row.price || 0),
+    currency: row.currency || 'ETB',
     status,
     quality_status: qualityStatus,
     completion_note: row.completion_note || '',
@@ -966,9 +968,9 @@ router.post('/bookings', authenticateJWT, requireRole('customer'), async (req, r
       const { rows } = await client.query(
         `INSERT INTO bookings (
            booking_code, customer_id, provider_id, service_id, booking_date, preferred_time,
-           location, notes, price, status
+           location, notes, price, currency, status
          )
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'Pending')
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'Pending')
          RETURNING *`,
         [
           bookingCode,
@@ -980,6 +982,7 @@ router.post('/bookings', authenticateJWT, requireRole('customer'), async (req, r
           location,
           notes,
           svc.price,
+          svc.currency || 'ETB',
         ]
       );
 

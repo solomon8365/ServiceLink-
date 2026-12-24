@@ -208,7 +208,7 @@ public class ProviderAnalyticsActivity extends AppCompatActivity {
             tvResponseSamples.setText(s.getResponseSampleSize() + " tracked");
         } else {
             tvResponseTime.setText("—");
-            tvResponseSamples.setText("No response data");
+            tvResponseSamples.setText(R.string.analytics_no_response_data);
         }
 
         chartBookingTrends.setData(data.getTrends());

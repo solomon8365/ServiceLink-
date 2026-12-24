@@ -36,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.06"
-                android:text="PROFILE"
+                android:text="@string/profile_header_upper"
                 android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -184,7 +184,7 @@
                         android:layout_marginStart="20dp"
                         android:layout_weight="1"
                         android:letterSpacing="0.05"
-                        android:text="SETTINGS"
+                        android:text="@string/profile_action_settings_upper"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -215,7 +215,7 @@
                         android:layout_marginStart="20dp"
                         android:layout_weight="1"
                         android:letterSpacing="0.05"
-                        android:text="NOTIFICATIONS"
+                        android:text="@string/profile_action_notifications_upper"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -246,7 +246,7 @@
                         android:layout_marginStart="20dp"
                         android:layout_weight="1"
                         android:letterSpacing="0.05"
-                        android:text="ACCOUNT"
+                        android:text="@string/profile_action_account_upper"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -352,7 +352,7 @@
                         android:layout_marginStart="20dp"
                         android:layout_weight="1"
                         android:letterSpacing="0.05"
-                        android:text="SUPPORT"
+                        android:text="@string/profile_action_support_upper"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -383,7 +383,7 @@
                         android:layout_marginStart="20dp"
                         android:layout_weight="1"
                         android:letterSpacing="0.05"
-                        android:text="LOG OUT"
+                        android:text="@string/profile_action_logout_upper"
                         android:textColor="@color/forest_error"
                         android:textSize="15sp"
                         android:textStyle="bold" />
