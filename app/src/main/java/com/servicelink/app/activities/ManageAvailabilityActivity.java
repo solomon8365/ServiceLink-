@@ -17,7 +17,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.servicelink.app.R;
 import com.servicelink.app.models.Availability;
@@ -49,7 +49,7 @@ public class ManageAvailabilityActivity extends AppCompatActivity {
     private MaterialCardView cardError;
     private TextView tvError;
     private MaterialCardView cardUnconfigured;
-    private MaterialSwitch switchAccepting;
+    private SwitchMaterial switchAccepting;
     private LinearLayout containerWeeklyDays;
     private ChipGroup chipGroupUnavailableDates;
     private ChipGroup chipGroupSlotDuration;
@@ -228,7 +228,7 @@ public class ManageAvailabilityActivity extends AppCompatActivity {
             int pad = getResources().getDimensionPixelSize(R.dimen.spacing_md);
             row.setPadding(pad, pad, pad, pad);
 
-            MaterialSwitch daySwitch = new MaterialSwitch(this);
+            SwitchMaterial daySwitch = new SwitchMaterial(this);
             daySwitch.setText(day.getDayLabel());
             daySwitch.setTextSize(15f);
             daySwitch.setChecked(day.isAvailable());

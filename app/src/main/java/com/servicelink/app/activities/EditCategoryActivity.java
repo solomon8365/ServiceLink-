@@ -17,7 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -68,7 +68,7 @@ public class EditCategoryActivity extends AppCompatActivity {
     private TextInputEditText etName;
     private AutoCompleteTextView actvIcon;
     private TextInputEditText etDescription;
-    private MaterialSwitch switchActive;
+    private SwitchMaterial switchActive;
 
     private Category editingCategory;
     private final List<String> existingNames = new ArrayList<>();
