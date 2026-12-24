@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -166,12 +167,21 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                     startActivity(new Intent(this, ConversationListActivity.class)));
         }
         View btnDashboardNearbyMap = findViewById(R.id.btnDashboardNearbyMap);
+        View.OnClickListener openNearbyMap = v -> {
+            Intent mapIntent = new Intent(this, ProviderMapActivity.class);
+            mapIntent.putExtra(Constants.EXTRA_MAP_MODE, Constants.MAP_MODE_CUSTOMER_NEARBY);
+            startActivity(mapIntent);
+        };
         if (btnDashboardNearbyMap != null) {
-            btnDashboardNearbyMap.setOnClickListener(v -> {
-                Intent mapIntent = new Intent(this, ProviderMapActivity.class);
-                mapIntent.putExtra(Constants.EXTRA_MAP_MODE, Constants.MAP_MODE_CUSTOMER_NEARBY);
-                startActivity(mapIntent);
-            });
+            btnDashboardNearbyMap.setOnClickListener(openNearbyMap);
+        }
+        View btnChangeLocation = findViewById(R.id.btnChangeLocation);
+        if (btnChangeLocation != null) {
+            btnChangeLocation.setOnClickListener(openNearbyMap);
+        }
+        View tvViewProvidersMap = findViewById(R.id.tvViewProvidersMap);
+        if (tvViewProvidersMap != null) {
+            tvViewProvidersMap.setOnClickListener(openNearbyMap);
         }
         View btnDashboardPackages = findViewById(R.id.btnDashboardPackages);
         if (btnDashboardPackages != null) {
@@ -208,9 +218,9 @@ public class CustomerDashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Categories RecyclerView
+        // Categories 2-Column Grid RecyclerView
         RecyclerView rvCategories = findViewById(R.id.rvCategories);
-        rvCategories.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        rvCategories.setLayoutManager(new GridLayoutManager(this, 2));
         categoryAdapter = new CategoryAdapter(new ArrayList<>(), category -> {
             if (category.getName().equalsIgnoreCase(selectedCategoryName)) {
                 selectedCategoryId = "";
@@ -501,9 +511,7 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                             || Constants.STATUS_ACCEPTED.equalsIgnoreCase(st)
                             || Constants.STATUS_IN_PROGRESS.equalsIgnoreCase(st)) {
                         upcoming.add(b);
-                        if (upcoming.size() >= 2) {
-                            break;
-                        }
+                        break;
                     }
                 }
                 if (upcoming.isEmpty() && !bookings.isEmpty()) {

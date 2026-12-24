@@ -72,7 +72,11 @@ public class ProviderAdapter extends RecyclerView.Adapter<ProviderAdapter.Provid
             meta = meta.isEmpty() ? provider.getLocation() : (meta + " • " + provider.getLocation());
         }
         holder.tvSpecialty.setText(meta);
-        holder.tvRating.setText(String.format(Locale.US, "%.1f • %d jobs", provider.getRating(), provider.getCompletedJobs()));
+        String ratingText = String.format(Locale.US, "%.1f • %d jobs", provider.getRating(), provider.getCompletedJobs());
+        if (provider.getDistanceKm() != null) {
+            ratingText += String.format(Locale.US, " • %.1f km", provider.getDistanceKm());
+        }
+        holder.tvRating.setText(ratingText);
         holder.ivVerified.setVisibility(provider.isVerified() ? View.VISIBLE : View.GONE);
 
         holder.itemView.setOnClickListener(v -> {

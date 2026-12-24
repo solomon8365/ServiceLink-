@@ -872,5 +872,13 @@
     <string name="onboarding_continue_dashboard">Continue to Dashboard</string>
     <string name="onboarding_skip_for_now">Skip for Now</string>
     <string name="onboarding_service_area_hint">Service Area (e.g. Debre Berhan)</string>
+
+    <!-- Customer Home Redesign -->
+    <string name="search_what_need_hint">What service do you need?</string>
+    <string name="home_change_location">Change</string>
+    <string name="home_default_location">Debre Berhan</string>
+    <string name="home_view_map">View Map</string>
+    <string name="home_view_service">View Service</string>
+    <string name="home_view_booking">View Booking</string>
 </resources>
 

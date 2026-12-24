@@ -872,4 +872,12 @@
     <string name="onboarding_continue_dashboard">ወደ ዳሽቦርድ ቀጥል</string>
     <string name="onboarding_skip_for_now">ለአሁን እለፍ</string>
     <string name="onboarding_service_area_hint">የአገልግሎት አካባቢ (ለምሳሌ ደብረ ብርሃን)</string>
+
+    <!-- Customer Home Redesign -->
+    <string name="search_what_need_hint">ምን አገልግሎት ይፈልጋሉ?</string>
+    <string name="home_change_location">ቀይር</string>
+    <string name="home_default_location">ደብረ ብርሃን</string>
+    <string name="home_view_map">ካርታ ይመልከቱ</string>
+    <string name="home_view_service">አገልግሎት ይመልከቱ</string>
+    <string name="home_view_booking">ቦታ ማስያዝ ይመልከቱ</string>
 </resources>
