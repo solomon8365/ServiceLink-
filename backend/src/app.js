@@ -71,7 +71,7 @@ app.get('/api/health', async (req, res) => {
       status: 'error',
       service: 'ServiceLink API',
       database: 'disconnected',
-      message: err.message,
+      message: process.env.NODE_ENV === 'production' ? 'Database connection unavailable.' : err.message,
     });
   }
 });
@@ -102,10 +102,27 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid JSON request body.',
+    });
+  }
+  if (err && err.code === '22P02') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid identifier format.',
+    });
+  }
   console.error('[Express] Unhandled error:', err);
-  res.status(err.statusCode || 500).json({
+  const status = Number(err && err.statusCode) || 500;
+  const safeMessage =
+    status >= 500 && process.env.NODE_ENV === 'production'
+      ? 'Internal server error.'
+      : (err && err.message) || 'Internal server error.';
+  return res.status(status).json({
     success: false,
-    message: err.message || 'Internal server error.',
+    message: safeMessage,
   });
 });
 

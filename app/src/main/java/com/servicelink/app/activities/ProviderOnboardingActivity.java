@@ -61,6 +61,7 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
     private String uploadedImageUrl;
     private String uploadedImagePublicId;
     private Call<?> uploadCall;
+    private Call<?> createCall;
 
     private final ActivityResultLauncher<String> pickImageLauncher = registerForActivityResult(
             new ActivityResultContracts.GetContent(),
@@ -194,16 +195,13 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
     }
 
     private void submitService() {
+        if (createCall != null || uploadCall != null) {
+            return;
+        }
         String title = etTitle.getText() == null ? "" : etTitle.getText().toString().trim();
         String desc = etDescription.getText() == null ? "" : etDescription.getText().toString().trim();
         String area = etArea.getText() == null ? "" : etArea.getText().toString().trim();
         String priceRaw = etPrice.getText() == null ? "" : etPrice.getText().toString().trim();
-        double price;
-        try {
-            price = Double.parseDouble(priceRaw);
-        } catch (Exception e) {
-            price = -1;
-        }
 
         if (selectedCategoryId.isEmpty()) {
             Toast.makeText(this, R.string.error_category_required, Toast.LENGTH_SHORT).show();
@@ -213,10 +211,11 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
             etTitle.setError(getString(R.string.error_service_title_required));
             return;
         }
-        if (price <= 0) {
+        if (!com.servicelink.app.utils.ValidationUtils.isValidPrice(priceRaw)) {
             etPrice.setError(getString(R.string.error_price_invalid));
             return;
         }
+        double price = com.servicelink.app.utils.ValidationUtils.parsePriceOrDefault(priceRaw, 0.0);
 
         progressBar.setVisibility(View.VISIBLE);
         btnAddService.setEnabled(false);
@@ -233,9 +232,10 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
                 true
         );
 
-        serviceRepository.createProviderService(req, new ServiceRepository.ServiceMutationCallback() {
+        createCall = serviceRepository.createProviderService(req, new ServiceRepository.ServiceMutationCallback() {
             @Override
             public void onSuccess(Service service, String message) {
+                createCall = null;
                 progressBar.setVisibility(View.GONE);
                 btnAddService.setEnabled(true);
                 if (isFinishing() || isDestroyed()) return;
@@ -254,6 +254,7 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
 
             @Override
             public void onError(String message, int statusCode) {
+                createCall = null;
                 progressBar.setVisibility(View.GONE);
                 btnAddService.setEnabled(true);
                 if (!isFinishing() && !isDestroyed()) {
@@ -261,6 +262,13 @@ public class ProviderOnboardingActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (uploadCall != null) uploadCall.cancel();
+        if (createCall != null) createCall.cancel();
+        super.onDestroy();
     }
 
     private void renderSubmittedList() {

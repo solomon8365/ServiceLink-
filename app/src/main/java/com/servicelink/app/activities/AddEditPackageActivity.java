@@ -342,10 +342,22 @@ public class AddEditPackageActivity extends AppCompatActivity {
     }
 
     private double parseDouble(String raw, double fallback) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return fallback;
+        }
         try {
-            return Double.parseDouble(raw.trim());
+            double val = Double.parseDouble(raw.trim());
+            return Double.isFinite(val) ? val : fallback;
         } catch (Exception e) {
             return fallback;
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (uploadCall != null) {
+            uploadCall.cancel();
+        }
+        super.onDestroy();
     }
 }

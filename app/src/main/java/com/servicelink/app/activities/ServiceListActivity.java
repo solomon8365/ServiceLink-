@@ -151,11 +151,13 @@ public class ServiceListActivity extends AppCompatActivity {
             String rawPrice = etMaxPrice.getText() == null ? "" : etMaxPrice.getText().toString().trim();
             if (rawPrice.isEmpty()) {
                 maxPriceFilter = null;
+            } else if (!com.servicelink.app.utils.ValidationUtils.isValidPrice(rawPrice)) {
+                etMaxPrice.setError(getString(R.string.error_price_invalid));
+                return;
             } else {
-                try {
-                    maxPriceFilter = Double.parseDouble(rawPrice);
-                } catch (NumberFormatException e) {
-                    etMaxPrice.setError(getString(R.string.error_invalid_server_response));
+                maxPriceFilter = com.servicelink.app.utils.ValidationUtils.parsePriceOrDefault(rawPrice, 0.0);
+                if (maxPriceFilter <= 0.0) {
+                    etMaxPrice.setError(getString(R.string.error_price_invalid));
                     return;
                 }
             }

@@ -322,7 +322,7 @@ router.post('/services', async (req, res) => {
     const availabilitySummary = String(req.body.availability_summary || '').trim();
     const isActive = req.body.is_active !== false;
 
-    if (title.length < 3 || !categoryId || Number.isNaN(price) || price <= 0) {
+    if (title.length < 3 || !categoryId || !Number.isFinite(price) || price <= 0 || price > 100000000) {
       return res.status(400).json({
         success: false,
         message: 'Valid title, category_id, and positive price are required.',
@@ -435,7 +435,7 @@ router.put('/services/:id', async (req, res) => {
     const isActive =
       req.body.is_active !== undefined ? Boolean(req.body.is_active) : existing.is_active;
 
-    if (title.length < 3 || Number.isNaN(price) || price <= 0) {
+    if (title.length < 3 || !Number.isFinite(price) || price <= 0 || price > 100000000) {
       return res.status(400).json({
         success: false,
         message: 'Valid title and positive price are required.',

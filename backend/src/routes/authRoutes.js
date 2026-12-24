@@ -2,10 +2,16 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 const { authenticateJWT, signToken } = require('../middleware/auth');
+const { createRateLimiter } = require('../middleware/rateLimit');
 const { notifyAllAdmins } = require('../services/notificationService');
 const { deleteCloudinaryAssetIfChanged } = require('../services/mediaService');
 
 const router = express.Router();
+const authRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many authentication attempts. Please wait a few minutes and try again.',
+});
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_SELF_REGISTER_ROLES = new Set(['customer', 'provider']);
@@ -34,7 +40,7 @@ function serializeUser(row) {
   };
 }
 
-router.post('/auth/register', async (req, res) => {
+router.post('/auth/register', authRateLimiter, async (req, res) => {
   try {
     const fullName = String(req.body.full_name || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -153,7 +159,7 @@ router.post('/auth/register', async (req, res) => {
   }
 });
 
-router.post('/auth/login', async (req, res) => {
+router.post('/auth/login', authRateLimiter, async (req, res) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
