@@ -1,0 +1,5 @@
+node_modules/
+.env
+serviceAccountKey.json
+*.log
+DEMO_CREDENTIALS.local.md

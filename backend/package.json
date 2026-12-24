@@ -1,0 +1,28 @@
+{
+  "name": "servicelink-backend",
+  "version": "1.0.0",
+  "description": "Node.js + Express + PostgreSQL + Cloudinary + Firebase FCM REST API for ServiceLink Android",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

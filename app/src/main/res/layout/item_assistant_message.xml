@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/spacing_xs">
+
+    <!-- Customer Bubble -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardUserMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginStart="48dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/brand_blue"
+        app:cardCornerRadius="@dimen/radius_md"
+        app:cardElevation="0dp">
+
+        <TextView
+            android:id="@+id/tvUserMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingVertical="@dimen/spacing_sm"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            tools:text="I need an electrician in Debre Birhan" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Assistant Bubble + Recommendations + Follow-ups -->
+    <LinearLayout
+        android:id="@+id/layoutAssistantMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.ServiceLink.Card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="36dp">
+
+            <TextView
+                android:id="@+id/tvAssistantMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_sm"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                tools:text="I found 2 verified Electrical services in Debre Birhan." />
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAssistantRecommendations"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupAssistantSuggestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:visibility="gone"
+            app:chipSpacingHorizontal="@dimen/spacing_xs"
+            app:chipSpacingVertical="@dimen/spacing_xs" />
+    </LinearLayout>
+</LinearLayout>

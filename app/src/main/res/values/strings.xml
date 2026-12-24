@@ -1,0 +1,783 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ServiceLink</string>
+    <string name="tagline">Find Services. Book with Confidence.</string>
+    <string name="welcome_title">Welcome to ServiceLink</string>
+    <string name="welcome_description">Trusted local pros, transparent pricing, and real-time booking.</string>
+    <string name="get_started">Get Started</string>
+    <string name="create_account">Create Account</string>
+    <string name="footer">Connecting customers and service providers</string>
+
+    <!-- Splash -->
+    <string name="splash_subtitle">Trusted Local Service Marketplace</string>
+
+    <!-- Auth: Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Your services, simplified.</string>
+    <string name="email_label">Email Address</string>
+    <string name="password_label">Password</string>
+    <string name="remember_me">Remember Me</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login_button">Sign In</string>
+    <string name="no_account_prompt">New to ServiceLink?</string>
+    <string name="register_link">Create Account</string>
+    <string name="forgot_password_title">Password Reset</string>
+    <string name="forgot_password_message">Please contact your ServiceLink administrator or use the backend password recovery endpoint when enabled on the Express API.</string>
+    <string name="auth_server_info">Connected API: %1$s</string>
+    <string name="signing_in_progress">Signing in…</string>
+    <string name="creating_account_progress">Creating account…</string>
+    <string name="verifying_session_progress">Verifying session…</string>
+    <string name="auth_error_title">Authentication Error</string>
+    <string name="action_retry">Try Again</string>
+    <string name="action_sign_in_again">Sign In</string>
+    <string name="offline_session_warning">Could not reach the ServiceLink server to verify your session. Check your network or server address and retry.</string>
+
+    <!-- Auth: Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join ServiceLink in seconds.</string>
+    <string name="full_name_label">Full Name</string>
+    <string name="phone_label">Phone Number</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="account_type_label">Account Type</string>
+    <string name="role_customer">Customer</string>
+    <string name="role_customer_desc">Book trusted pros</string>
+    <string name="role_provider">Provider</string>
+    <string name="role_provider_desc">Offer your services</string>
+    <string name="role_admin">Administrator</string>
+    <string name="accept_terms">I agree to the Terms &amp; Privacy Policy</string>
+    <string name="terms_title">Terms &amp; Conditions</string>
+    <string name="terms_summary">ServiceLink connects customers with independent service providers. Payments and bookings follow platform guidelines.</string>
+    <string name="register_button">Create Account</string>
+    <string name="have_account_prompt">Already have an account?</string>
+    <string name="login_link">Sign In</string>
+    <string name="register_success_login_prompt">Account created. Please sign in.</string>
+
+    <!-- Auth & Network Messages -->
+    <string name="login_success_default">Signed in successfully.</string>
+    <string name="register_success_default">Account created successfully.</string>
+    <string name="logout_success">Signed out successfully.</string>
+    <string name="error_invalid_server_response">Invalid response received from server.</string>
+    <string name="error_unsupported_role">This account role is not authorized for this action.</string>
+    <string name="error_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="error_session_storage">Unable to securely store your session on this device.</string>
+    <string name="error_login_failed">Sign in failed. Please check your credentials and try again.</string>
+    <string name="error_register_failed">Registration failed. Please verify your details and try again.</string>
+    <string name="error_server_unavailable">ServiceLink server is currently unavailable. Please try again later.</string>
+    <string name="error_invalid_credentials">Invalid email or password.</string>
+    <string name="error_access_denied">Access denied. You do not have permission to open this area.</string>
+    <string name="error_email_exists">An account with this email address already exists.</string>
+    <string name="error_server_error">Server error occurred. Please try again shortly.</string>
+    <string name="error_network_timeout">Connection timed out. Ensure the Express backend is running and reachable.</string>
+    <string name="error_connection_refused">Connection refused by the ServiceLink server. Ensure the Express backend is running on the configured port.</string>
+    <string name="error_unknown_host">Unable to resolve server hostname. Check the API base URL and Wi-Fi connection.</string>
+    <string name="error_bad_request">Invalid request (HTTP 400). Please check your details and try again.</string>
+    <string name="error_server_unreachable">Cannot reach the ServiceLink server. Check the API base URL and server status.</string>
+    <string name="error_no_internet">Unable to connect to the server. Please check your internet or Wi-Fi connection.</string>
+    <string name="error_unexpected_network">Unexpected network error occurred. Please try again.</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">Enter full name (min 2 characters).</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_phone_invalid">Enter a valid phone number.</string>
+    <string name="error_password_short">Password must be at least 6 characters.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_terms_required">Accept Terms &amp; Conditions to continue.</string>
+    <string name="error_date_required">Select a booking date.</string>
+    <string name="error_time_required">Select a time slot.</string>
+    <string name="error_location_required">Enter service location.</string>
+    <string name="error_description_required">Enter a short description.</string>
+
+    <!-- Customer Dashboard & Explore -->
+    <string name="customer_welcome">Hello, %1$s</string>
+    <string name="customer_subtitle">Discover trusted local pros</string>
+    <string name="sample_data_badge">Preview Data</string>
+    <string name="search_services_hint">Search Services</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_popular_services">Popular</string>
+    <string name="section_recommended_providers">Nearby</string>
+    <string name="section_recent_bookings">Recent Activity</string>
+    <string name="view_all">View All</string>
+    <string name="all_categories">All</string>
+    <string name="explore_title">Discover Services</string>
+    <string name="empty_services_title">Nothing Here Yet</string>
+    <string name="empty_services_message">Try another category or clear your search.</string>
+    <string name="clear_filters">Reset</string>
+
+    <!-- Categories -->
+    <string name="cat_plumbing">Plumbing</string>
+    <string name="cat_electrical">Electrical</string>
+    <string name="cat_cleaning">Cleaning</string>
+    <string name="cat_painting">Painting</string>
+    <string name="cat_carpentry">Carpentry</string>
+    <string name="cat_transportation">Transportation</string>
+    <string name="cat_beauty">Beauty &amp; Care</string>
+    <string name="cat_computer_repair">Computer Repair</string>
+
+    <!-- Service Details -->
+    <string name="service_details_title">Service Details</string>
+    <string name="about_service">About This Service</string>
+    <string name="service_provider_label">Service Provider</string>
+    <string name="availability_label">Typical Availability</string>
+    <string name="verified_provider">Verified</string>
+    <string name="book_now">Book Now</string>
+    <string name="rating_format">%.1f (%d reviews)</string>
+    <string name="price_format">%.2f %s</string>
+
+    <!-- Booking Screen -->
+    <string name="booking_title">Book Service</string>
+    <string name="booking_service_summary">Selected Service</string>
+    <string name="booking_date_label">Date</string>
+    <string name="booking_time_label">Time</string>
+    <string name="booking_location_label">Location</string>
+    <string name="booking_notes_label">Notes (Optional)</string>
+    <string name="submit_booking">Book Now</string>
+    <string name="booking_confirm_title">Confirm Booking?</string>
+    <string name="booking_confirm_message">Request %1$s with %2$s on %3$s at %4$s?</string>
+    <string name="booking_preview_success">Booking validated.</string>
+    <string name="booking_select_date">Select Date</string>
+    <string name="booking_select_time">Select Time</string>
+    <string name="booking_location_hint">Enter Location</string>
+    <string name="booking_notes_hint">Optional notes</string>
+    <string name="booking_summary_title">Summary</string>
+    <string name="booking_total_label">Total</string>
+    <string name="booking_price_unavailable">Price on listing</string>
+    <string name="booking_no_slots">No slots available for this date.</string>
+    <string name="booking_select_slot_hint">Select a time slot.</string>
+    <string name="booking_time_dialog_title">Select Time</string>
+    <string name="booking_service_label">Service</string>
+    <string name="booking_provider_label">Provider</string>
+    <string name="booking_submit_in_progress">Booking…</string>
+    <string name="error_booking_notes_too_long">Notes must be 2000 characters or less.</string>
+    <string name="error_booking_location_length">Location must be between 3 and 255 characters.</string>
+
+    <!-- Booking History -->
+    <string name="booking_history_title">Bookings</string>
+    <string name="provider_requests_title">Requests</string>
+    <string name="view_details">Explore</string>
+    <string name="cancel_booking">Cancel</string>
+    <string name="accept_booking">Accept</string>
+    <string name="reject_booking">Reject</string>
+    <string name="empty_bookings_title">Nothing Here Yet</string>
+    <string name="empty_bookings_message">No bookings match this filter.</string>
+    <string name="status_all">All</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_accepted">Accepted</string>
+    <string name="status_rejected">Rejected</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="confirm_cancel_title">Cancel Booking?</string>
+    <string name="confirm_cancel_message">Are you sure you want to cancel your booking for %1$s?</string>
+    <string name="confirm_action_yes">Confirm</string>
+    <string name="action_dismiss">Close</string>
+
+    <!-- Provider Dashboard -->
+    <string name="provider_welcome">Provider Hub</string>
+    <string name="provider_summary_subtitle">Manage services, schedule, and requests.</string>
+    <string name="kpi_total_services">Total Services</string>
+    <string name="kpi_pending_bookings">Pending</string>
+    <string name="kpi_completed_bookings">Completed</string>
+    <string name="manage_services">My Services</string>
+    <string name="manage_availability">Manage Availability</string>
+    <string name="recent_booking_requests">Recent Booking Requests</string>
+    <string name="provider_services_title">My Services</string>
+    <string name="add_service">Add Service</string>
+    <string name="availability_dialog_title">Working Availability (Sample)</string>
+    <string name="availability_dialog_message">Monâ€“Fri: 08:00 AM â€“ 06:00 PM\nSaturday: 09:00 AM â€“ 02:00 PM\nSunday: Unavailable\n\nAvailability editor will sync with PostgreSQL in Stage 5.</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_welcome">Admin Control Center</string>
+    <string name="admin_role_guard_note">Role-Protected Area: Backend JWT + admin role verification enforced in Stage 3 &amp; Stage 6.</string>
+    <string name="kpi_total_users">Total Users</string>
+    <string name="kpi_total_providers">Providers</string>
+    <string name="kpi_total_bookings">Total Bookings</string>
+    <string name="kpi_pending_verifications">Pending Verifications</string>
+    <string name="admin_management_section">Platform Management</string>
+    <string name="admin_users_title">User Management</string>
+    <string name="admin_users_desc">View accounts, roles, and suspension status.</string>
+    <string name="admin_categories_title">Category Management</string>
+    <string name="admin_categories_desc">Add, organize, and configure service categories.</string>
+    <string name="admin_complaints_title">Complaint Management</string>
+    <string name="admin_complaints_desc">Review customer &amp; provider dispute tickets.</string>
+    <string name="admin_providers_title">Provider Verification Queue</string>
+    <string name="admin_providers_desc">Approve or reject pending provider applications.</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="mark_all_read">Mark all read</string>
+    <string name="empty_notifications_title">All Caught Up</string>
+    <string name="empty_notifications_message">No new notifications.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="account_details">Account Details</string>
+    <string name="account_security_note">Authenticated via JWT Bearer session</string>
+    <string name="logout_button">Sign Out</string>
+    <string name="logout_confirm_title">Sign Out?</string>
+    <string name="logout_confirm_message">Sign out of your account and clear your encrypted session on this device?</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_users">Users</string>
+    <string name="nav_providers">Providers</string>
+    <string name="nav_complaints">Complaints</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_notifications">Open notifications</string>
+    <string name="cd_profile">Open profile</string>
+    <string name="cd_service_image">Service illustration</string>
+    <string name="cd_category_icon">Category icon</string>
+    <string name="cd_verified">Verified provider</string>
+
+    <!-- Stage 4 Customer Discovery, Provider Profile, Booking Details & Reviews -->
+    <string name="section_upcoming_booking">Upcoming Booking</string>
+    <string name="sort_label">Sort</string>
+    <string name="sort_popular">Popular</string>
+    <string name="sort_price_low">Price: Low to High</string>
+    <string name="sort_price_high">Price: High to Low</string>
+    <string name="sort_rating">Highest Rated</string>
+    <string name="filter_max_price_hint">Max Price ($)</string>
+    <string name="apply_filters">Apply</string>
+    <string name="load_more">Load More</string>
+    <string name="view_provider_profile">View Provider Profile</string>
+    <string name="provider_profile_title">Provider Profile</string>
+    <string name="provider_services_section">Services Offered</string>
+    <string name="provider_reviews_section">Reviews</string>
+    <string name="service_reviews_section">Customer Reviews</string>
+    <string name="no_reviews_yet">No customer reviews yet.</string>
+    <string name="public_contact_label">Public Contact</string>
+    <string name="contact_hidden_notice">Contact details are shared after booking confirmation.</string>
+
+    <!-- Booking Creation & Details -->
+    <string name="availability_loading">Checking provider availabilityâ€¦</string>
+    <string name="availability_unavailable">Provider is unavailable on the selected date. Please pick another date.</string>
+    <string name="availability_slots_label">Available Time Slots</string>
+    <string name="error_past_booking_date">Booking date cannot be in the past.</string>
+    <string name="booking_created_success">Booking request submitted successfully.</string>
+    <string name="booking_cancelled_success">Booking cancelled successfully.</string>
+    <string name="booking_details_title">Booking Details</string>
+    <string name="booking_status_history">Status History</string>
+    <string name="booking_cancel_reason_hint">Reason for cancellation (optional)</string>
+    <string name="booking_non_cancellable">This booking can no longer be cancelled.</string>
+    <string name="write_review">Write a Review</string>
+    <string name="review_already_submitted">Review Submitted</string>
+
+    <!-- Review Submission -->
+    <string name="review_title">Rate &amp; Review Service</string>
+    <string name="review_rating_label">Your Rating (1 to 5 Stars)</string>
+    <string name="review_comment_label">Share Your Experience</string>
+    <string name="review_comment_hint">Describe punctuality, quality of work, and professionalismâ€¦</string>
+    <string name="submit_review">Submit Review</string>
+    <string name="error_rating_required">Please select a star rating from 1 to 5.</string>
+    <string name="error_review_comment_required">Please write a brief review comment.</string>
+    <string name="review_submitted_success">Thank you! Your review has been published.</string>
+
+    <!-- Stage 4 API & Network Errors -->
+    <string name="error_not_found">Requested record was not found.</string>
+    <string name="error_conflict_action">This action cannot be completed due to a conflict with current record state.</string>
+    <string name="error_load_categories">Unable to load service categories.</string>
+    <string name="error_load_services">Unable to load services from server.</string>
+    <string name="error_load_service_details">Unable to load service details.</string>
+    <string name="error_load_availability">Unable to check provider availability.</string>
+    <string name="error_load_providers">Unable to load recommended providers.</string>
+    <string name="error_load_provider_profile">Unable to load provider profile.</string>
+    <string name="error_create_booking">Unable to submit booking request.</string>
+    <string name="error_load_bookings">Unable to load bookings.</string>
+    <string name="error_load_booking_details">Unable to load booking details.</string>
+    <string name="error_cancel_booking">Unable to cancel this booking.</string>
+    <string name="error_load_reviews">Unable to load reviews.</string>
+    <string name="error_submit_review">Unable to submit review.</string>
+    <string name="error_load_notifications">Unable to load notifications.</string>
+    <string name="error_mark_notification_read">Unable to update notification status.</string>
+    <string name="notifications_marked_read">All notifications marked as read.</string>
+    <string name="no_upcoming_booking">No upcoming bookings yet. Explore services to schedule one.</string>
+
+    <!-- Stage 5 Service Provider Dashboard & Profile -->
+    <string name="provider_dashboard_greeting">Welcome back, %1$s</string>
+    <string name="kpi_accepted_bookings">Accepted</string>
+    <string name="kpi_total_reviews">Reviews</string>
+    <string name="kpi_average_rating">Avg Rating</string>
+    <string name="view_bookings">View Bookings</string>
+    <string name="view_profile">View Profile</string>
+    <string name="view_reviews">Customer Reviews</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="edit_provider_profile_title">Edit Provider Profile</string>
+    <string name="business_name_label">Business / Provider Name</string>
+    <string name="provider_specialty_label">Primary Specialty</string>
+    <string name="provider_location_label">Service Address / Area</string>
+    <string name="provider_bio_label">Service Description / Bio</string>
+    <string name="provider_experience_label">Years of Experience</string>
+    <string name="change_photo">Edit Photo</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="verification_status_verified">Verified Provider</string>
+    <string name="verification_status_pending">Verification Pending</string>
+    <string name="verification_status_rejected">Verification Rejected</string>
+    <string name="profile_updated_success">Provider profile updated successfully.</string>
+    <string name="error_business_name_required">Please enter your business or provider name.</string>
+    <string name="error_location_area_required">Please enter your service location or area.</string>
+    <string name="error_experience_invalid">Please enter a valid number of years (0â€“80).</string>
+    <string name="error_load_provider_dashboard">Unable to load provider dashboard.</string>
+    <string name="error_update_provider_profile">Unable to update provider profile.</string>
+
+    <!-- Stage 5 Service CRUD & Image Upload -->
+    <string name="add_service_title">Add New Service</string>
+    <string name="edit_service_title">Edit Service</string>
+    <string name="service_name_label">Service Name</string>
+    <string name="service_category_label">Service Category</string>
+    <string name="service_description_label">Service Description</string>
+    <string name="service_price_label">Price ($)</string>
+    <string name="service_price_unit_label">Pricing Unit (e.g. / visit, / hour)</string>
+    <string name="service_availability_label">Availability Summary</string>
+    <string name="service_availability_hint">e.g. Monâ€“Sat â€¢ 08:00 AM â€“ 06:00 PM</string>
+    <string name="service_active_switch">Service is active and visible to customers</string>
+    <string name="service_image_label">Service Image</string>
+    <string name="upload_service_image">Choose &amp; Upload Image</string>
+    <string name="uploading_image">Uploading imageâ€¦</string>
+    <string name="image_uploaded_success">Image uploaded successfully.</string>
+    <string name="error_image_invalid_type">Unsupported file type. Please choose a JPEG, PNG, or WEBP image.</string>
+    <string name="error_image_too_large">Image exceeds 5 MB limit. Please pick a smaller image.</string>
+    <string name="error_image_read">Could not read selected image file.</string>
+    <string name="error_upload_image">Failed to upload image. Please try again.</string>
+    <string name="error_service_title_required">Please enter a service name (at least 3 characters).</string>
+    <string name="error_category_required">Please select a service category.</string>
+    <string name="error_price_invalid">Please enter a valid price greater than 0.</string>
+    <string name="error_price_unit_required">Please specify a pricing unit (e.g. / hour).</string>
+    <string name="create_service_button">Publish Service</string>
+    <string name="update_service_button">Save Service Changes</string>
+    <string name="service_created_success">Service published successfully.</string>
+    <string name="service_updated_success">Service updated successfully.</string>
+    <string name="service_deleted_success">Service deleted successfully.</string>
+    <string name="error_create_service">Unable to create service.</string>
+    <string name="error_update_service">Unable to update service.</string>
+    <string name="error_delete_service">Unable to delete service.</string>
+    <string name="delete_service_title">Delete Service?</string>
+    <string name="delete_service_message">Delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="edit_action">Edit</string>
+    <string name="delete_action">Delete</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="empty_provider_services_title">No services published yet</string>
+    <string name="empty_provider_services_message">Tap Add Service to publish your first service listing.</string>
+
+    <!-- Stage 5 Availability Management -->
+    <string name="availability_title">Availability</string>
+    <string name="availability_accepting_switch">Accepting new booking requests</string>
+    <string name="availability_weekly_header">Weekly Working Schedule</string>
+    <string name="availability_unconfigured_banner">No availability schedule saved yet. Enable working days and save so customers can book you.</string>
+    <string name="availability_unavailable_dates_header">Unavailable / Blocked Dates</string>
+    <string name="add_unavailable_date">Add Blocked Date</string>
+    <string name="no_unavailable_dates">No blocked dates configured.</string>
+    <string name="save_availability">Save Availability</string>
+    <string name="availability_saved_success">Availability schedule saved successfully.</string>
+    <string name="error_save_availability">Unable to save availability schedule.</string>
+    <string name="error_invalid_time_range">Start time must be earlier than end time for %1$s.</string>
+    <string name="start_time_label">Start: %1$s</string>
+    <string name="end_time_label">End: %1$s</string>
+    <string name="day_unavailable">Unavailable</string>
+
+    <!-- Stage 5 Provider Bookings & Lifecycle -->
+    <string name="provider_booking_details_title">Booking Request Details</string>
+    <string name="confirm_accept_title">Accept Booking Request?</string>
+    <string name="confirm_accept_message">Accept \"%1$s\" requested by %2$s?</string>
+    <string name="confirm_reject_title">Reject Booking Request?</string>
+    <string name="confirm_reject_message">Provide a reason for rejecting %1$s\'s request for \"%2$s\":</string>
+    <string name="reject_reason_hint">Rejection reason (required)</string>
+    <string name="error_reject_reason_required">Please provide a reason for rejecting this booking.</string>
+    <string name="booking_accepted_success">Booking request accepted.</string>
+    <string name="booking_rejected_success">Booking request rejected.</string>
+    <string name="booking_status_updated_success">Booking status updated to %1$s.</string>
+    <string name="error_accept_booking">Unable to accept booking.</string>
+    <string name="error_reject_booking">Unable to reject booking.</string>
+    <string name="error_update_booking_status">Unable to update booking status.</string>
+    <string name="action_start_service">Start Service (In Progress)</string>
+    <string name="action_mark_completed">Mark as Completed</string>
+    <string name="confirm_status_title">Update Booking Status?</string>
+    <string name="confirm_status_message">Change booking status for \"%1$s\" to %2$s?</string>
+    <string name="customer_contact_note">Customer: %1$s</string>
+    <string name="rejection_reason_display">Rejection Reason: %1$s</string>
+
+    <!-- Stage 5 Provider Reviews -->
+    <string name="provider_reviews_title">Reviews</string>
+    <string name="provider_reviews_readonly_note">Customer ratings and comments are read-only and verified from completed bookings.</string>
+    <string name="average_rating_summary">%.1f â˜… average across %d reviews</string>
+    <string name="related_service_format">Service: %1$s</string>
+
+    <!-- Stage 6 Administrator Dashboard & Navigation -->
+    <string name="admin_dashboard_subtitle">Platform Operations &amp; Security Overview</string>
+    <string name="kpi_total_customers">Customers</string>
+    <string name="kpi_verified_providers">Verified Providers</string>
+    <string name="kpi_admin_pending_bookings">Pending Bookings</string>
+    <string name="kpi_total_complaints">Complaints</string>
+    <string name="admin_recent_users">Recent Registrations</string>
+    <string name="admin_recent_bookings">Recent Booking Activity</string>
+    <string name="admin_recent_complaints">Recent Complaints</string>
+    <string name="admin_bookings_title">Booking Monitoring</string>
+    <string name="admin_bookings_desc">Monitor system-wide bookings, cancellations, and status history.</string>
+    <string name="admin_reports_title">System Reports</string>
+    <string name="admin_reports_desc">View registration, booking, and category popularity metrics.</string>
+    <string name="admin_categories_manage_desc">Add, edit, activate, or safely remove service categories.</string>
+    <string name="error_load_admin_dashboard">Unable to load administrator dashboard.</string>
+
+    <!-- Stage 6 User Management -->
+    <string name="search_users_hint">Search users by name or emailâ€¦</string>
+    <string name="admin_user_details_title">User Details</string>
+    <string name="user_status_active">Active</string>
+    <string name="user_status_inactive">Deactivated</string>
+    <string name="activate_account">Activate Account</string>
+    <string name="deactivate_account">Deactivate Account</string>
+    <string name="confirm_deactivate_user_title">Deactivate User Account?</string>
+    <string name="confirm_deactivate_user_message">Deactivate %1$s (%2$s)? They will lose platform access until reactivated.</string>
+    <string name="confirm_activate_user_title">Activate User Account?</string>
+    <string name="confirm_activate_user_message">Restore active access for %1$s (%2$s)?</string>
+    <string name="error_self_deactivate_forbidden">You cannot deactivate your own active administrator account.</string>
+    <string name="error_load_users">Unable to load users.</string>
+    <string name="error_load_user_details">Unable to load user details.</string>
+    <string name="error_update_user_status">Unable to update user account status.</string>
+    <string name="user_status_updated_success">User account status updated.</string>
+    <string name="empty_users_title">No matching users</string>
+    <string name="empty_users_message">Try adjusting your search query or role filter.</string>
+
+    <!-- Stage 6 Provider Management & Verification -->
+    <string name="search_providers_hint">Search providers by name, business, or specialtyâ€¦</string>
+    <string name="filter_unverified">Unverified</string>
+    <string name="provider_verification_title">Provider Verification Review</string>
+    <string name="verification_documents_header">Submitted Verification Documents</string>
+    <string name="no_verification_documents">No verification documents uploaded yet.</string>
+    <string name="verification_history_header">Previous Verification Decisions</string>
+    <string name="approve_provider">Approve Provider</string>
+    <string name="reject_provider">Reject Provider</string>
+    <string name="confirm_approve_provider_title">Approve Provider Verification?</string>
+    <string name="confirm_approve_provider_message">Mark \"%1$s\" as Verified? This action is audited on the server.</string>
+    <string name="confirm_reject_provider_title">Reject Provider Verification?</string>
+    <string name="confirm_reject_provider_message">Enter a rejection reason for \"%1$s\":</string>
+    <string name="provider_verified_success">Provider verification updated.</string>
+    <string name="error_load_admin_providers">Unable to load service providers.</string>
+    <string name="error_verify_provider">Unable to record provider verification decision.</string>
+    <string name="empty_providers_title">No matching providers</string>
+    <string name="empty_providers_message">Try adjusting your search or verification status filter.</string>
+    <string name="open_document">View Document</string>
+    <string name="provider_services_offered">Provider Services</string>
+
+    <!-- Stage 6 Category Management -->
+    <string name="add_category_title">Add Category</string>
+    <string name="edit_category_title">Edit Category</string>
+    <string name="category_name_label">Category Name</string>
+    <string name="category_description_label">Description</string>
+    <string name="category_icon_key_label">Icon Preset</string>
+    <string name="category_active_switch">Category is active and visible to users</string>
+    <string name="category_image_label">Category Image (Optional)</string>
+    <string name="upload_category_image">Choose &amp; Upload Image</string>
+    <string name="save_category">Save Category</string>
+    <string name="category_created_success">Category created successfully.</string>
+    <string name="category_updated_success">Category updated successfully.</string>
+    <string name="category_deleted_success">Category deleted successfully.</string>
+    <string name="error_category_name_required">Please enter a category name (at least 2 characters).</string>
+    <string name="error_category_duplicate">A category with this name already exists.</string>
+    <string name="error_create_category">Unable to create category.</string>
+    <string name="error_update_category">Unable to update category.</string>
+    <string name="error_delete_category">Unable to delete category.</string>
+    <string name="delete_category_title">Delete Category?</string>
+    <string name="delete_category_message">Delete category \"%1$s\"? This action cannot be undone.</string>
+    <string name="delete_category_blocked_message">\"%1$s\" currently has %2$d existing services and cannot be deleted. You can deactivate it instead.</string>
+    <string name="empty_categories_title">No categories found</string>
+    <string name="empty_categories_message">Tap Add Category to create your first service category.</string>
+
+    <!-- Stage 6 Complaint Management -->
+    <string name="search_complaints_hint">Search complaints by code, customer, or subjectâ€¦</string>
+    <string name="complaint_details_title">Complaint Details</string>
+    <string name="complaint_status_open">Open</string>
+    <string name="complaint_status_under_review">Under Review</string>
+    <string name="complaint_status_resolved">Resolved</string>
+    <string name="complaint_status_rejected">Rejected</string>
+    <string name="complaint_admin_notes_label">Administrative Notes</string>
+    <string name="complaint_resolution_label">Resolution Information</string>
+    <string name="update_complaint_button">Save Complaint Decision</string>
+    <string name="confirm_update_complaint_title">Update Complaint Status?</string>
+    <string name="confirm_update_complaint_message">Update complaint %1$s to status \"%2$s\"?</string>
+    <string name="complaint_updated_success">Complaint updated successfully.</string>
+    <string name="error_load_complaints">Unable to load complaints.</string>
+    <string name="error_load_complaint_details">Unable to load complaint details.</string>
+    <string name="error_update_complaint">Unable to update complaint.</string>
+    <string name="error_complaint_resolution_required">Please enter resolution information when resolving or rejecting a complaint.</string>
+    <string name="empty_complaints_title">No complaints found</string>
+    <string name="empty_complaints_message">No complaints match the current status or search filter.</string>
+
+    <!-- Stage 6 Booking Monitoring & Reports -->
+    <string name="search_bookings_hint">Search by booking ID, customer, provider, or serviceâ€¦</string>
+    <string name="admin_bookings_readonly_note">Read-only system monitoring view. Status transitions are controlled by customers and providers.</string>
+    <string name="empty_admin_bookings_title">No matching bookings</string>
+    <string name="empty_admin_bookings_message">No system bookings match your search or status filter.</string>
+    <string name="reports_date_range_label">Date Range Filter (Optional)</string>
+    <string name="reports_start_date_hint">Start Date</string>
+    <string name="reports_end_date_hint">End Date</string>
+    <string name="reports_apply_range">Apply Range</string>
+    <string name="reports_clear_range">All Time</string>
+    <string name="reports_new_registrations">New Registrations</string>
+    <string name="reports_cancelled_bookings">Cancelled Bookings</string>
+    <string name="reports_rejected_bookings">Rejected Bookings</string>
+    <string name="reports_category_popularity">Service Category Popularity</string>
+    <string name="reports_no_category_data">No category popularity metrics reported for this period.</string>
+    <string name="error_load_reports">Unable to load system reports.</string>
+    <string name="error_invalid_date_range">Start date must be on or before end date.</string>
+
+    <!-- Stage 6 Admin Profile -->
+    <string name="admin_profile_title">Administrator Profile</string>
+    <string name="admin_edit_profile_section">Profile Details</string>
+    <string name="admin_change_password_section">Change Password</string>
+    <string name="current_password_label">Current Password</string>
+    <string name="new_password_label">New Password</string>
+    <string name="confirm_new_password_label">Confirm New Password</string>
+    <string name="save_admin_profile">Save Profile Changes</string>
+    <string name="change_password_button">Update Password</string>
+    <string name="admin_profile_updated_success">Administrator profile updated.</string>
+    <string name="password_changed_success">Password changed successfully.</string>
+    <string name="error_update_admin_profile">Unable to update administrator profile.</string>
+    <string name="error_change_password">Unable to change password.</string>
+    <string name="error_current_password_required">Please enter your current password.</string>
+
+    <!-- Stage 7 FCM Notifications & Cloudinary Media Integration -->
+    <string name="notification_channel_bookings">Booking Updates</string>
+    <string name="notification_channel_bookings_desc">Real-time booking requests, status changes, and review alerts.</string>
+    <string name="notification_channel_account">Account &amp; Verification</string>
+    <string name="notification_channel_account_desc">Provider verification decisions, complaints, and account status updates.</string>
+    <string name="notification_channel_general">General Updates</string>
+    <string name="notification_channel_general_desc">Platform announcements and general ServiceLink alerts.</string>
+    <string name="cd_delete_notification">Delete notification</string>
+    <string name="notification_deleted_success">Notification deleted.</string>
+    <string name="error_delete_notification">Unable to delete notification.</string>
+    <string name="change_profile_photo">Edit Photo</string>
+    <string name="edit_profile_details">Save</string>
+    <string name="customer_profile_updated_success">Updated</string>
+    <string name="error_update_customer_profile">Unable to update profile.</string>
+
+    <!-- Stage 1 Explainable Service Recommendations -->
+    <string name="section_recommended_for_you">For You</string>
+    <string name="section_recommended_services">For You</string>
+    <string name="recommendations_explainable_hint">Verified picks</string>
+    <string name="empty_recommendations_message">Nothing here yet for these filters.</string>
+    <string name="error_load_recommendations">Unable to load recommendations.</string>
+    <string name="action_view_details_book">Explore</string>
+
+    <!-- Stage 2 Conversational Service Assistant -->
+    <string name="assistant_title">Assistant</string>
+    <string name="assistant_subtitle">Describe the service you need</string>
+    <string name="assistant_welcome_message">Hi. Describe what you need, such as a plumber in Debre Berhan or cleaning under 1500.</string>
+    <string name="assistant_input_hint">Describe what you need</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_new_chat">New</string>
+    <string name="assistant_error_generic">Connection unavailable. Please try again.</string>
+    <string name="assistant_error_empty_message">Enter a service request.</string>
+    <string name="assistant_open_cta">Service Assistant</string>
+    <string name="assistant_open_subtitle">Ask naturally for verified pros</string>
+    <string name="assistant_no_results">Nothing Here Yet</string>
+
+    <!-- Stage 3 Real-Time Messaging -->
+    <string name="messaging_title">Messages</string>
+    <string name="messaging_empty">No conversations yet. Open a booking to message your customer or provider.</string>
+    <string name="messaging_error_load">Unable to load messages.</string>
+    <string name="messaging_error_send">Unable to send message.</string>
+    <string name="messaging_input_hint">Write a message…</string>
+    <string name="messaging_send">Send</string>
+    <string name="messaging_connecting">Connecting…</string>
+    <string name="messaging_reconnecting">Reconnecting to real-time chat…</string>
+    <string name="messaging_connected">Live</string>
+    <string name="messaging_empty_chat">No messages yet. Say hello to start the conversation.</string>
+    <string name="messaging_booking_ref">Booking %1$s</string>
+    <string name="messaging_open_chat">Message</string>
+    <string name="messaging_empty_message_error">Please enter a message.</string>
+
+    <!-- Stage 4 GPS Location & Google Maps -->
+    <string name="map_nearby_title">Nearby</string>
+    <string name="map_picker_title">Service Area</string>
+    <string name="map_open_nearby">Nearby</string>
+    <string name="map_set_service_location">Set Service Area</string>
+    <string name="map_use_my_location">My Location</string>
+    <string name="map_save_location">Save Location</string>
+    <string name="map_directions">Directions</string>
+    <string name="map_view_details">Explore</string>
+    <string name="map_search_hint">Search Nearby</string>
+    <string name="map_empty_nearby">Nothing Here Yet</string>
+    <string name="map_permission_rationale">ServiceLink uses your location only when you open the map to find verified providers near you.</string>
+    <string name="map_permission_denied">Location permission denied. You can still search providers manually or grant permission in Settings.</string>
+    <string name="map_gps_disabled">GPS is turned off. Turn on location services or search manually.</string>
+    <string name="map_open_settings">Open Settings</string>
+    <string name="map_distance_km">%.1f km away (straight-line)</string>
+    <string name="map_coords_preview">Selected: %1$.5f, %2$.5f</string>
+    <string name="map_tap_to_select">Tap anywhere on the map or use GPS to set your public service area.</string>
+    <string name="map_location_saved">Service location saved.</string>
+    <string name="map_error_load">Unable to load nearby providers.</string>
+    <string name="map_error_save">Unable to save service location.</string>
+
+    <!-- Advanced Booking & Availability -->
+    <string name="booking_calendar_title">Select Date</string>
+    <string name="booking_legend_available">Available</string>
+    <string name="booking_legend_booked">Booked</string>
+    <string name="booking_legend_off">Off</string>
+    <string name="booking_cancellation_policy_note">Free cancellation up to 2 hours before start.</string>
+    <string name="action_reschedule">Reschedule</string>
+    <string name="reschedule_title">Reschedule Booking</string>
+    <string name="reschedule_reason_hint">Reason (optional)</string>
+    <string name="booking_rescheduled_success">Booking Rescheduled</string>
+    <string name="error_reschedule_booking">Unable to reschedule booking.</string>
+    <string name="rescheduled_from_display">Rescheduled from %1$s • %2$s</string>
+    <string name="availability_slot_duration_label">Slot Duration</string>
+    <string name="availability_active_bookings_note">Active bookings on: %1$s</string>
+    <string name="provider_cancel_booking">Cancel Booking</string>
+    <string name="provider_cancel_title">Cancel Accepted Booking</string>
+    <string name="provider_cancel_reason_hint">Cancellation reason (required)</string>
+
+    <!-- Provider Verification & Trust -->
+    <string name="verification_center_title">Verification</string>
+    <string name="verification_add_document">Add Document</string>
+    <string name="verification_submit_action">Submit for Review</string>
+    <string name="verification_resubmit_action">Resubmit</string>
+    <string name="verification_note_hint">Notes for reviewer (optional)</string>
+    <string name="verification_no_docs_provider">Upload your ID or license to verify your account.</string>
+    <string name="verification_doc_title_hint">Document title (e.g. National ID)</string>
+    <string name="error_load_verification">Unable to load verification status.</string>
+    <string name="error_select_document">Please choose a document file.</string>
+    <string name="error_invalid_document_type">Only JPEG, PNG, WEBP, or PDF files are supported.</string>
+    <string name="error_document_too_large">Document exceeds the 5 MB upload limit.</string>
+    <string name="error_read_document">Unable to read selected document.</string>
+    <string name="error_upload_document">Document upload failed.</string>
+    <string name="error_delete_document">Unable to remove document.</string>
+    <string name="error_submit_verification">Unable to submit verification.</string>
+    <string name="error_open_document">Unable to open document.</string>
+
+    <!-- Settings & Personalization -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_edit_profile">Edit Profile</string>
+    <string name="settings_change_email">Change Email</string>
+    <string name="settings_change_password">Change Password</string>
+    <string name="settings_account_info">Account Info</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notif_bookings">Booking Updates</string>
+    <string name="settings_notif_provider_responses">Provider Responses</string>
+    <string name="settings_notif_messages">Messages</string>
+    <string name="settings_notif_reminders">Reminders</string>
+    <string name="settings_notif_promotions">Promotions</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_language_region">Language &amp; Region</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_am">አማርኛ</string>
+    <string name="settings_date_format_label">Date Format</string>
+    <string name="settings_currency_label">Display Currency</string>
+    <string name="settings_currency_note">Actual booking prices follow the provider listing currency.</string>
+    <string name="settings_privacy_security">Privacy &amp; Security</string>
+    <string name="settings_active_devices">Active Devices: %1$d</string>
+    <string name="settings_sign_out_all">Sign Out All Devices</string>
+    <string name="settings_delete_account">Request Account Deletion</string>
+    <string name="settings_deletion_pending">Deletion Request: Pending Review</string>
+    <string name="settings_privacy_info">Your account data is protected with encrypted tokens and role-based access.</string>
+    <string name="settings_help_support">Help &amp; Support</string>
+    <string name="settings_faqs">FAQs</string>
+    <string name="settings_contact_support">Contact Support</string>
+    <string name="settings_terms">Terms &amp; Conditions</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_app_version">Version %1$s</string>
+    <string name="settings_saved">Settings Saved</string>
+    <string name="settings_save_action">Save Preferences</string>
+    <string name="error_load_settings">Unable to load settings.</string>
+    <string name="error_save_settings">Unable to save settings.</string>
+    <string name="error_change_email">Unable to update email.</string>
+    <string name="error_logout_all">Unable to sign out devices.</string>
+    <string name="error_deletion_request">Unable to submit deletion request.</string>
+
+    <!-- Service Quality & Dispute Resolution -->
+    <string name="quality_confirm_completion">Confirm Completion</string>
+    <string name="quality_confirmed_success">Service completion confirmed.</string>
+    <string name="error_confirm_completion">Unable to confirm completion.</string>
+    <string name="quality_report_issue">Report Issue</string>
+    <string name="quality_view_dispute">View Dispute</string>
+    <string name="quality_awaiting_confirmation">Awaiting Confirmation</string>
+    <string name="quality_confirmed">Quality Confirmed</string>
+    <string name="quality_disputed">Dispute Open</string>
+    <string name="dispute_report_title">Report Issue</string>
+    <string name="dispute_category_label">Issue Category</string>
+    <string name="dispute_subject_hint">Subject</string>
+    <string name="dispute_description_hint">Describe the issue</string>
+    <string name="dispute_add_evidence">Attach Photo</string>
+    <string name="dispute_submit_action">Submit Dispute</string>
+    <string name="error_submit_dispute">Unable to submit dispute.</string>
+    <string name="complete_service_title">Complete Service</string>
+    <string name="complete_service_note_hint">Completion notes (optional)</string>
+    <string name="complete_service_attach_photo">Attach Photo Evidence</string>
+    <string name="complete_service_confirm">Mark Completed</string>
+    <string name="dispute_evidence_header">Evidence</string>
+    <string name="dispute_history_header">Dispute Timeline</string>
+    <string name="dispute_closed_locked">This dispute is closed and cannot be modified.</string>
+
+    <!-- Provider Analytics & Insights -->
+    <string name="analytics_title">Analytics</string>
+    <string name="analytics_filter_week">Weekly</string>
+    <string name="analytics_filter_month">Monthly</string>
+    <string name="analytics_filter_year">Yearly</string>
+    <string name="analytics_filter_custom">Custom</string>
+    <string name="analytics_trends_header">Booking Trends</string>
+    <string name="analytics_satisfaction_header">Satisfaction</string>
+    <string name="analytics_services_header">Service Performance</string>
+    <string name="analytics_insights_header">Business Insights</string>
+    <string name="analytics_no_services">No services configured yet.</string>
+    <string name="error_load_analytics">Unable to load analytics.</string>
+
+    <!-- Smart Service Packages & Bundles -->
+    <string name="packages_title">Packages</string>
+    <string name="packages_provider_title">My Packages</string>
+    <string name="packages_create_action">Create Package</string>
+    <string name="packages_edit_action">Edit Package</string>
+    <string name="packages_save_action">Save Package</string>
+    <string name="packages_book_action">Book Package</string>
+    <string name="packages_included_services">Included Services</string>
+    <string name="packages_select_services_hint">Select at least 2 active services</string>
+    <string name="packages_title_hint">Package title</string>
+    <string name="packages_description_hint">Description (optional)</string>
+    <string name="packages_discount_hint">Discount % (0–90)</string>
+    <string name="packages_duration_hint">Duration (minutes)</string>
+    <string name="packages_empty">Nothing Here Yet</string>
+    <string name="packages_admin_title">Package Moderation</string>
+    <string name="packages_moderate_approve">Approve</string>
+    <string name="packages_moderate_flag">Flag</string>
+    <string name="packages_moderate_remove">Remove</string>
+    <string name="packages_moderation_reason_hint">Reason (required for flag/remove)</string>
+    <string name="error_load_packages">Unable to load packages.</string>
+    <string name="error_package_min_services">Select at least 2 services.</string>
+    <string name="error_package_discount_range">Discount must be between 0% and 90%.</string>
+    <string name="packages_back">Back</string>
+    <string name="packages_retry">Retry</string>
+    <string name="packages_search">Search Packages</string>
+    <string name="packages_cancel">Cancel</string>
+    <string name="packages_network_error">Connection Unavailable</string>
+    <string name="packages_action_error">Unable to complete action.</string>
+
+    <!-- Smart Service Moderation & Auto-Suspension -->
+    <string name="moderation_report_service">Report Listing</string>
+    <string name="moderation_report_title">Report Service</string>
+    <string name="moderation_report_details_hint">Details (optional)</string>
+    <string name="moderation_report_submit">Submit Report</string>
+    <string name="moderation_provider_title">Service Moderation</string>
+    <string name="moderation_appeal_hint">Explain what was fixed or why this should be restored</string>
+    <string name="moderation_appeal_submit">Submit Appeal</string>
+    <string name="moderation_admin_title">Service Moderation</string>
+    <string name="moderation_admin_desc">Review flagged and suspended listings</string>
+    <string name="moderation_restore_action">Restore</string>
+    <string name="moderation_deactivate_action">Deactivate</string>
+    <string name="moderation_empty">Nothing Here Yet</string>
+
+    <!-- Map Service Enhancements -->
+    <string name="map_view_list">List</string>
+    <string name="map_view_map">Map</string>
+    <string name="map_public_area_note">Shown publicly as your service area. Not live GPS tracking.</string>
+    <string name="map_no_directions_app">No maps app available to open directions.</string>
+</resources>
+

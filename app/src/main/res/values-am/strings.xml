@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ServiceLink</string>
+    <string name="settings_title">ቅንብሮች</string>
+    <string name="settings_account">መለያ</string>
+    <string name="settings_edit_profile">መገለጫ አርትዕ</string>
+    <string name="settings_change_email">ኢሜይል ቀይር</string>
+    <string name="settings_change_password">የይለፍ ቃል ቀይር</string>
+    <string name="settings_notifications">ማሳወቂያዎች</string>
+    <string name="settings_notif_bookings">የቦታ ማስያዝ ዝማኔዎች</string>
+    <string name="settings_notif_provider_responses">የአቅራቢ ምላሾች</string>
+    <string name="settings_notif_messages">መልዕክቶች</string>
+    <string name="settings_notif_reminders">ማስታወሻዎች</string>
+    <string name="settings_notif_promotions">ማስተዋወቂያዎች</string>
+    <string name="settings_appearance">ገጽታ</string>
+    <string name="settings_theme_light">ብሩህ</string>
+    <string name="settings_theme_dark">ጨለማ</string>
+    <string name="settings_theme_system">ስርዓት</string>
+    <string name="settings_language_region">ቋንቋ እና ክልል</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_am">አማርኛ</string>
+    <string name="settings_privacy_security">ግላዊነት እና ደህንነት</string>
+    <string name="settings_sign_out_all">ከሁሉም መሳሪያዎች ውጣ</string>
+    <string name="settings_delete_account">መለያ ስረዛ ጠይቅ</string>
+    <string name="settings_help_support">እገዛ እና ድጋፍ</string>
+    <string name="settings_faqs">ተደጋጋሚ ጥያቄዎች</string>
+    <string name="settings_contact_support">ድጋፍ ያግኙ</string>
+    <string name="settings_terms">ውሎች እና ሁኔታዎች</string>
+    <string name="settings_privacy_policy">የግላዊነት ፖሊሲ</string>
+    <string name="settings_saved">ቅንብሮች ተቀምጠዋል</string>
+    <string name="nav_home">መነሻ</string>
+    <string name="nav_explore">ያስሱ</string>
+    <string name="nav_bookings">ቦታ ማስያዣዎች</string>
+    <string name="nav_profile">መገለጫ</string>
+</resources>
