@@ -42,32 +42,30 @@ import com.servicelink.app.repositories.ProviderRepository;
 import com.servicelink.app.repositories.ServiceRepository;
 import com.servicelink.app.utils.Constants;
 import com.servicelink.app.utils.LocationUtils;
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.OnMapReadyCallback;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.Marker;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.servicelink.app.utils.NavigationHelper;
 
+import org.osmdroid.config.Configuration;
+import org.osmdroid.events.MapEventsReceiver;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.MapEventsOverlay;
+import org.osmdroid.views.overlay.Marker;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 import retrofit2.Call;
 
 /**
- * Dual-mode Map screen powered by Google Maps SDK + FusedLocationProviderClient:
+ * Dual-mode Map screen powered by OpenStreetMap (osmdroid) + FusedLocationProviderClient:
  * 1. Customer nearby verified provider discovery with radius & category filters, Map/List toggle, and directions.
  * 2. Provider public service-area coordinate picker with tap/drag pin and explicit save.
  */
-public class ProviderMapActivity extends AppCompatActivity implements OnMapReadyCallback {
+public class ProviderMapActivity extends AppCompatActivity {
 
-    private static final LatLng DEFAULT_DEBRE_BERHAN = new LatLng(9.6795, 39.5326);
+    private static final GeoPoint DEFAULT_DEBRE_BERHAN = new GeoPoint(9.6795, 39.5326);
     private static final String STATE_LAT = "state_lat";
     private static final String STATE_LNG = "state_lng";
     private static final String STATE_RADIUS = "state_radius";
@@ -77,9 +75,7 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
     private static final String STATE_PICKED_LNG = "state_picked_lng";
 
     private boolean isPickerMode = false;
-    private GoogleMap googleMap;
-    private final Map<Marker, Provider> markerProviderMap = new HashMap<>();
-    private List<Provider> lastLoadedProviders = new ArrayList<>();
+    private MapView mapView;
     private FusedLocationProviderClient fusedLocationClient;
     private ServiceRepository serviceRepository;
     private ProviderRepository providerRepository;
@@ -103,8 +99,8 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
     private TextInputEditText etPickerLocationName;
     private MaterialButton btnSaveLocation;
 
-    private double currentLat = DEFAULT_DEBRE_BERHAN.latitude;
-    private double currentLng = DEFAULT_DEBRE_BERHAN.longitude;
+    private double currentLat = DEFAULT_DEBRE_BERHAN.getLatitude();
+    private double currentLng = DEFAULT_DEBRE_BERHAN.getLongitude();
     private double selectedRadiusKm = 10.0;
     private String selectedCategoryId = "";
     private boolean isListViewMode = false;
@@ -153,6 +149,12 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
             }
         }
 
+        Configuration.getInstance().load(
+                getApplicationContext(),
+                PreferenceManager.getDefaultSharedPreferences(getApplicationContext())
+        );
+        Configuration.getInstance().setUserAgentValue(getPackageName());
+
         setContentView(R.layout.activity_provider_map);
         NavigationHelper.enableEdgeToEdge(this, R.id.main);
 
@@ -186,10 +188,12 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
         etPickerLocationName = findViewById(R.id.etMapPickerLocationName);
         btnSaveLocation = findViewById(R.id.btnMapSaveLocation);
 
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.googleMapFragment);
-        if (mapFragment != null) {
-            mapFragment.getMapAsync(this);
+        mapView = findViewById(R.id.osmMapView);
+        if (mapView != null) {
+            mapView.setTileSource(TileSourceFactory.MAPNIK);
+            mapView.setMultiTouchControls(true);
+            mapView.getController().setZoom(13.0);
+            mapView.getController().setCenter(new GeoPoint(currentLat, currentLng));
         }
 
         btnBack.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
@@ -273,70 +277,53 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
             }
         }
 
-        if (!isPickerMode) {
+        setupMapInteractions();
+    }
+
+    private void setupMapInteractions() {
+        if (mapView == null) return;
+        mapView.getController().setCenter(new GeoPoint(currentLat, currentLng));
+
+        if (isPickerMode) {
+            MapEventsOverlay eventsOverlay = new MapEventsOverlay(new MapEventsReceiver() {
+                @Override
+                public boolean singleTapConfirmedHelper(GeoPoint p) {
+                    pickedLat = p.getLatitude();
+                    pickedLng = p.getLongitude();
+                    placePickerMarker(p);
+                    updatePickerCoordsUi(pickedLat, pickedLng);
+                    return true;
+                }
+
+                @Override
+                public boolean longPressHelper(GeoPoint p) {
+                    return false;
+                }
+            });
+            mapView.getOverlays().add(eventsOverlay);
+            if (pickedLat != null && pickedLng != null) {
+                placePickerMarker(new GeoPoint(pickedLat, pickedLng));
+            }
+        } else {
             loadNearbyProviders();
             requestLocationFlow();
         }
     }
 
     @Override
-    public void onMapReady(@NonNull GoogleMap map) {
-        this.googleMap = map;
-        googleMap.getUiSettings().setZoomControlsEnabled(true);
-        googleMap.getUiSettings().setCompassEnabled(true);
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(currentLat, currentLng), 13f));
-        enableMyLocationLayerIfPermitted();
-
-        if (isPickerMode) {
-            googleMap.setOnMapClickListener(latLng -> {
-                pickedLat = latLng.latitude;
-                pickedLng = latLng.longitude;
-                placePickerMarker(latLng);
-                updatePickerCoordsUi(pickedLat, pickedLng);
-            });
-            googleMap.setOnMarkerDragListener(new GoogleMap.OnMarkerDragListener() {
-                @Override
-                public void onMarkerDragStart(@NonNull Marker marker) {
-                }
-
-                @Override
-                public void onMarkerDrag(@NonNull Marker marker) {
-                }
-
-                @Override
-                public void onMarkerDragEnd(@NonNull Marker marker) {
-                    LatLng pos = marker.getPosition();
-                    pickedLat = pos.latitude;
-                    pickedLng = pos.longitude;
-                    updatePickerCoordsUi(pickedLat, pickedLng);
-                }
-            });
-            if (pickedLat != null && pickedLng != null) {
-                placePickerMarker(new LatLng(pickedLat, pickedLng));
-            }
-        } else {
-            googleMap.setOnMarkerClickListener(marker -> {
-                Provider provider = markerProviderMap.get(marker);
-                if (provider != null) {
-                    showProviderPreview(provider);
-                }
-                marker.showInfoWindow();
-                return true;
-            });
-            if (!lastLoadedProviders.isEmpty()) {
-                renderNearbyMarkers(lastLoadedProviders);
-            }
+    protected void onResume() {
+        super.onResume();
+        if (mapView != null) {
+            mapView.onResume();
         }
     }
 
-    private void enableMyLocationLayerIfPermitted() {
-        if (googleMap == null || !LocationUtils.hasLocationPermission(this)) {
-            return;
+    @Override
+    protected void onPause() {
+        if (mapView != null) {
+            mapView.onPause();
         }
-        try {
-            googleMap.setMyLocationEnabled(true);
-        } catch (SecurityException ignored) {
-        }
+        super.onPause();
     }
 
     @Override
@@ -358,6 +345,7 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
         if (nearbyCall != null) nearbyCall.cancel();
         if (saveCall != null) saveCall.cancel();
         if (locationCancelSource != null) locationCancelSource.cancel();
+        if (mapView != null) mapView.onDetach();
         super.onDestroy();
     }
 
@@ -390,16 +378,15 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
         if (!LocationUtils.isLocationEnabled(this)) {
             showGpsDisabledBanner();
             if (!isPickerMode) {
-                currentLat = DEFAULT_DEBRE_BERHAN.latitude;
-                currentLng = DEFAULT_DEBRE_BERHAN.longitude;
-                if (googleMap != null) {
-                    googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_DEBRE_BERHAN, 13f));
+                currentLat = DEFAULT_DEBRE_BERHAN.getLatitude();
+                currentLng = DEFAULT_DEBRE_BERHAN.getLongitude();
+                if (mapView != null) {
+                    mapView.getController().setCenter(DEFAULT_DEBRE_BERHAN);
                 }
                 loadNearbyProviders();
             }
             return;
         }
-        enableMyLocationLayerIfPermitted();
         cardBanner.setVisibility(View.GONE);
         progressIndicator.setVisibility(View.VISIBLE);
         if (locationCancelSource != null) {
@@ -412,9 +399,10 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
                     if (location != null && LocationUtils.isValidCoordinate(location.getLatitude(), location.getLongitude())) {
                         currentLat = location.getLatitude();
                         currentLng = location.getLongitude();
-                        LatLng pos = new LatLng(currentLat, currentLng);
-                        if (googleMap != null) {
-                            googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(pos, 13.5f));
+                        GeoPoint pos = new GeoPoint(currentLat, currentLng);
+                        if (mapView != null) {
+                            mapView.getController().animateTo(pos);
+                            mapView.getController().setZoom(13.5);
                         }
                         if (isPickerMode) {
                             pickedLat = currentLat;
@@ -479,44 +467,45 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
     }
 
     private void renderNearbyMarkers(List<Provider> providers) {
-        lastLoadedProviders = providers != null ? new ArrayList<>(providers) : new ArrayList<>();
-        if (providers == null || providers.isEmpty()) {
-            listAdapter.submitList(new ArrayList<>());
-            tvEmpty.setVisibility(View.VISIBLE);
-        } else {
-            listAdapter.submitList(providers);
-            tvEmpty.setVisibility(View.GONE);
-        }
-        if (googleMap == null) {
+        if (mapView == null) {
             return;
         }
-        googleMap.clear();
-        markerProviderMap.clear();
+        mapView.getOverlays().clear();
         cardPreview.setVisibility(View.GONE);
         selectedProvider = null;
 
-        googleMap.addMarker(new MarkerOptions()
-                .position(new LatLng(currentLat, currentLng))
-                .title(getString(R.string.map_marker_search_center))
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+        Marker centerMarker = new Marker(mapView);
+        centerMarker.setPosition(new GeoPoint(currentLat, currentLng));
+        centerMarker.setTitle("Your Search Center");
+        centerMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+        mapView.getOverlays().add(centerMarker);
 
         if (providers == null || providers.isEmpty()) {
+            listAdapter.submitList(new ArrayList<>());
+            tvEmpty.setVisibility(View.VISIBLE);
+            mapView.invalidate();
             return;
         }
 
+        listAdapter.submitList(providers);
+        tvEmpty.setVisibility(View.GONE);
         for (Provider provider : providers) {
             if (!provider.hasCoordinates()) {
                 continue;
             }
-            Marker marker = googleMap.addMarker(new MarkerOptions()
-                    .position(new LatLng(provider.getLatitude(), provider.getLongitude()))
-                    .title(provider.getName())
-                    .snippet(provider.getSpecialty())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
-            if (marker != null) {
-                markerProviderMap.put(marker, provider);
-            }
+            Marker marker = new Marker(mapView);
+            marker.setPosition(new GeoPoint(provider.getLatitude(), provider.getLongitude()));
+            marker.setTitle(provider.getName());
+            marker.setSnippet(provider.getSpecialty());
+            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+            marker.setOnMarkerClickListener((m, mv) -> {
+                showProviderPreview(provider);
+                m.showInfoWindow();
+                return true;
+            });
+            mapView.getOverlays().add(marker);
         }
+        mapView.invalidate();
     }
 
     private void showProviderPreview(Provider provider) {
@@ -571,18 +560,37 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
         startActivity(intent);
     }
 
-    private void placePickerMarker(LatLng point) {
-        if (googleMap == null) {
+    private void placePickerMarker(GeoPoint point) {
+        if (mapView == null) {
             return;
         }
         if (pickerMarker != null) {
-            pickerMarker.remove();
+            mapView.getOverlays().remove(pickerMarker);
         }
-        pickerMarker = googleMap.addMarker(new MarkerOptions()
-                .position(point)
-                .title(getString(R.string.map_marker_public_area))
-                .draggable(true)
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
+        pickerMarker = new Marker(mapView);
+        pickerMarker.setPosition(point);
+        pickerMarker.setTitle("Public Service Area");
+        pickerMarker.setDraggable(true);
+        pickerMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+        pickerMarker.setOnMarkerDragListener(new Marker.OnMarkerDragListener() {
+            @Override
+            public void onMarkerDrag(Marker marker) {
+            }
+
+            @Override
+            public void onMarkerDragEnd(Marker marker) {
+                GeoPoint pos = marker.getPosition();
+                pickedLat = pos.getLatitude();
+                pickedLng = pos.getLongitude();
+                updatePickerCoordsUi(pickedLat, pickedLng);
+            }
+
+            @Override
+            public void onMarkerDragStart(Marker marker) {
+            }
+        });
+        mapView.getOverlays().add(pickerMarker);
+        mapView.invalidate();
     }
 
     private void toggleMapListMode() {
@@ -785,10 +793,10 @@ public class ProviderMapActivity extends AppCompatActivity implements OnMapReady
         }
         cardBanner.setVisibility(View.VISIBLE);
         if (!isPickerMode) {
-            currentLat = DEFAULT_DEBRE_BERHAN.latitude;
-            currentLng = DEFAULT_DEBRE_BERHAN.longitude;
-            if (googleMap != null) {
-                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_DEBRE_BERHAN, 13f));
+            currentLat = DEFAULT_DEBRE_BERHAN.getLatitude();
+            currentLng = DEFAULT_DEBRE_BERHAN.getLongitude();
+            if (mapView != null) {
+                mapView.getController().setCenter(DEFAULT_DEBRE_BERHAN);
             }
             loadNearbyProviders();
         }
