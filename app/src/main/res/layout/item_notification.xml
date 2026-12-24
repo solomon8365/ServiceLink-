@@ -2,12 +2,18 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardNotification"
     style="@style/Widget.ServiceLink.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_sm"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/border_subtle"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,17 +23,19 @@
         android:padding="@dimen/spacing_md">
 
         <FrameLayout
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:id="@+id/frameNotificationIcon"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:background="@drawable/bg_category_circle">
 
             <ImageView
+                android:id="@+id/ivNotificationIcon"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/cd_notifications"
                 android:src="@drawable/ic_notifications"
-                app:tint="@color/brand_blue" />
+                app:tint="@color/forest_deep" />
         </FrameLayout>
 
         <LinearLayout
@@ -48,8 +56,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="2"
                     android:textColor="@color/text_primary"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     tools:text="Booking Confirmed" />
 
@@ -62,34 +72,58 @@
 
                 <ImageButton
                     android:id="@+id/btnDeleteNotification"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="2dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/cd_delete_notification"
-                    android:padding="6dp"
+                    android:padding="10dp"
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_delete"
-                    app:tint="@color/text_muted" />
+                    app:tint="@color/text_secondary" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvNotificationMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
+                android:lineSpacingExtra="2dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
-                tools:text="BrightSpark Electrical accepted your appointment." />
+                tools:text="Abebe Electrical accepted your appointment for tomorrow." />
 
-            <TextView
-                android:id="@+id/tvNotificationTime"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/text_muted"
-                android:textSize="11sp"
-                tools:text="3 hours ago • Accepted" />
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNotificationCategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_category_circle"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:textColor="@color/forest_green"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="Booking" />
+
+                <TextView
+                    android:id="@+id/tvNotificationTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    tools:text="3 hours ago" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

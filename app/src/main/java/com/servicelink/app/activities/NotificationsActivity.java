@@ -15,6 +15,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.servicelink.app.R;
 import com.servicelink.app.adapters.NotificationAdapter;
@@ -43,6 +44,7 @@ public class NotificationsActivity extends AppCompatActivity {
     private TextView tvError;
     private LinearLayout emptyState;
     private TextView tvMarkAllRead;
+    private TextView tvUnreadCountHeader;
     private BottomNavigationView bottomNav;
     private NotificationAdapter adapter;
 
@@ -80,6 +82,7 @@ public class NotificationsActivity extends AppCompatActivity {
         TextView tvEmptyTitle = findViewById(R.id.tvEmptyTitle);
         TextView tvEmptyMessage = findViewById(R.id.tvEmptyMessage);
         tvMarkAllRead = findViewById(R.id.tvMarkAllRead);
+        tvUnreadCountHeader = findViewById(R.id.tvNotificationsUnreadCount);
 
         tvEmptyTitle.setText(R.string.empty_notifications_title);
         tvEmptyMessage.setText(R.string.empty_notifications_message);
@@ -140,6 +143,14 @@ public class NotificationsActivity extends AppCompatActivity {
             NotificationHelper.applyBottomNavBadge(bottomNav, R.id.nav_provider_notifications, unreadCount);
         }
         tvMarkAllRead.setEnabled(adapter.getItemCount() > 0 && unreadCount > 0);
+        if (tvUnreadCountHeader != null) {
+            if (unreadCount > 0) {
+                tvUnreadCountHeader.setVisibility(View.VISIBLE);
+                tvUnreadCountHeader.setText(getString(R.string.notifications_unread_count, unreadCount));
+            } else {
+                tvUnreadCountHeader.setVisibility(View.GONE);
+            }
+        }
     }
 
     private void loadNotifications() {
@@ -223,6 +234,18 @@ public class NotificationsActivity extends AppCompatActivity {
     }
 
     private void onNotificationDeleteClicked(Notification notification, int position) {
+        if (notification == null || notification.getId().isEmpty() || deleteCall != null) {
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.notification_delete_title)
+                .setMessage(getString(R.string.notification_delete_message, notification.getTitle()))
+                .setNegativeButton(R.string.action_dismiss, null)
+                .setPositiveButton(R.string.action_delete, (d, w) -> performNotificationDelete(notification, position))
+                .show();
+    }
+
+    private void performNotificationDelete(Notification notification, int position) {
         if (notification == null || notification.getId().isEmpty() || deleteCall != null) {
             return;
         }

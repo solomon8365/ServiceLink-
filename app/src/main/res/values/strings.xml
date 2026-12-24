@@ -880,5 +880,8 @@
     <string name="home_view_map">View Map</string>
     <string name="home_view_service">View Service</string>
     <string name="home_view_booking">View Booking</string>
+    <string name="notifications_unread_count">%1$d unread</string>
+    <string name="notification_delete_title">Delete Notification?</string>
+    <string name="notification_delete_message">Remove \"%1$s\" from your notifications?</string>
 </resources>
 

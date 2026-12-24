@@ -880,4 +880,7 @@
     <string name="home_view_map">ካርታ ይመልከቱ</string>
     <string name="home_view_service">አገልግሎት ይመልከቱ</string>
     <string name="home_view_booking">ቦታ ማስያዝ ይመልከቱ</string>
+    <string name="notifications_unread_count">%1$d ያልተነበበ</string>
+    <string name="notification_delete_title">ማሳወቂያ ይሰረዝ?</string>
+    <string name="notification_delete_message">\"%1$s\" ከማሳወቂያዎችዎ ይወገድ?</string>
 </resources>

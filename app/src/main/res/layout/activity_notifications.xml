@@ -9,32 +9,54 @@
     android:orientation="vertical"
     tools:context=".activities.NotificationsActivity">
 
+    <!-- Modern Forest Notifications Header -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/toolbar_height"
-        android:background="@color/surface_card"
-        android:elevation="2dp"
+        android:layout_height="wrap_content"
+        android:background="@color/forest_deep"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/spacing_lg">
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingEnd="@dimen/spacing_lg"
+        android:paddingBottom="@dimen/spacing_md">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/notifications_title"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notifications_title"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNotificationsUnreadCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/forest_soft_mint"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:text="3 unread"
+                tools:visibility="visible" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvMarkAllRead"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
-            android:padding="@dimen/spacing_xs"
+            android:minHeight="40dp"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/spacing_sm"
             android:text="@string/mark_all_read"
-            android:textColor="@color/brand_blue"
+            android:textColor="@color/forest_soft_mint"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -45,7 +67,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeNotifications"
