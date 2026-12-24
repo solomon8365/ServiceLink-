@@ -3,48 +3,51 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Official Modern Forest 2.0 Color System -->
+    <!-- Soft Ivory Clean Premium Color System -->
     <color name="forest_deep">#123C32</color>
-    <color name="forest_green">#1E5B48</color>
-    <color name="forest_sage">#79A88D</color>
-    <color name="forest_soft_mint">#E5F0E8</color>
-    <color name="forest_warm_ivory">#F7F8F5</color>
+    <color name="forest_green">#246B50</color>
+    <color name="forest_sage">#B5CBB9</color>
+    <color name="forest_soft_mint">#E7F0E8</color>
+    <color name="forest_warm_ivory">#F5F7F3</color>
     <color name="forest_charcoal">#202A26</color>
-    <color name="forest_muted_gray">#737D77</color>
+    <color name="forest_muted_gray">#78847B</color>
+    <color name="forest_disabled_gray">#A7B0A9</color>
 
     <color name="forest_success">#2E7D55</color>
     <color name="forest_warning">#D99A35</color>
     <color name="forest_error">#C84C4C</color>
+    <color name="forest_info">#3478A5</color>
 
     <!-- Semantic Aliases -->
     <color name="forest_primary">#123C32</color>
-    <color name="forest_emerald">#1E5B48</color>
-    <color name="forest_secondary">#737D77</color>
-    <color name="forest_mint">#E5F0E8</color>
-    <color name="forest_soft_bg">#E5F0E8</color>
+    <color name="forest_emerald">#246B50</color>
+    <color name="forest_secondary">#78847B</color>
+    <color name="forest_mint">#E7F0E8</color>
+    <color name="forest_soft_bg">#E7F0E8</color>
 
     <color name="brand_blue">#123C32</color>
     <color name="brand_blue_dark">#0D2B24</color>
-    <color name="brand_blue_light">#1E5B48</color>
-    <color name="brand_blue_soft">#E5F0E8</color>
-    <color name="brand_teal">#1E5B48</color>
-    <color name="brand_teal_soft">#E5F0E8</color>
+    <color name="brand_blue_light">#246B50</color>
+    <color name="brand_blue_soft">#E7F0E8</color>
+    <color name="brand_teal">#246B50</color>
+    <color name="brand_teal_soft">#E7F0E8</color>
 
     <!-- Surface & Text Palette -->
-    <color name="screen_background">#F7F8F5</color>
+    <color name="screen_background">#F5F7F3</color>
     <color name="surface_card">#FFFFFF</color>
-    <color name="surface_subtle">#E5F0E8</color>
-    <color name="border_subtle">#D8E3D9</color>
+    <color name="surface_subtle">#E7F0E8</color>
+    <color name="border_subtle">#E3E9E2</color>
     <color name="text_primary">#202A26</color>
-    <color name="text_secondary">#737D77</color>
-    <color name="text_muted">#737D77</color>
-    <color name="icon_tint_muted">#737D77</color>
+    <color name="text_secondary">#78847B</color>
+    <color name="text_muted">#78847B</color>
+    <color name="text_disabled">#A7B0A9</color>
+    <color name="icon_tint_muted">#78847B</color>
 
     <!-- Rating & Accents -->
-    <color name="star_gold">#D69B38</color>
+    <color name="star_gold">#D6A34A</color>
     <color name="verified_blue">#2E7D55</color>
     <color name="demo_banner_bg">#E7F0E8</color>
-    <color name="demo_banner_stroke">#A8BFA8</color>
+    <color name="demo_banner_stroke">#B5CBB9</color>
 
     <!-- Booking & State Colors -->
     <color name="status_pending_bg">#FDF3E1</color>
@@ -57,11 +60,11 @@
     <color name="status_rejected_text">#C84C4C</color>
 
     <color name="status_in_progress_bg">#E7F0E8</color>
-    <color name="status_in_progress_text">#1E5B48</color>
+    <color name="status_in_progress_text">#246B50</color>
 
     <color name="status_completed_bg">#E4F2EA</color>
     <color name="status_completed_text">#2E7D55</color>
 
     <color name="status_cancelled_bg">#EFEFEF</color>
-    <color name="status_cancelled_text">#77827B</color>
+    <color name="status_cancelled_text">#78847B</color>
 </resources>

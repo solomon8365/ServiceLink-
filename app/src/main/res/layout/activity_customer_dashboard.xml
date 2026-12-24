@@ -33,16 +33,16 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- Modern Forest Top Header -->
+                <!-- Soft Ivory Top Header -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/forest_deep"
+                    android:background="@color/screen_background"
                     android:orientation="vertical"
                     android:paddingStart="@dimen/spacing_lg"
                     android:paddingTop="@dimen/spacing_md"
                     android:paddingEnd="@dimen/spacing_lg"
-                    android:paddingBottom="@dimen/spacing_lg">
+                    android:paddingBottom="@dimen/spacing_sm">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -54,7 +54,8 @@
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/ic_brand_servicelink" />
+                            android:src="@drawable/ic_brand_servicelink"
+                            app:tint="@color/forest_deep" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -67,7 +68,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/app_name"
-                                android:textColor="@color/forest_soft_mint"
+                                android:textColor="@color/forest_green"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
 
@@ -77,8 +78,8 @@
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
                                 android:maxLines="1"
-                                android:textColor="@color/white"
-                                android:textSize="18sp"
+                                android:textColor="@color/text_primary"
+                                android:textSize="20sp"
                                 android:textStyle="bold"
                                 tools:text="Hello, Kidist" />
                         </LinearLayout>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.ServiceLink" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/forest_deep</item>
-        <item name="colorPrimaryVariant">@color/brand_blue_dark</item>
+        <item name="colorPrimary">@color/forest_green</item>
+        <item name="colorPrimaryVariant">@color/forest_deep</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/forest_green</item>
         <item name="colorSecondaryVariant">@color/forest_sage</item>
@@ -16,11 +16,13 @@
         <item name="android:editTextColor">@color/forest_charcoal</item>
         <item name="colorControlActivated">@color/forest_green</item>
         <item name="colorControlNormal">@color/forest_muted_gray</item>
-        <item name="android:windowBackground">@color/forest_warm_ivory</item>
-        <item name="android:statusBarColor">@color/forest_deep</item>
+        <item name="android:windowBackground">@color/screen_background</item>
+        <item name="android:statusBarColor">@color/screen_background</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
         <item name="android:navigationBarColor">@color/surface_card</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="bottomNavigationStyle">@style/Widget.ServiceLink.BottomNav</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ServiceLink.Dialog</item>
     </style>
 
     <style name="Theme.ServiceLink" parent="Base.Theme.ServiceLink" />
@@ -32,21 +34,49 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
     </style>
 
+    <style name="TextAppearance.ServiceLink.ScreenTitle" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="TextAppearance.ServiceLink.Heading" parent="TextAppearance.MaterialComponents.Headline6">
-        <item name="android:textColor">@color/forest_deep</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="TextAppearance.ServiceLink.SectionTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
-        <item name="android:textColor">@color/forest_deep</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ServiceLink.CardTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="TextAppearance.ServiceLink.Body" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
     <style name="TextAppearance.ServiceLink.Caption" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textColor">@color/forest_muted_gray</item>
+        <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Widget.ServiceLink.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:background">@color/surface_card</item>
+        <item name="titleTextColor">@color/text_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.ServiceLink.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorPrimary">@color/forest_green</item>
+        <item name="colorOnSurface">@color/text_primary</item>
     </style>
 
     <style name="Widget.ServiceLink.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">

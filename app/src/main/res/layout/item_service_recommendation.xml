@@ -157,7 +157,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            android:background="@color/brand_blue_soft"
+            android:background="@color/forest_soft_mint"
             android:padding="@dimen/spacing_sm"
             android:textColor="@color/text_primary"
             android:textSize="12sp"
