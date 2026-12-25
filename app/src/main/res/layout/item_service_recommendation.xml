@@ -38,7 +38,7 @@
                     android:layout_height="28dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/cd_service_image"
-                    app:tint="@color/brand_blue"
+                    app:tint="@color/forest_green"
                     tools:src="@drawable/ic_cat_plumbing" />
             </FrameLayout>
 
@@ -53,7 +53,7 @@
                     android:id="@+id/tvRecommendationCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/brand_teal"
+                    android:textColor="@color/forest_green"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="PLUMBING" />
@@ -80,7 +80,7 @@
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:paddingVertical="@dimen/spacing_xs"
-                android:textColor="@color/brand_blue"
+                android:textColor="@color/forest_green"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 tools:text="92%" />
@@ -113,7 +113,7 @@
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:paddingVertical="2dp"
                 android:text="@string/verified_provider"
-                android:textColor="@color/verified_blue"
+                android:textColor="@color/forest_success"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -146,7 +146,7 @@
                 android:id="@+id/tvRecommendationPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/brand_blue"
+                android:textColor="@color/forest_green"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 tools:text="$45.00 / visit" />

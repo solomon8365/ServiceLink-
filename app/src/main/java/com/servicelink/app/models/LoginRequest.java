@@ -7,19 +7,19 @@ import com.google.gson.annotations.SerializedName;
  */
 public class LoginRequest {
 
-    @SerializedName("email")
-    private final String email;
+    @SerializedName("username")
+    private final String username;
 
     @SerializedName("password")
     private final String password;
 
-    public LoginRequest(String email, String password) {
-        this.email = email;
+    public LoginRequest(String username, String password) {
+        this.username = username;
         this.password = password;
     }
 
-    public String getEmail() {
-        return email;
+    public String getUsername() {
+        return username;
     }
 
     public String getPassword() {

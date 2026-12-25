@@ -32,13 +32,13 @@ public class StageAuthUiTest {
         ShadowLooper.idleMainLooper();
 
         try {
-            TextInputEditText etEmail = activity.findViewById(R.id.etLoginEmail);
+            TextInputEditText etUsername = activity.findViewById(R.id.etLoginUsername);
             TextInputEditText etPassword = activity.findViewById(R.id.etLoginPassword);
-            assertNotNull(etEmail);
+            assertNotNull(etUsername);
             assertNotNull(etPassword);
 
             int expectedTextColor = activity.getColor(R.color.forest_charcoal);
-            assertEquals(expectedTextColor, etEmail.getCurrentTextColor());
+            assertEquals(expectedTextColor, etUsername.getCurrentTextColor());
             assertEquals(expectedTextColor, etPassword.getCurrentTextColor());
 
             int passwordType = etPassword.getInputType() & InputType.TYPE_MASK_VARIATION;
@@ -47,9 +47,9 @@ public class StageAuthUiTest {
             activity.findViewById(R.id.btnLogin).performClick();
             ShadowLooper.idleMainLooper();
 
-            TextInputLayout tilEmail = activity.findViewById(R.id.tilLoginEmail);
+            TextInputLayout tilUsername = activity.findViewById(R.id.tilLoginUsername);
             TextInputLayout tilPassword = activity.findViewById(R.id.tilLoginPassword);
-            assertEquals(activity.getString(R.string.error_email_invalid), tilEmail.getError().toString());
+            assertEquals(activity.getString(R.string.error_username_invalid), tilUsername.getError().toString());
             assertEquals(activity.getString(R.string.error_password_short), tilPassword.getError().toString());
         } finally {
             controller.pause().stop().destroy();

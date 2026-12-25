@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_teal" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeProvVerif"
@@ -185,10 +185,10 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/verification_add_document"
                                 android:textAllCaps="false"
-                                android:textColor="@color/brand_teal"
+                                android:textColor="@color/forest_green"
                                 android:textStyle="bold"
                                 app:icon="@drawable/ic_add"
-                                app:iconTint="@color/brand_teal" />
+                                app:iconTint="@color/forest_green" />
                         </LinearLayout>
 
                         <TextView

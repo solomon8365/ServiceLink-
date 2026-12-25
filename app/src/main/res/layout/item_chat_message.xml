@@ -15,7 +15,7 @@
         android:layout_gravity="end"
         android:layout_marginStart="56dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/brand_blue"
+        app:cardBackgroundColor="@color/forest_green"
         app:cardCornerRadius="@dimen/radius_md"
         app:cardElevation="0dp">
 

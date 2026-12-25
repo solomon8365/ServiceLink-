@@ -114,7 +114,8 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void bindRoleVisibility() {
-        tvAccountInfo.setText(currentUser.getFullName() + " • " + currentUser.getEmail() + " (" + normalizedRole + ")");
+        String usernameSuffix = currentUser.getUsername().isEmpty() ? "" : " (@" + currentUser.getUsername() + ")";
+        tvAccountInfo.setText(currentUser.getFullName() + usernameSuffix + " • " + currentUser.getEmail() + " (" + normalizedRole + ")");
         tvActiveDevices.setText(getString(R.string.settings_active_devices, 1));
 
         boolean isAdmin = Constants.ROLE_ADMIN.equals(normalizedRole);

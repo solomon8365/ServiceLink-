@@ -57,7 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:textColor="@color/brand_teal"
+            android:textColor="@color/forest_green"
             android:textSize="12sp"
             android:textStyle="bold"
             tools:text="Plumbing • Central District" />

@@ -74,7 +74,7 @@ public class ChatActivity extends AppCompatActivity {
         currentUserId = currentUser.getId();
 
         setContentView(R.layout.activity_chat);
-        NavigationHelper.enableEdgeToEdge(this, R.id.main);
+        NavigationHelper.enableEdgeToEdgeWithIme(this, R.id.main);
 
         messagingRepository = new MessagingRepository(this);
 
@@ -107,6 +107,11 @@ public class ChatActivity extends AppCompatActivity {
         rvMessages.setLayoutManager(lm);
         adapter = new ChatMessageAdapter(new ArrayList<>(), currentUserId);
         rvMessages.setAdapter(adapter);
+        rvMessages.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom < oldBottom && adapter.getItemCount() > 0) {
+                rvMessages.post(this::scrollToLatest);
+            }
+        });
 
         webSocketClient = new ChatWebSocketClient(this, new ChatWebSocketClient.Listener() {
             @Override

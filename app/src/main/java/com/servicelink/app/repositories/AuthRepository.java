@@ -15,6 +15,7 @@ import com.servicelink.app.utils.ApiErrorParser;
 import com.servicelink.app.utils.Constants;
 import com.servicelink.app.utils.NotificationHelper;
 import com.servicelink.app.utils.SessionManager;
+import com.servicelink.app.utils.ValidationUtils;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -45,8 +46,9 @@ public class AuthRepository {
         this.sessionManager = new SessionManager(appContext);
     }
 
-    public Call<AuthResponse> login(String email, String password, boolean rememberMe, AuthCallback callback) {
-        LoginRequest request = new LoginRequest(email.trim(), password);
+    public Call<AuthResponse> login(String username, String password, boolean rememberMe, AuthCallback callback) {
+        String normalizedUsername = ValidationUtils.normalizeUsername(username);
+        LoginRequest request = new LoginRequest(normalizedUsername, password);
         Call<AuthResponse> call = apiService.login(request);
         call.enqueue(new Callback<AuthResponse>() {
             @Override
@@ -79,7 +81,7 @@ public class AuthRepository {
                         callback.onError(appContext.getString(R.string.error_session_storage), 500);
                         return;
                     }
-                    sessionManager.setRememberedEmail(rememberMe, email.trim());
+                    sessionManager.setRememberedUsername(rememberMe, normalizedUsername);
                     NotificationHelper.syncFcmTokenWithBackend(appContext);
                     String successMsg = body.getMessage() != null && !body.getMessage().isEmpty()
                             ? body.getMessage()
@@ -104,6 +106,7 @@ public class AuthRepository {
 
     public Call<AuthResponse> register(
             String fullName,
+            String username,
             String email,
             String phone,
             String password,
@@ -120,6 +123,7 @@ public class AuthRepository {
 
         RegisterRequest request = new RegisterRequest(
                 fullName.trim(),
+                ValidationUtils.normalizeUsername(username),
                 email.trim(),
                 phone.trim(),
                 password,

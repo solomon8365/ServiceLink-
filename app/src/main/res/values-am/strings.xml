@@ -14,6 +14,7 @@
     <!-- Auth: Login -->
     <string name="login_title">እንኳን በደህና ተመለሱ</string>
     <string name="login_subtitle">አገልግሎቶችዎ በቀላሉ።</string>
+    <string name="username_label">የተጠቃሚ ስም</string>
     <string name="email_label">ኢሜይል አድራሻ</string>
     <string name="password_label">የይለፍ ቃል</string>
     <string name="remember_me">አስታውሰኝ</string>
@@ -77,6 +78,7 @@
 
     <!-- Validation Errors -->
     <string name="error_name_required">ሙሉ ስም ያስገቡ (ቢያንስ 2 ፊደላት)።</string>
+    <string name="error_username_invalid">የተጠቃሚ ስም 3–30 ፊደላት፣ ቁጥሮች፣ ነጥብ፣ የታች መስመር ወይም ሰረዝ መሆን አለበት።</string>
     <string name="error_email_invalid">ትክክለኛ የኢሜይል አድራሻ ያስገቡ።</string>
     <string name="error_phone_invalid">ትክክለኛ ስልክ ቁጥር ያስገቡ።</string>
     <string name="error_password_short">የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት።</string>
@@ -219,6 +221,7 @@
     <!-- Bottom Navigation -->
     <string name="nav_home">መነሻ</string>
     <string name="nav_explore">ያስሱ</string>
+    <string name="nav_map">ካርታ</string>
     <string name="nav_bookings">ቦታ ማስያዣዎች</string>
     <string name="nav_notifications">ማንቂያዎች</string>
     <string name="nav_profile">መገለጫ</string>

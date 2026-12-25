@@ -33,9 +33,9 @@ import retrofit2.Call;
  */
 public class LoginActivity extends AppCompatActivity {
 
-    private TextInputLayout tilEmail;
+    private TextInputLayout tilUsername;
     private TextInputLayout tilPassword;
-    private TextInputEditText etEmail;
+    private TextInputEditText etUsername;
     private TextInputEditText etPassword;
     private MaterialCheckBox cbRememberMe;
     private MaterialButton btnLogin;
@@ -62,9 +62,9 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        tilEmail = findViewById(R.id.tilLoginEmail);
+        tilUsername = findViewById(R.id.tilLoginUsername);
         tilPassword = findViewById(R.id.tilLoginPassword);
-        etEmail = findViewById(R.id.etLoginEmail);
+        etUsername = findViewById(R.id.etLoginUsername);
         etPassword = findViewById(R.id.etLoginPassword);
         cbRememberMe = findViewById(R.id.cbRememberMe);
         btnLogin = findViewById(R.id.btnLogin);
@@ -85,7 +85,7 @@ public class LoginActivity extends AppCompatActivity {
 
         if (sessionManager.isRememberMeEnabled()) {
             cbRememberMe.setChecked(true);
-            etEmail.setText(sessionManager.getSavedEmail());
+            etUsername.setText(sessionManager.getSavedUsername());
         }
 
         String notice = getIntent().getStringExtra(Constants.EXTRA_AUTH_NOTICE);
@@ -118,16 +118,16 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
+        String username = etUsername.getText() == null ? "" : ValidationUtils.normalizeUsername(etUsername.getText().toString());
         String password = etPassword.getText() == null ? "" : etPassword.getText().toString();
 
-        tilEmail.setError(null);
+        tilUsername.setError(null);
         tilPassword.setError(null);
         hideBannerError();
 
         boolean hasError = false;
-        if (!ValidationUtils.isValidEmail(email)) {
-            tilEmail.setError(getString(R.string.error_email_invalid));
+        if (!ValidationUtils.isValidUsername(username)) {
+            tilUsername.setError(getString(R.string.error_username_invalid));
             hasError = true;
         }
         if (!ValidationUtils.isValidPassword(password)) {
@@ -140,7 +140,7 @@ public class LoginActivity extends AppCompatActivity {
 
         setLoading(true);
         activeLoginCall = authRepository.login(
-                email,
+                username,
                 password,
                 cbRememberMe.isChecked(),
                 new AuthRepository.AuthCallback() {
@@ -182,7 +182,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setLoading(boolean loading) {
         btnLogin.setEnabled(!loading);
-        etEmail.setEnabled(!loading);
+        etUsername.setEnabled(!loading);
         etPassword.setEnabled(!loading);
         cbRememberMe.setEnabled(!loading);
         tvGoToRegister.setEnabled(!loading);

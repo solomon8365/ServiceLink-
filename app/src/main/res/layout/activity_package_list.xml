@@ -55,7 +55,7 @@
         android:layout_marginTop="8dp"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_teal" />
+        app:indicatorColor="@color/forest_green" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPackageListError"

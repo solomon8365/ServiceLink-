@@ -28,7 +28,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/cd_service_image"
-                app:tint="@color/brand_blue"
+                app:tint="@color/forest_green"
                 tools:src="@drawable/ic_cat_plumbing" />
         </FrameLayout>
 
@@ -50,7 +50,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textColor="@color/brand_teal"
+                    android:textColor="@color/forest_green"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="PLUMBING" />
@@ -106,7 +106,7 @@
                     android:id="@+id/tvServicePrice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/brand_blue"
+                    android:textColor="@color/forest_green"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     tools:text="$45.00 / visit" />

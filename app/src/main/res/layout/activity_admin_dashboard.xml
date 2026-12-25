@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeAdminDashboard"
@@ -77,7 +77,7 @@
                             android:background="@drawable/bg_category_circle"
                             android:contentDescription="@string/cd_notifications"
                             android:src="@drawable/ic_notifications"
-                            app:tint="@color/brand_blue" />
+                            app:tint="@color/forest_green" />
 
                         <TextView
                             android:id="@+id/tvAdminNotificationBadge"
@@ -158,7 +158,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/brand_blue"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
 
@@ -188,7 +188,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/brand_teal"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
 
@@ -227,7 +227,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/brand_blue"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
 
@@ -326,7 +326,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/brand_teal"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
 
@@ -365,7 +365,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/brand_blue"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
 
@@ -509,7 +509,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/admin_users_title"
                             android:src="@drawable/ic_users"
-                            app:tint="@color/brand_blue" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -564,7 +564,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/admin_providers_title"
                             android:src="@drawable/ic_providers"
-                            app:tint="@color/brand_teal" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -619,7 +619,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/admin_categories_title"
                             android:src="@drawable/ic_category"
-                            app:tint="@color/brand_blue" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -729,7 +729,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/admin_bookings_title"
                             android:src="@drawable/ic_bookings"
-                            app:tint="@color/brand_blue" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -839,7 +839,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/packages_admin_title"
                             android:src="@drawable/ic_dashboard"
-                            app:tint="@color/brand_teal" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -894,7 +894,7 @@
                             android:layout_height="26dp"
                             android:contentDescription="@string/admin_reports_title"
                             android:src="@drawable/ic_dashboard"
-                            app:tint="@color/brand_teal" />
+                            app:tint="@color/forest_green" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -950,7 +950,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/view_all"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -984,7 +984,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/view_all"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -1018,7 +1018,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/view_all"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>

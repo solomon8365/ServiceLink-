@@ -192,7 +192,8 @@ public class AdminProfileActivity extends AppCompatActivity {
         }
         tvInitials.setText(user.getInitials());
         tvNameDisplay.setText(user.getFullName());
-        tvEmailDisplay.setText(user.getEmail());
+        String emailText = !user.getEmail().isEmpty() ? user.getEmail() : "-";
+        tvEmailDisplay.setText(!user.getUsername().isEmpty() ? "@" + user.getUsername() + " • " + emailText : emailText);
         etFullName.setText(user.getFullName());
         etPhone.setText(user.getPhone());
 

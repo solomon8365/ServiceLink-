@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeBookingDetails"
@@ -123,7 +123,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:textColor="@color/brand_teal"
+                                android:textColor="@color/forest_green"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
                                 tools:text="PLUMBING" />
@@ -155,7 +155,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="@color/brand_blue"
+                            android:textColor="@color/forest_green"
                             android:textSize="18sp"
                             android:textStyle="bold"
                             tools:text="$45.00" />
@@ -278,7 +278,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
-                    android:backgroundTint="@color/brand_teal"
+                    android:backgroundTint="@color/forest_green"
                     android:text="@string/quality_confirm_completion"
                     android:visibility="gone" />
 
@@ -300,9 +300,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
                     android:text="@string/action_reschedule"
-                    android:textColor="@color/brand_teal"
+                    android:textColor="@color/forest_green"
                     android:visibility="gone"
-                    app:strokeColor="@color/brand_teal" />
+                    app:strokeColor="@color/forest_green" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancelBooking"

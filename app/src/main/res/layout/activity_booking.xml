@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <ScrollView
         android:id="@+id/scrollBooking"
@@ -95,7 +95,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/booking_service_summary"
-                        android:textColor="@color/brand_teal"
+                        android:textColor="@color/forest_green"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="@color/brand_teal"
+                        android:textColor="@color/forest_green"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         tools:text="Monday, Wednesday, Friday • 08:00-17:00" />
@@ -147,7 +147,7 @@
                             android:id="@+id/tvBookingPrice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/brand_blue"
+                            android:textColor="@color/forest_green"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="$120.00 / visit" />
@@ -440,7 +440,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         tools:text="Total: $120.00 / visit" />

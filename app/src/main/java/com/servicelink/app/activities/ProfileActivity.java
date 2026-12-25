@@ -172,7 +172,11 @@ public class ProfileActivity extends AppCompatActivity {
         tvInitials.setText(user.getInitials());
         tvName.setText(user.getFullName());
         tvRoleBadge.setText(formatRoleLabel(role));
-        tvEmail.setText(user.getEmail() != null && !user.getEmail().isEmpty() ? user.getEmail() : "-");
+        String emailText = user.getEmail() != null && !user.getEmail().isEmpty() ? user.getEmail() : "-";
+        String usernameText = user.getUsername() != null && !user.getUsername().isEmpty()
+                ? "@" + user.getUsername() + " • " + emailText
+                : emailText;
+        tvEmail.setText(usernameText);
         tvPhone.setText(getString(R.string.profile_phone_prefix, user.getPhone() != null && !user.getPhone().isEmpty() ? user.getPhone() : "-"));
 
         etFullName.setText(user.getFullName());

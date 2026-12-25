@@ -14,6 +14,7 @@
     <!-- Auth: Login -->
     <string name="login_title">Welcome Back</string>
     <string name="login_subtitle">Your services, simplified.</string>
+    <string name="username_label">Username</string>
     <string name="email_label">Email Address</string>
     <string name="password_label">Password</string>
     <string name="remember_me">Remember Me</string>
@@ -77,6 +78,7 @@
 
     <!-- Validation Errors -->
     <string name="error_name_required">Enter full name (min 2 characters).</string>
+    <string name="error_username_invalid">Username must be 3–30 characters using letters, numbers, dots, underscores, or hyphens.</string>
     <string name="error_email_invalid">Enter a valid email address.</string>
     <string name="error_phone_invalid">Enter a valid phone number.</string>
     <string name="error_password_short">Password must be at least 6 characters.</string>
@@ -219,6 +221,7 @@
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_explore">Explore</string>
+    <string name="nav_map">Map</string>
     <string name="nav_bookings">Bookings</string>
     <string name="nav_notifications">Alerts</string>
     <string name="nav_profile">Profile</string>

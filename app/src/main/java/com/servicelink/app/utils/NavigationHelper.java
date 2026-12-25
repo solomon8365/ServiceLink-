@@ -27,6 +27,7 @@ import com.servicelink.app.activities.NotificationsActivity;
 import com.servicelink.app.activities.ProfileActivity;
 import com.servicelink.app.activities.ProviderBookingsActivity;
 import com.servicelink.app.activities.ProviderDashboardActivity;
+import com.servicelink.app.activities.ProviderMapActivity;
 import com.servicelink.app.activities.ProviderProfileActivity;
 import com.servicelink.app.models.User;
 import com.servicelink.app.network.ApiClient;
@@ -46,6 +47,23 @@ public final class NavigationHelper {
             ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
                 v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
+    }
+
+    /**
+     * Enables edge-to-edge while keeping bottom-anchored composers above both navigation bars and the soft keyboard (IME).
+     */
+    public static void enableEdgeToEdgeWithIme(AppCompatActivity activity, int rootViewId) {
+        WindowCompat.enableEdgeToEdge(activity.getWindow());
+        View root = activity.findViewById(rootViewId);
+        if (root != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+                int bottom = Math.max(systemBars.bottom, ime.bottom);
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, bottom);
                 return insets;
             });
         }
@@ -157,7 +175,9 @@ public final class NavigationHelper {
             bottomNav.inflateMenu(R.menu.menu_bottom_customer);
         }
 
-        bottomNav.setSelectedItemId(selectedItemId);
+        if (selectedItemId != 0 && bottomNav.getMenu().findItem(selectedItemId) != null) {
+            bottomNav.setSelectedItemId(selectedItemId);
+        }
         bottomNav.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == selectedItemId) {
@@ -208,8 +228,10 @@ public final class NavigationHelper {
         } else {
             if (itemId == R.id.nav_customer_home) {
                 return new Intent(activity, CustomerDashboardActivity.class);
-            } else if (itemId == R.id.nav_customer_explore) {
-                return new Intent(activity, ServiceListActivity.class);
+            } else if (itemId == R.id.nav_customer_map) {
+                Intent mapIntent = new Intent(activity, ProviderMapActivity.class);
+                mapIntent.putExtra(Constants.EXTRA_MAP_MODE, Constants.MAP_MODE_CUSTOMER_NEARBY);
+                return mapIntent;
             } else if (itemId == R.id.nav_customer_bookings) {
                 Intent intent = new Intent(activity, BookingHistoryActivity.class);
                 intent.putExtra(Constants.EXTRA_BOOKING_MODE, Constants.MODE_CUSTOMER_BOOKINGS);

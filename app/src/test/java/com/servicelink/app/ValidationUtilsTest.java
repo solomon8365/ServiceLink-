@@ -17,6 +17,12 @@ public class ValidationUtilsTest {
         assertTrue(ValidationUtils.isValidName("Alex Morgan"));
         assertFalse(ValidationUtils.isValidName("A"));
 
+        assertTrue(ValidationUtils.isValidUsername("Alex.Morgan"));
+        assertTrue(ValidationUtils.isValidUsername("abebe_01"));
+        assertFalse(ValidationUtils.isValidUsername("ab"));
+        assertFalse(ValidationUtils.isValidUsername("alex@example.com"));
+        assertFalse(ValidationUtils.isValidUsername("alex..morgan"));
+
         assertTrue(ValidationUtils.isValidEmail("alex.morgan@servicelink.demo"));
         assertFalse(ValidationUtils.isValidEmail("invalid-email"));
 

@@ -36,7 +36,7 @@
                 android:background="@drawable/bg_unread_badge"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="3dp"
-                android:textColor="@color/brand_teal"
+                android:textColor="@color/forest_green"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -71,7 +71,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="@color/brand_teal"
+                android:textColor="@color/forest_green"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 

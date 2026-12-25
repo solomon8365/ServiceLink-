@@ -350,8 +350,10 @@ public class ProviderProfileActivity extends AppCompatActivity {
             String experience = provider.getYearsOfExperience() > 0
                     ? provider.getYearsOfExperience() + " years"
                     : "Not specified";
+            String username = currentUser != null && !currentUser.getUsername().isEmpty() ? "@" + currentUser.getUsername() : "-";
             tvSelfDetails.setText(
                     "Full Name: " + fullName
+                            + "\nUsername: " + username
                             + "\nBusiness Name: " + provider.getBusinessName()
                             + "\nEmail: " + email
                             + "\nPhone: " + phone

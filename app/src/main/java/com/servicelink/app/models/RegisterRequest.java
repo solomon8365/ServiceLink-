@@ -10,6 +10,9 @@ public class RegisterRequest {
     @SerializedName("full_name")
     private final String fullName;
 
+    @SerializedName("username")
+    private final String username;
+
     @SerializedName("email")
     private final String email;
 
@@ -27,6 +30,7 @@ public class RegisterRequest {
 
     public RegisterRequest(
             String fullName,
+            String username,
             String email,
             String phone,
             String password,
@@ -34,6 +38,7 @@ public class RegisterRequest {
             String role
     ) {
         this.fullName = fullName;
+        this.username = username;
         this.email = email;
         this.phone = phone;
         this.password = password;
@@ -43,6 +48,10 @@ public class RegisterRequest {
 
     public String getFullName() {
         return fullName;
+    }
+
+    public String getUsername() {
+        return username;
     }
 
     public String getEmail() {

@@ -124,7 +124,7 @@
                         android:background="@drawable/bg_status_pill"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
-                        android:textColor="@color/brand_blue_dark"
+                        android:textColor="@color/forest_deep"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         tools:text="Plumbing" />
@@ -168,7 +168,7 @@
                         android:id="@+id/tvDetailsPrice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         tools:text="$45.00 / visit" />
@@ -219,7 +219,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:textColor="@color/brand_teal"
+                            android:textColor="@color/forest_green"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="Mon–Sat • 08:00 AM – 06:00 PM" />

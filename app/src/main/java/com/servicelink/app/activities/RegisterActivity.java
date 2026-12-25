@@ -40,11 +40,13 @@ public class RegisterActivity extends AppCompatActivity {
     private TextView tvRoleProviderTitle;
     private String selectedRole = Constants.ROLE_CUSTOMER;
     private TextInputLayout tilName;
+    private TextInputLayout tilUsername;
     private TextInputLayout tilEmail;
     private TextInputLayout tilPhone;
     private TextInputLayout tilPassword;
     private TextInputLayout tilConfirmPassword;
     private TextInputEditText etName;
+    private TextInputEditText etUsername;
     private TextInputEditText etEmail;
     private TextInputEditText etPhone;
     private TextInputEditText etPassword;
@@ -75,11 +77,13 @@ public class RegisterActivity extends AppCompatActivity {
         tvRoleCustomerTitle = findViewById(R.id.tvRoleCustomerTitle);
         tvRoleProviderTitle = findViewById(R.id.tvRoleProviderTitle);
         tilName = findViewById(R.id.tilRegisterName);
+        tilUsername = findViewById(R.id.tilRegisterUsername);
         tilEmail = findViewById(R.id.tilRegisterEmail);
         tilPhone = findViewById(R.id.tilRegisterPhone);
         tilPassword = findViewById(R.id.tilRegisterPassword);
         tilConfirmPassword = findViewById(R.id.tilRegisterConfirmPassword);
         etName = findViewById(R.id.etRegisterName);
+        etUsername = findViewById(R.id.etRegisterUsername);
         etEmail = findViewById(R.id.etRegisterEmail);
         etPhone = findViewById(R.id.etRegisterPhone);
         etPassword = findViewById(R.id.etRegisterPassword);
@@ -153,12 +157,14 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         String name = etName.getText() == null ? "" : etName.getText().toString().trim();
+        String username = etUsername.getText() == null ? "" : ValidationUtils.normalizeUsername(etUsername.getText().toString());
         String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
         String phone = etPhone.getText() == null ? "" : etPhone.getText().toString().trim();
         String password = etPassword.getText() == null ? "" : etPassword.getText().toString();
         String confirmPassword = etConfirmPassword.getText() == null ? "" : etConfirmPassword.getText().toString();
 
         tilName.setError(null);
+        tilUsername.setError(null);
         tilEmail.setError(null);
         tilPhone.setError(null);
         tilPassword.setError(null);
@@ -168,6 +174,10 @@ public class RegisterActivity extends AppCompatActivity {
         boolean hasError = false;
         if (!ValidationUtils.isValidName(name)) {
             tilName.setError(getString(R.string.error_name_required));
+            hasError = true;
+        }
+        if (!ValidationUtils.isValidUsername(username)) {
+            tilUsername.setError(getString(R.string.error_username_invalid));
             hasError = true;
         }
         if (!ValidationUtils.isValidEmail(email)) {
@@ -199,6 +209,7 @@ public class RegisterActivity extends AppCompatActivity {
         setLoading(true);
         activeRegisterCall = authRepository.register(
                 name,
+                username,
                 email,
                 phone,
                 password,
@@ -241,7 +252,11 @@ public class RegisterActivity extends AppCompatActivity {
                         tvRegisterError.setText(errorMessage);
                         cardRegisterError.setVisibility(View.VISIBLE);
                         if (statusCode == 409) {
-                            tilEmail.setError(errorMessage);
+                            if (errorMessage != null && errorMessage.toLowerCase(java.util.Locale.US).contains("username")) {
+                                tilUsername.setError(errorMessage);
+                            } else {
+                                tilEmail.setError(errorMessage);
+                            }
                         }
                     }
                 }
@@ -253,6 +268,7 @@ public class RegisterActivity extends AppCompatActivity {
         cardRoleCustomer.setEnabled(!loading);
         cardRoleProvider.setEnabled(!loading);
         etName.setEnabled(!loading);
+        etUsername.setEnabled(!loading);
         etEmail.setEnabled(!loading);
         etPhone.setEnabled(!loading);
         etPassword.setEnabled(!loading);

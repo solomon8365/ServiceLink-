@@ -29,7 +29,7 @@ public class PreferencesManager {
     }
 
     public String getThemeMode() {
-        return prefs.getString(KEY_THEME, "system");
+        return prefs.getString(KEY_THEME, "light");
     }
 
     public void setThemeMode(String mode) {
@@ -39,12 +39,10 @@ public class PreferencesManager {
     }
 
     public static void applyThemeMode(String mode) {
-        if ("light".equals(mode)) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        } else if ("dark".equals(mode)) {
+        if ("dark".equals(mode)) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         }
     }
 

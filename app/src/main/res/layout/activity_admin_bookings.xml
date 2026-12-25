@@ -49,7 +49,7 @@
             android:background="@drawable/bg_demo_banner"
             android:padding="@dimen/spacing_sm"
             android:text="@string/admin_bookings_readonly_note"
-            android:textColor="@color/brand_blue_dark"
+            android:textColor="@color/forest_deep"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -92,7 +92,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardAdminBookingsError"

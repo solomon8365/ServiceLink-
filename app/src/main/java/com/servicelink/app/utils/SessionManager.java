@@ -21,6 +21,7 @@ public class SessionManager {
     private static final String KEY_ENCRYPTED_TOKEN = "encrypted_jwt_token";
     private static final String KEY_USER_ID = "user_id";
     private static final String KEY_FULL_NAME = "full_name";
+    private static final String KEY_USERNAME = "username";
     private static final String KEY_EMAIL = "email";
     private static final String KEY_PHONE = "phone";
     private static final String KEY_ROLE = "role";
@@ -29,7 +30,7 @@ public class SessionManager {
     private static final String KEY_AVATAR_PUBLIC_ID = "avatar_public_id";
     private static final String KEY_FCM_TOKEN = "fcm_token";
     private static final String KEY_REMEMBER_ME = "remember_me";
-    private static final String KEY_SAVED_EMAIL = "saved_email";
+    private static final String KEY_SAVED_USERNAME = "saved_username";
 
     private final SharedPreferences prefs;
 
@@ -54,6 +55,7 @@ public class SessionManager {
                 .putString(KEY_ENCRYPTED_TOKEN, encryptedToken)
                 .putString(KEY_USER_ID, user.getId())
                 .putString(KEY_FULL_NAME, user.getFullName())
+                .putString(KEY_USERNAME, user.getUsername())
                 .putString(KEY_EMAIL, user.getEmail())
                 .putString(KEY_PHONE, user.getPhone())
                 .putString(KEY_ROLE, normalizedRole)
@@ -72,6 +74,7 @@ public class SessionManager {
         prefs.edit()
                 .putString(KEY_USER_ID, user.getId())
                 .putString(KEY_FULL_NAME, user.getFullName())
+                .putString(KEY_USERNAME, user.getUsername())
                 .putString(KEY_EMAIL, user.getEmail())
                 .putString(KEY_PHONE, user.getPhone())
                 .putString(KEY_ROLE, normalizedRole)
@@ -135,7 +138,7 @@ public class SessionManager {
         if (!isLoggedIn()) {
             return null;
         }
-        return new User(
+        User user = new User(
                 prefs.getString(KEY_USER_ID, ""),
                 prefs.getString(KEY_FULL_NAME, ""),
                 prefs.getString(KEY_EMAIL, ""),
@@ -145,6 +148,8 @@ public class SessionManager {
                 prefs.getString(KEY_AVATAR_URL, ""),
                 prefs.getString(KEY_AVATAR_PUBLIC_ID, "")
         );
+        user.setUsername(prefs.getString(KEY_USERNAME, ""));
+        return user;
     }
 
     public void saveFcmToken(String token) {
@@ -158,13 +163,13 @@ public class SessionManager {
         return prefs.getString(KEY_FCM_TOKEN, "");
     }
 
-    public void setRememberedEmail(boolean remember, String email) {
+    public void setRememberedUsername(boolean remember, String username) {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean(KEY_REMEMBER_ME, remember);
-        if (remember && email != null) {
-            editor.putString(KEY_SAVED_EMAIL, email.trim());
+        if (remember && username != null) {
+            editor.putString(KEY_SAVED_USERNAME, ValidationUtils.normalizeUsername(username));
         } else {
-            editor.remove(KEY_SAVED_EMAIL);
+            editor.remove(KEY_SAVED_USERNAME);
         }
         editor.apply();
     }
@@ -173,17 +178,17 @@ public class SessionManager {
         return prefs.getBoolean(KEY_REMEMBER_ME, false);
     }
 
-    public String getSavedEmail() {
-        return prefs.getString(KEY_SAVED_EMAIL, "");
+    public String getSavedUsername() {
+        return prefs.getString(KEY_SAVED_USERNAME, "");
     }
 
     public void clearSession() {
         boolean remember = isRememberMeEnabled();
-        String savedEmail = getSavedEmail();
+        String savedUsername = getSavedUsername();
         String savedFcmToken = getSavedFcmToken();
         prefs.edit().clear().apply();
         if (remember) {
-            setRememberedEmail(true, savedEmail);
+            setRememberedUsername(true, savedUsername);
         }
         if (!savedFcmToken.isEmpty()) {
             saveFcmToken(savedFcmToken);

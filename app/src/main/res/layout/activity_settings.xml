@@ -9,32 +9,32 @@
     android:orientation="vertical"
     tools:context=".activities.SettingsActivity">
 
+    <!-- Soft Ivory Toolbar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/toolbar_height"
-        android:background="@color/surface_card"
-        android:elevation="2dp"
+        android:background="@color/screen_background"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/spacing_sm">
 
         <ImageButton
             android:id="@+id/btnSettingsBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_back"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/forest_deep" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_marginStart="@dimen/spacing_xs"
             android:layout_weight="1"
             android:text="@string/settings_title"
-            android:textColor="@color/text_primary"
-            android:textSize="18sp"
+            android:textColor="@color/forest_deep"
+            android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_teal" />
+        app:indicatorColor="@color/forest_deep" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/settings_account"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -114,7 +114,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
-                        android:text="@string/settings_edit_profile" />
+                        android:text="@string/settings_edit_profile"
+                        android:textColor="@color/forest_deep"
+                        app:backgroundTint="@color/forest_soft_mint"
+                        app:strokeWidth="0dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsChangeEmail"
@@ -122,7 +125,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="@string/settings_change_email" />
+                        android:text="@string/settings_change_email"
+                        android:textColor="@color/forest_deep"
+                        app:backgroundTint="@color/forest_soft_mint"
+                        app:strokeWidth="0dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsChangePassword"
@@ -130,7 +136,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="@string/settings_change_password" />
+                        android:text="@string/settings_change_password"
+                        android:textColor="@color/forest_deep"
+                        app:backgroundTint="@color/forest_soft_mint"
+                        app:strokeWidth="0dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -141,7 +150,7 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_notifications"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -205,7 +214,7 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_appearance"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -226,22 +235,28 @@
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_theme_light" />
+                        android:checked="true"
+                        android:text="@string/settings_theme_light"
+                        android:textColor="@color/selector_chip_text"
+                        app:chipBackgroundColor="@color/selector_chip_bg" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipThemeDark"
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_theme_dark" />
+                        android:text="@string/settings_theme_dark"
+                        android:textColor="@color/selector_chip_text"
+                        app:chipBackgroundColor="@color/selector_chip_bg" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipThemeSystem"
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/settings_theme_system" />
+                        android:text="@string/settings_theme_system"
+                        android:textColor="@color/selector_chip_text"
+                        app:chipBackgroundColor="@color/selector_chip_bg" />
                 </com.google.android.material.chip.ChipGroup>
             </com.google.android.material.card.MaterialCardView>
 
@@ -252,7 +267,7 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_language_region"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -279,14 +294,18 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="@string/settings_language_en" />
+                            android:text="@string/settings_language_en"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipLangAm"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_language_am" />
+                            android:text="@string/settings_language_am"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
                     </com.google.android.material.chip.ChipGroup>
 
                     <TextView
@@ -310,14 +329,18 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="ETB" />
+                            android:text="ETB"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipCurrencyUsd"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="USD" />
+                            android:text="USD"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
                     </com.google.android.material.chip.ChipGroup>
 
                     <TextView
@@ -348,14 +371,18 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="2026-06-15" />
+                            android:text="2026-06-15"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipDateDmy"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="15/06/2026" />
+                            android:text="15/06/2026"
+                            android:textColor="@color/selector_chip_text"
+                            app:chipBackgroundColor="@color/selector_chip_bg" />
                     </com.google.android.material.chip.ChipGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -366,7 +393,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:text="@string/settings_save_action" />
+                android:text="@string/settings_save_action"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/forest_deep" />
 
             <!-- Privacy & Security -->
             <TextView
@@ -375,7 +404,7 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_privacy_security"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -411,7 +440,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
-                        android:text="@string/settings_sign_out_all" />
+                        android:text="@string/settings_sign_out_all"
+                        android:textColor="@color/forest_deep"
+                        app:backgroundTint="@color/forest_soft_mint"
+                        app:strokeWidth="0dp" />
 
                     <TextView
                         android:id="@+id/tvSettingsDeletionPending"
@@ -431,8 +463,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:text="@string/settings_delete_account"
-                        android:textColor="@color/status_rejected_text"
-                        app:strokeColor="@color/status_rejected_text" />
+                        android:textColor="@color/forest_error"
+                        app:backgroundTint="@color/white"
+                        app:strokeColor="@color/forest_error" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -443,7 +476,7 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_help_support"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -456,44 +489,78 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="@dimen/spacing_md">
+                    android:paddingHorizontal="@dimen/spacing_sm"
+                    android:paddingVertical="@dimen/spacing_xs">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsFaqs"
-                        style="@style/Widget.ServiceLink.OutlinedButton"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_faqs" />
+                        android:layout_height="48dp"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/settings_faqs"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/forest_green" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsContactSupport"
-                        style="@style/Widget.ServiceLink.OutlinedButton"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="@string/settings_contact_support" />
+                        android:layout_height="48dp"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/settings_contact_support"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/forest_green" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsTerms"
-                        style="@style/Widget.ServiceLink.OutlinedButton"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="@string/settings_terms" />
+                        android:layout_height="48dp"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/settings_terms"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/forest_green" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSettingsPrivacyPolicy"
-                        style="@style/Widget.ServiceLink.OutlinedButton"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="@string/settings_privacy_policy" />
+                        android:layout_height="48dp"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/settings_privacy_policy"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        app:icon="@drawable/ic_info"
+                        app:iconTint="@color/forest_green" />
 
                     <TextView
                         android:id="@+id/tvSettingsAppVersion"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginBottom="@dimen/spacing_xs"
                         android:gravity="center"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"

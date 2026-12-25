@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeProviderVerification"
@@ -203,7 +203,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="@color/brand_teal"
+                            android:textColor="@color/forest_green"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="Categories: Plumbing, Maintenance" />
@@ -370,7 +370,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/approve_provider"
-                        app:backgroundTint="@color/brand_teal" />
+                        app:backgroundTint="@color/forest_green" />
                 </LinearLayout>
 
             </LinearLayout>

@@ -1,5 +1,8 @@
 package com.servicelink.app.activities;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
@@ -12,6 +15,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -199,7 +203,12 @@ public class ProviderMapActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         btnUseLocation.setOnClickListener(v -> requestLocationFlow());
 
+        com.google.android.material.bottomnavigation.BottomNavigationView bottomNavMap =
+                findViewById(R.id.bottomNavMap);
         if (isPickerMode) {
+            if (bottomNavMap != null) {
+                bottomNavMap.setVisibility(View.GONE);
+            }
             tvTitle.setText(R.string.map_picker_title);
             layoutCustomerControls.setVisibility(View.GONE);
             cardPreview.setVisibility(View.GONE);
@@ -222,6 +231,15 @@ public class ProviderMapActivity extends AppCompatActivity {
             }
             btnSaveLocation.setOnClickListener(v -> saveProviderLocation());
         } else {
+            if (bottomNavMap != null) {
+                String role = new com.servicelink.app.utils.SessionManager(this).getRole();
+                if (Constants.ROLE_CUSTOMER.equals(role) || role.isEmpty()) {
+                    bottomNavMap.setVisibility(View.VISIBLE);
+                    NavigationHelper.setupBottomNavigation(this, bottomNavMap, Constants.ROLE_CUSTOMER, R.id.nav_customer_map);
+                } else {
+                    bottomNavMap.setVisibility(View.GONE);
+                }
+            }
             tvTitle.setText(R.string.map_nearby_title);
             layoutCustomerControls.setVisibility(View.VISIBLE);
             cardPicker.setVisibility(View.GONE);
@@ -489,14 +507,25 @@ public class ProviderMapActivity extends AppCompatActivity {
 
         listAdapter.submitList(providers);
         tvEmpty.setVisibility(View.GONE);
+        List<double[]> placedCoords = new ArrayList<>();
         for (Provider provider : providers) {
             if (!provider.hasCoordinates()) {
                 continue;
             }
+            int nearbyCount = 0;
+            for (double[] c : placedCoords) {
+                if (Math.abs(c[0] - provider.getLatitude()) < 0.0012
+                        && Math.abs(c[1] - provider.getLongitude()) < 0.0012) {
+                    nearbyCount++;
+                }
+            }
+            placedCoords.add(new double[]{provider.getLatitude(), provider.getLongitude()});
+
             Marker marker = new Marker(mapView);
             marker.setPosition(new GeoPoint(provider.getLatitude(), provider.getLongitude()));
             marker.setTitle(provider.getName());
             marker.setSnippet(provider.getSpecialty());
+            marker.setIcon(createProviderMarkerDrawable(provider, nearbyCount));
             marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
             marker.setOnMarkerClickListener((m, mv) -> {
                 showProviderPreview(provider);
@@ -506,6 +535,34 @@ public class ProviderMapActivity extends AppCompatActivity {
             mapView.getOverlays().add(marker);
         }
         mapView.invalidate();
+    }
+
+    private BitmapDrawable createProviderMarkerDrawable(Provider provider, int overlapIndex) {
+        View markerView = getLayoutInflater().inflate(R.layout.view_provider_map_marker, null, false);
+        TextView tvName = markerView.findViewById(R.id.tvMapMarkerName);
+        ImageView ivVerified = markerView.findViewById(R.id.ivMapMarkerVerified);
+        View stem = markerView.findViewById(R.id.viewMarkerStem);
+
+        tvName.setText(provider.getName());
+        ivVerified.setVisibility(provider.isVerified() ? View.VISIBLE : View.GONE);
+
+        if (overlapIndex > 0 && stem != null) {
+            int extraPx = Math.round(getResources().getDisplayMetrics().density * (4 + (overlapIndex % 3) * 14));
+            android.view.ViewGroup.LayoutParams lp = stem.getLayoutParams();
+            lp.height = extraPx;
+            stem.setLayoutParams(lp);
+        }
+
+        int spec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        markerView.measure(spec, spec);
+        int width = Math.max(1, markerView.getMeasuredWidth());
+        int height = Math.max(1, markerView.getMeasuredHeight());
+        markerView.layout(0, 0, width, height);
+
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        markerView.draw(canvas);
+        return new BitmapDrawable(getResources(), bitmap);
     }
 
     private void showProviderPreview(Provider provider) {

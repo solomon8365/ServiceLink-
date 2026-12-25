@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:text="@string/edit_profile"
             android:textAllCaps="false"
-            android:textColor="@color/brand_blue"
+            android:textColor="@color/forest_green"
             android:textStyle="bold"
             android:visibility="gone" />
     </LinearLayout>
@@ -55,7 +55,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeProviderProfile"
@@ -269,7 +269,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:textColor="@color/brand_blue_dark"
+                            android:textColor="@color/forest_deep"
                             android:textSize="13sp"
                             tools:text="Contact details are shared after booking confirmation." />
                     </LinearLayout>

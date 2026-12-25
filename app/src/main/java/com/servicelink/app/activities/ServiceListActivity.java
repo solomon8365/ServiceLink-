@@ -188,7 +188,7 @@ public class ServiceListActivity extends AppCompatActivity {
         });
 
         BottomNavigationView bottomNav = findViewById(R.id.bottomNavExplore);
-        NavigationHelper.setupBottomNavigation(this, bottomNav, Constants.ROLE_CUSTOMER, R.id.nav_customer_explore);
+        NavigationHelper.setupBottomNavigation(this, bottomNav, Constants.ROLE_CUSTOMER, 0);
 
         loadCategories();
         loadServices(1, false);

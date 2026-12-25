@@ -30,7 +30,7 @@
                     android:layout_height="match_parent"
                     android:contentDescription="@string/cd_service_image"
                     android:padding="12dp"
-                    app:tint="@color/brand_blue"
+                    app:tint="@color/forest_green"
                     tools:src="@drawable/ic_cat_plumbing" />
             </FrameLayout>
 
@@ -52,7 +52,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="@color/brand_teal"
+                        android:textColor="@color/forest_green"
                         android:textSize="11sp"
                         android:textStyle="bold"
                         tools:text="PLUMBING" />
@@ -86,7 +86,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="@color/brand_blue"
+                    android:textColor="@color/forest_green"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     tools:text="$45.00 / visit" />
@@ -119,11 +119,11 @@
                 android:layout_marginStart="@dimen/spacing_sm"
                 android:text="@string/edit_action"
                 android:textAllCaps="false"
-                android:textColor="@color/brand_blue"
+                android:textColor="@color/forest_green"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 app:cornerRadius="@dimen/radius_sm"
-                app:strokeColor="@color/brand_blue" />
+                app:strokeColor="@color/forest_green" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

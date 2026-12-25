@@ -15,6 +15,9 @@ public class User implements Serializable {
     @SerializedName("full_name")
     private final String fullName;
 
+    @SerializedName("username")
+    private String username;
+
     @SerializedName("email")
     private final String email;
 
@@ -73,6 +76,14 @@ public class User implements Serializable {
 
     public String getFullName() {
         return fullName != null ? fullName : "";
+    }
+
+    public String getUsername() {
+        return username != null ? username : "";
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getEmail() {

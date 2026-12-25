@@ -43,10 +43,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/add_category_title"
-            android:textColor="@color/brand_blue"
+            android:textColor="@color/forest_green"
             android:textStyle="bold"
             app:icon="@drawable/ic_add"
-            app:iconTint="@color/brand_blue" />
+            app:iconTint="@color/forest_green" />
     </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -55,7 +55,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardAdminCategoriesError"

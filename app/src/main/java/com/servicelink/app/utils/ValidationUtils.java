@@ -15,7 +15,20 @@ public final class ValidationUtils {
             "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
     );
 
+    private static final Pattern USERNAME_PATTERN = Pattern.compile(
+            "^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$"
+    );
+
     private ValidationUtils() {
+    }
+
+    public static String normalizeUsername(String username) {
+        return username == null ? "" : username.trim().toLowerCase(Locale.US);
+    }
+
+    public static boolean isValidUsername(String username) {
+        String normalized = normalizeUsername(username);
+        return USERNAME_PATTERN.matcher(normalized).matches() && !normalized.contains("..");
     }
 
     public static boolean isValidName(String name) {

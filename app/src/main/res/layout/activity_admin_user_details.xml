@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeAdminUserDetails"
@@ -146,7 +146,7 @@
                                 android:background="@drawable/bg_status_pill"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="4dp"
-                                android:textColor="@color/brand_blue"
+                                android:textColor="@color/forest_green"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
                                 tools:text="Customer" />
@@ -231,7 +231,7 @@
                     android:background="@drawable/bg_demo_banner"
                     android:padding="@dimen/spacing_md"
                     android:text="@string/error_self_deactivate_forbidden"
-                    android:textColor="@color/brand_blue_dark"
+                    android:textColor="@color/forest_deep"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:visibility="gone" />

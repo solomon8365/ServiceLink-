@@ -39,7 +39,7 @@
         android:layout_marginTop="@dimen/spacing_sm"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <TextView
         android:id="@+id/tvRecommendationsEmpty"

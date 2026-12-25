@@ -14,6 +14,7 @@ function signToken(user) {
     {
       sub: user.id,
       role: user.role,
+      username: user.username,
       email: user.email,
     },
     getJwtSecret(),
@@ -41,7 +42,7 @@ async function authenticateJWT(req, res, next) {
   try {
     const decoded = jwt.verify(token, getJwtSecret());
     const { rows } = await db.query(
-      `SELECT id, full_name, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at
+      `SELECT id, full_name, username, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at
        FROM users
        WHERE id = $1`,
       [decoded.sub]

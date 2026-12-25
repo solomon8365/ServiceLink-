@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeAvailability"
@@ -186,7 +186,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:textColor="@color/brand_teal"
+                    android:textColor="@color/forest_green"
                     android:textSize="12sp"
                     android:visibility="gone" />
 
@@ -231,10 +231,10 @@
                         android:layout_height="wrap_content"
                         android:text="@string/add_unavailable_date"
                         android:textAllCaps="false"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/forest_green"
                         android:textStyle="bold"
                         app:icon="@drawable/ic_add"
-                        app:iconTint="@color/brand_blue" />
+                        app:iconTint="@color/forest_green" />
                 </LinearLayout>
 
                 <com.google.android.material.chip.ChipGroup

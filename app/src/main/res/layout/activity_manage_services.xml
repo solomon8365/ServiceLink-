@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:text="@string/packages_title"
             android:textAllCaps="false"
-            android:textColor="@color/brand_teal"
+            android:textColor="@color/forest_green"
             android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
@@ -56,7 +56,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeManageServices"

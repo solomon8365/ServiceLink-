@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeAdminReports"
@@ -211,7 +211,7 @@
                                 android:id="@+id/tvReportCustomers"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/brand_blue"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="140" />
@@ -242,7 +242,7 @@
                                 android:id="@+id/tvReportProviders"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/brand_teal"
+                                android:textColor="@color/forest_green"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="42" />

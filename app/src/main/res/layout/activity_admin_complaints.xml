@@ -64,7 +64,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardAdminComplaintsError"

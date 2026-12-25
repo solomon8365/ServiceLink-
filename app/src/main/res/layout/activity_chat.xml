@@ -63,7 +63,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
-        app:indicatorColor="@color/brand_blue" />
+        app:indicatorColor="@color/forest_green" />
 
     <!-- Reconnection / Error Banner -->
     <com.google.android.material.card.MaterialCardView
@@ -136,7 +136,7 @@
         android:layout_height="wrap_content"
         android:background="@color/surface_card"
         android:elevation="4dp"
-        android:gravity="center_vertical"
+        android:gravity="bottom"
         android:orientation="horizontal"
         android:padding="@dimen/spacing_sm">
 
@@ -156,7 +156,9 @@
                 android:imeOptions="actionSend"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="2000"
-                android:maxLines="4" />
+                android:maxLines="4"
+                android:overScrollMode="always"
+                android:scrollbars="vertical" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton

@@ -14,6 +14,7 @@ const authRateLimiter = createRateLimiter({
 });
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_REGEX = /^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/;
 const ALLOWED_SELF_REGISTER_ROLES = new Set(['customer', 'provider']);
 const DEFAULT_DAYS = [
   'Monday',
@@ -25,10 +26,19 @@ const DEFAULT_DAYS = [
   'Sunday',
 ];
 
+function normalizeUsername(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
+function isValidUsername(username) {
+  return USERNAME_REGEX.test(username) && !username.includes('..');
+}
+
 function serializeUser(row) {
   return {
     id: row.id,
     full_name: row.full_name,
+    username: row.username || '',
     email: row.email,
     phone: row.phone || '',
     role: row.role,
@@ -43,6 +53,7 @@ function serializeUser(row) {
 router.post('/auth/register', authRateLimiter, async (req, res) => {
   try {
     const fullName = String(req.body.full_name || '').trim();
+    const username = normalizeUsername(req.body.username);
     const email = String(req.body.email || '').trim().toLowerCase();
     const phone = String(req.body.phone || '').trim();
     const password = String(req.body.password || '');
@@ -70,6 +81,14 @@ router.post('/auth/register', authRateLimiter, async (req, res) => {
         message: 'Full name must be at least 2 characters.',
       });
     }
+    if (!isValidUsername(username)) {
+      return res.status(400).json({
+        success: false,
+        message:
+          'Username must be 3 to 30 characters using letters, numbers, dots, underscores, or hyphens, and start and end with a letter or number.',
+        errors: [{ field: 'username', message: 'Invalid username format.' }],
+      });
+    }
     if (!EMAIL_REGEX.test(email)) {
       return res.status(400).json({
         success: false,
@@ -89,6 +108,18 @@ router.post('/auth/register', authRateLimiter, async (req, res) => {
       });
     }
 
+    const existingUsername = await db.query(
+      'SELECT id FROM users WHERE LOWER(username) = LOWER($1)',
+      [username]
+    );
+    if (existingUsername.rows.length > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'This username is already taken.',
+        errors: [{ field: 'username', message: 'Username is already taken.' }],
+      });
+    }
+
     const existing = await db.query('SELECT id FROM users WHERE LOWER(email) = LOWER($1)', [email]);
     if (existing.rows.length > 0) {
       return res.status(409).json({
@@ -103,10 +134,10 @@ router.post('/auth/register', authRateLimiter, async (req, res) => {
 
     const createdUser = await db.withTransaction(async (client) => {
       const { rows } = await client.query(
-        `INSERT INTO users (full_name, email, phone, password_hash, role, is_verified, is_active)
-         VALUES ($1, $2, $3, $4, $5, $6, TRUE)
-         RETURNING id, full_name, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
-        [fullName, email, phone, passwordHash, requestedRole, isCustomer]
+        `INSERT INTO users (full_name, username, email, phone, password_hash, role, is_verified, is_active)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE)
+         RETURNING id, full_name, username, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
+        [fullName, username, email, phone, passwordHash, requestedRole, isCustomer]
       );
       const user = rows[0];
 
@@ -161,27 +192,27 @@ router.post('/auth/register', authRateLimiter, async (req, res) => {
 
 router.post('/auth/login', authRateLimiter, async (req, res) => {
   try {
-    const email = String(req.body.email || '').trim().toLowerCase();
+    const username = normalizeUsername(req.body.username);
     const password = String(req.body.password || '');
 
-    if (!EMAIL_REGEX.test(email) || !password) {
+    if (!isValidUsername(username) || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Valid email and password are required.',
+        message: 'Valid username and password are required.',
       });
     }
 
     const { rows } = await db.query(
-      `SELECT id, full_name, email, phone, password_hash, role, avatar_url, avatar_public_id, is_verified, is_active, created_at
+      `SELECT id, full_name, username, email, phone, password_hash, role, avatar_url, avatar_public_id, is_verified, is_active, created_at
        FROM users
-       WHERE LOWER(email) = LOWER($1)`,
-      [email]
+       WHERE LOWER(username) = LOWER($1)`,
+      [username]
     );
 
     if (rows.length === 0) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password.',
+        message: 'Invalid username or password.',
       });
     }
 
@@ -190,7 +221,7 @@ router.post('/auth/login', authRateLimiter, async (req, res) => {
     if (!validPassword) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password.',
+        message: 'Invalid username or password.',
       });
     }
 
@@ -277,7 +308,7 @@ router.put('/users/me/profile', authenticateJWT, async (req, res) => {
            avatar_public_id = NULLIF($4, ''),
            updated_at = NOW()
        WHERE id = $5
-       RETURNING id, full_name, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
+       RETURNING id, full_name, username, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
       [fullName, phone, avatarUrl || '', avatarPublicId || '', req.user.id]
     );
 
@@ -319,7 +350,7 @@ router.put('/users/me/avatar', authenticateJWT, async (req, res) => {
            avatar_public_id = NULLIF($2, ''),
            updated_at = NOW()
        WHERE id = $3
-       RETURNING id, full_name, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
+       RETURNING id, full_name, username, email, phone, role, avatar_url, avatar_public_id, is_verified, is_active, created_at`,
       [avatarUrl, avatarPublicId, req.user.id]
     );
 
@@ -353,4 +384,6 @@ router.put('/users/me/avatar', authenticateJWT, async (req, res) => {
 module.exports = {
   router,
   serializeUser,
+  normalizeUsername,
+  isValidUsername,
 };

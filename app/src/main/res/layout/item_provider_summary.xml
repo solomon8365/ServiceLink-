@@ -117,7 +117,7 @@
                 android:layout_height="16dp"
                 android:contentDescription="@string/cd_service_image"
                 android:src="@drawable/ic_chevron_right"
-                app:tint="@color/brand_blue" />
+                app:tint="@color/forest_green" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
